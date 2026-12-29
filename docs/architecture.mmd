@@ -1,0 +1,242 @@
+flowchart TB
+    Internet["Browser / WeChat"] --> Nginx["nginx rewrite"]
+    Nginx --> Front["index.php / app front"]
+    Nginx --> AdminEntry["admin/index.php / app admin"]
+    Nginx --> HistoricPublic["public whitelist: page + haibao"]
+    Nginx --> ManagedPublic["public whitelist: /p/{public_id}"]
+    Nginx --> PayNotify["signed payment/refund notify"]
+    Nginx --> ThinLegacy["wxpreview + weixin 302 + notify 410 + track.php"]
+    Cron["cron / operator"] --> Console["bin/console registers commands"]
+
+    Front --> Router["core/Router.php"]
+    Router --> Controllers["18 front *Controller.php adapter"]
+    Router --> RouteModules["routes home buy voucher payment api account order auth delivery poster"]
+    HistoricPublic --> Poster["PosterController"]
+    ManagedPublic --> ManagedPublicCtl["ManagedPublicController"]
+    AdminEntry --> AdminRouter["admin/AdminRouter.php"]
+    AdminRouter --> AdminControllers["6 admin controllers adapter"]
+    AdminRouter --> AdminDefinition["AdminPageDefinition: page / route / nav SSOT"]
+    Console --> ConsoleKernel["ConsoleKernel boot only"]
+    Console --> Commands["12 commands: 11 cron + search:status"]
+
+    subgraph liveModules ["现行产线模块"]
+        PayOps["PaymentOperations"]
+        PetMat["PetMaterialDelivery"]
+        AfterSales["AfterSalesIntake"]
+        AccountAct["AccountActions"]
+        AccountPage["AccountPage"]
+        MomentsStudio["MomentsStudio"]
+    end
+    subgraph historicModules ["旧产线模块 禁止汇流"]
+        VoucherLife["VoucherLifecycle"]
+        PublicPosterMod["PublicPoster"]
+    end
+
+    Controllers --> PayOps
+    Controllers --> PetMat
+    Controllers --> AfterSales
+    Controllers --> AccountAct
+    Controllers --> AccountPage
+    Controllers --> VoucherLife
+    Controllers --> AccountProjection["core/modules/AccountActions/AccountActionProjection"]
+    Controllers --> PaymentNotify["PaymentNotifyController"]
+    Controllers --> StatusPoll["GET /app/payment/check-status"]
+    AdminControllers --> PayOps
+    AdminControllers --> PetMat
+    AdminControllers --> AdminDefinition
+    AdminControllers --> AdminHealth["AdminHealthInterface"]
+    AdminControllers --> AdminColl["AdminCollection"]
+    AdminControllers --> AdminWorkbench["AdminCollectionWorkbench"]
+    AdminControllers --> AdminComp["AdminCompensation"]
+    Commands --> PayOps
+    Commands --> PetMat
+    Commands --> Records
+    Commands --> Database
+    Commands --> RefundRetry["refund:process RefundsRetryProcessor"]
+    PayNotify --> PayOps
+    PayNotify --> RefundNotify["RefundNotifySettlement"]
+    PayOps --> PaymentReturn["PaymentReturn"]
+    Poster --> PublicPosterMod
+    ThinLegacy --> MomentsStudio
+
+    PayOps --> Records["module *Records repositories"]
+    PetMat --> Records
+    AfterSales --> Records
+    VoucherLife --> Records
+    PublicPosterMod --> Records
+    Records --> Database["wx_payment_intents<br/>wx_pet_deliveries<br/>wx_pet_delivery_jobs<br/>wx_pet_delivery_versions<br/>wx_pet_delivery_version_actions<br/>wx_pet_delivery_aftersales<br/>wx_pet_delivery_refunds<br/>wx_pet_delivery_escalations<br/>wx_pet_delivery_binding_candidates<br/>wx_pet_delivery_claim_limits<br/>wx_pet_delivery_artifact_purges<br/>wx_pet_delivery_public_expiry_reminders<br/>wx_pet_delivery_clues<br/>wx_sms_notices<br/>wx_pending_vouchers<br/>wx_submitted_info<br/>wx_voucher<br/>wx_refund_requests"]
+
+    Controllers --> Csrf["CsrfProtection"]
+    AdminControllers --> Csrf
+    Controllers --> Views["views/pages + views/layouts"]
+    Poster --> Views
+    ManagedPublicCtl --> Views
+    AdminControllers --> AdminViews["admin/views"]
+    Views --> RuntimeAssets["assets/weui/css/weui.css + assets/weui/css/weuix.css + assets/css/common.css"]
+    AdminViews --> RuntimeAssets
+    AdminViews --> SecureActions["admin/assets/js/secure-actions.js"]
+
+    Front --> FrontHeaders["SecurityHeaders via Response::send"]
+    AdminEntry --> AdminHeaders["SecurityHeaders::send in admin/index.php"]
+    AdminHealthEntry["admin/health.php"] --> AdminHeaders
+    AdminHealthEntry --> AdminHealth
+    AdminHealthEntry --> RuntimeHealth["RuntimeHealth HealthCheck"]
+
+    Deploy["deploy.sh"] --> RemoteApp["/srv/example.invalid/app"]
+    Deploy --> Rewrite["deploy/nginx-rewrite.conf"]
+    Deploy --> DeployHealth["post-deploy admin health gate"]
+
+%% Updated: 2026-09-30 (code-aligned + module roots)
+%% Graph index excludes deploy/ and bin/; CLI and nginx remain source-backed.
+%% Browser return is not payment truth; async notify is. check-status poll is not payment truth.
+%% Cron set: queue:process delivery:process delivery:expire-public delivery:purge-artifacts
+%% delivery:recover-expedited sms:process refund:process backlog:monitor db:cleanup search:submit audit:invariants
+%% search:status is read-only and not in crontab.
+%% Payment truth is signed notify plus amount equals Intent, not browser return.
+%% Controllers do not own money or material writes. Internal/ is not a caller edge.
+%% audit:invariants is the read-only fund census. Its SELECT list is the spec. Do not wrap it.
+
+%% ============================================================
+%% Design Law — WeUI Governance
+%% Scope: common.css is shared by front and admin visible pages.
+%% This section is a governance artifact, not runtime CSS.
+%% Never Dark-mode. Light surface only.
+%%
+%% Implementation order:
+%% 1. Never modify any file named weui.css or weuix.css.
+%% 2. Prefer existing weui.css / weuix.css classes and existing
+%%    project WeUI markup.
+%% 3. Only when those are exhausted may business CSS be added to
+%%    assets/css/common.css.
+%% 4. assets/css/common.css must remain at or below 500 lines.
+%% ============================================================
+%%
+%% 1. 页面目标
+%% - 突出每个页面的唯一核心目标。
+%% - 减少与当前任务无关的视觉元素。
+%% - 让用户一进入页面就理解当前内容。
+%% - 让主操作比次操作更醒目。
+%% - 避免让多个操作拥有相同视觉权重。
+%% - 避免让广告、推荐、弹窗干扰核心任务。
+%% - 保持页面信息层级清晰。
+%% - 将最重要的信息放在最容易看到的位置。
+%% - 删除不会帮助用户决策或操作的内容。
+%% - 避免制造多个视觉焦点。
+%%
+%% 2. 用户流程
+%% - 保持用户任务流程连续。
+%% - 避免在流程中插入无关内容。
+%% - 避免用广告、弹层或跳转打断用户操作。
+%% - 让每一步操作自然进入下一步。
+%% - 减少不必要的确认步骤。
+%% - 只在高风险、授权或不可逆操作前要求确认。
+%% - 让用户始终知道当前流程进度。
+%% - 在流程结束时明确展示结果。
+%% - 为失败流程提供重试或返回路径。
+%% - 避免让用户停留在无意义的中间状态。
+%%
+%% 3. 导航
+%% - 清楚告诉用户当前所在位置、可去哪里、如何返回。
+%% - 在次级页面提供返回入口。
+%% - 保持不同页面导航结构一致，页面标题准确表达当前内容。
+%% - 避免隐藏返回路径，避免让用户进入无路可退的页面。
+%% - 简化页面内导航层级，让自定义导航与微信官方控件保持区分。
+%%
+%% 4. 官方菜单
+%% - 避免在官方菜单附近放置高频点击控件，避免点击冲突。
+%% - 本项目仅维护浅色；不要按背景切换深色菜单，不要模拟微信官方菜单。
+%%
+%% 5. Tab 导航
+%% - 使用 Tab 表示同层级页面切换，数量控制在 2-5 个，优先 4 个以内。
+%% - 保证每个 Tab 有足够点击区域，当前选中态清晰可见。
+%% - 避免在一个页面出现多组 Tab，避免同时堆叠顶部和底部 Tab。
+%%
+%% 6. 加载反馈
+%% - 在所有等待场景中提供反馈：页面加载用加载状态，列表分页用局部 loading，
+%%   按钮提交用按钮内 loading，长时间加载提供进度说明和取消操作。
+%% - 保持加载动画持续运动，避免让页面长时间空白，避免同一页面多个加载动画。
+%%
+%% 7. 模态加载
+%% - 谨慎使用，只在全局性、不可中断操作中使用，说明当前状态，加载结束立即关闭。
+%% - 优先用局部 loading 替代模态 loading，避免用模态 loading 遮挡普通局部操作。
+%%
+%% 8. 操作反馈
+%% - 为每一次用户操作提供明确反馈，在操作区域直接反馈局部操作结果。
+%% - 用不同反馈区分成功、失败、警告和提示，让用户清楚知道操作是否成功。
+%% - 操作失败后说明原因并提供解决路径，避免让用户猜测操作状态。
+%%
+%% 9. Toast 提示
+%% - 使用 Toast 承载轻量成功提示或状态说明，让 Toast 自动短暂消失。
+%% - 避免用 Toast 显示严重错误或承载必须阅读的重要信息。
+%% - 避免让用户依赖一闪而过的提示完成下一步，避免频繁连续弹出 Toast。
+%%
+%% 10. 模态对话框
+%% - 使用模态框承载重要提示、授权确认、风险确认，说明原因和后果。
+%% - 让模态框按钮文案表达明确动作，区分主按钮和次按钮。
+%% - 避免滥用模态框，避免用模态框展示普通成功提示，避免弹窗关闭后没有下一步路径。
+%%
+%% 11. 结果页
+%% - 在流程终点使用结果页，用图标表达状态（成功/失败/提示/警告）。
+%% - 提供明确标题、必要说明、下一步操作和帮助入口。
+%% - 避免让用户完成流程后停留在原页面不知所措。
+%%
+%% 12. 异常处理
+%% - 明确告诉用户出了什么问题、为什么出问题、如何修复。
+%% - 为异常状态提供返回路径、重试路径和帮助入口。
+%% - 避免只显示"失败"或错误码，避免让用户停留在无处可去的页面。
+%%
+%% 13. 表单报错
+%% - 在错误字段附近显示原位报错，用红色/错误样式标识错误字段，用具体文案说明错误原因。
+%% - 多个错误时使用顶部公告说明整体问题，同时同步标记具体字段。
+%% - 严重错误时使用模态报错，让用户关闭错误提示后可以继续修改。
+%%
+%% 14. 输入
+%% - 尽量减少用户手动输入，优先使用选择、识别能力、扫码/拍照/定位等接口。
+%% - 为搜索场景提供历史记录，为常用选项提供快捷入口，为结构化信息提供选择控件。
+%% - 为长数字提供识别、复制或粘贴能力，避免要求用户重复输入已有信息。
+%%
+%% 15. 触控
+%% - 保证所有可点击区域足够大，使用或参考微信标准组件尺寸。
+%% - 扩大真实点击热区，保持相邻点击区域之间有足够间距。
+%% - 避免可点击控件过小，避免多个按钮过于密集，避免把 PC 页面直接缩小到手机端。
+%% - 对危险操作增加必要确认，避免让用户容易误触危险操作。
+%%
+%% 16. 一致性
+%% - 保持不同页面的控件样式、交互方式、视觉表达一致。
+%% - 保持导航位置、按钮层级稳定，保持错误/成功/警告颜色语义稳定。
+%% - 优先使用微信标准控件，避免同一产品内出现多套设计语言。
+%%
+%% 17. 字体
+%% - 使用系统字体，按信息层级使用字号：
+%%   22pt 一级标题，17pt 二级标题/正文，15pt 三级标题，14pt 辅助内容，12pt 注释。
+%% - 保持标题、正文和辅助信息层级清晰，避免过多混用字号，避免用过小字号承载重要信息。
+%%
+%% 18. 颜色
+%% - 主按钮用 WeUI --weui-BRAND 白字；强调绿用 --common-FG-BRAND；链接用 --weui-LINK。
+%% - 红色错误/失败/危险，橙黄色警告/提醒，灰色次级/禁用/辅助。
+%% - 本项目仅维护浅色模式；保证文字与背景对比度可读，避免用红色表达成功，避免同一颜色在不同页面表达不同含义。
+%%
+%% 19. 列表
+%% - 让列表项主标题清晰可见，摘要信息弱于主标题，保持行高一致。
+%% - 保持头像、标题、摘要对齐，用克制的分割线区分列表项。
+%% - 单行列表承载简单信息，双行列表承载标题和摘要，带头像列表承载人物/账号/对象信息。
+%%
+%% 20. 表单
+%% - 区分只读表单和输入表单，让只读字段看起来不可编辑，让可编辑字段具有明确输入状态。
+%% - 为未填写字段显示 placeholder，为已填写字段显示真实内容，为不可修改字段降低视觉权重。
+%% - 为报错字段显示错误原因，为多模态输入提供明确入口，根据表单完成状态启用/禁用提交按钮，提交中禁止重复点击。
+%%
+%% 21. 按钮
+%% - 明确区分主按钮、次按钮和负向按钮：主按钮承载主要操作，次按钮承载辅助操作，
+%%   负向按钮承载删除/移除/危险操作。
+%% - 为页面主操作使用更强视觉样式，为按钮提供默认/点击/禁用/加载状态。
+%% - loading 状态禁止重复提交，让按钮文案描述具体动作。
+%%
+%% 22. 图标
+%% - 使用语义明确的状态图标：成功/信息/警告/强警告/等待图标配合标题和说明文案。
+%% - 避免只显示图标不显示说明，避免混用状态图标，避免让装饰图标干扰用户判断。
+%%
+%% 23. 设计尺寸
+%% - 固定布局使用 375px 基准宽度，响应式布局使用 390px 基准宽度。
+%% - 让布局在不同机型中按比例缩放，保证缩放后文字可读、点击区域可用。
+%% - 避免复杂页面只依赖等比缩放，避免大屏设备只显示放大的小屏界面。

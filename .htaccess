@@ -1,0 +1,31 @@
+# Apache fallback rewrite notes for /app/.
+#
+# Production is nginx + PHP-FPM; this file is intentionally excluded from
+# deploy. Keep it as a local fallback contract for legacy Apache-style rewrites.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /app/
+
+    # Legacy WeChat OAuth shims redirect into the current auth routes.
+    RewriteRule ^controllers/weixin/index\.php$ /app/login [R=302,L,QSA]
+    RewriteRule ^controllers/weixin/login\.php$ /app/login/start [R=302,L,QSA]
+    RewriteRule ^controllers/weixin/callback\.php$ /app/login/callback [R=302,L,QSA]
+
+    # Any other direct WeChat controller PHP access is forbidden.
+    RewriteCond %{REQUEST_URI} ^/app/controllers/weixin/.*\.php$ [NC]
+    RewriteRule ^ - [F,L]
+
+    # Existing static files and directories are served as-is.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Application routes go through the front controller.
+    RewriteRule ^(.*)$ index.php?_route=$1 [QSA,L]
+</IfModule>
+
+Options -Indexes
+ServerSignature Off

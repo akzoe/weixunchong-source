@@ -1,0 +1,41 @@
+#!/usr/bin/env php
+<?php
+/**
+ * wxc-cli — Symfony Console 入口
+ *
+ * 用法:
+ *   ./bin/console list                       # 列出所有命令
+ *   ./bin/console queue:process              # 处理待发卡券（每 5 分钟 cron）
+ *   ./bin/console backlog:monitor            # 积压告警（每 10 分钟 cron）
+ *   ./bin/console db:cleanup                 # 历史数据清理（每 24 小时 cron）
+ *   ./bin/console search:submit              # 百度/头条 URL 提交（每小时 cron）
+ */
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit("Forbidden: CLI only.\n");
+}
+
+define('APP_ROOT', dirname(__DIR__));
+require APP_ROOT . '/vendor/autoload.php';
+require_once APP_ROOT . '/core/cli/commands/ProcessPetMaterialDeliveriesCommand.php';
+require_once APP_ROOT . '/core/cli/commands/ExpirePublicPetMaterialDeliveriesCommand.php';
+require_once APP_ROOT . '/core/cli/commands/PurgePetMaterialArtifactsCommand.php';
+require_once APP_ROOT . '/core/cli/commands/RecoverExpeditedPetMaterialDeliveriesCommand.php';
+require_once APP_ROOT . '/core/cli/commands/ProcessSmsNoticesCommand.php';
+ConsoleKernel::boot();
+
+$app = new Symfony\Component\Console\Application('wxc-cli', '1.0.0');
+$app->add(new ProcessPendingVouchersCommand());
+$app->add(new ProcessPetMaterialDeliveriesCommand());
+$app->add(new ExpirePublicPetMaterialDeliveriesCommand());
+$app->add(new PurgePetMaterialArtifactsCommand());
+$app->add(new RecoverExpeditedPetMaterialDeliveriesCommand());
+$app->add(new ProcessSmsNoticesCommand());
+$app->add(new ProcessRefundsCommand());
+$app->add(new MonitorBacklogCommand());
+$app->add(new CleanupHistoricalDataCommand());
+$app->add(new SubmitSearchCommand());
+$app->add(new SearchStatusCommand());
+$app->add(new AuditInvariantsCommand());
+$app->run();

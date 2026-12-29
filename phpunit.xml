@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         stopOnFailure="false"
+         failOnWarning="true"
+         failOnRisky="true"
+         stderr="true"
+         cacheResult="true">
+
+    <testsuites>
+        <testsuite name="unit">
+            <directory>tests/unit</directory>
+        </testsuite>
+        <testsuite name="integration">
+            <directory>tests/integration</directory>
+        </testsuite>
+    </testsuites>
+
+    <coverage>
+        <include>
+            <directory suffix=".php">core</directory>
+            <directory suffix=".php">controllers</directory>
+            <directory suffix=".php">admin/controllers</directory>
+            <directory suffix=".php">config/routes</directory>
+            <file>index.php</file>
+            <file>admin/index.php</file>
+            <file>admin/health.php</file>
+            <file>admin/AdminRouter.php</file>
+            <file>config/routes.php</file>
+        </include>
+    </coverage>
+
+    <php>
+        <ini name="error_reporting" value="-1"/>
+        <ini name="display_errors" value="1"/>
+        <ini name="date.timezone" value="Asia/Shanghai"/>
+        <!-- 5711 测试的结果/断言累积峰值已贴 PHP 默认 128M（实测 ~126M+），
+             单测进程提限到 512M 消除刀锋边缘。 -->
+        <ini name="memory_limit" value="512M"/>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_ALLOW_IN_TREE_CONFIG" value="1"/>
+    </php>
+
+    <extensions>
+        <extension class="TestStateResetHook"/>
+    </extensions>
+</phpunit>

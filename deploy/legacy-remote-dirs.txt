@@ -1,0 +1,10 @@
+# Remote-only pollution under $REMOTE_PATH (not in git).
+# Removed after each deploy to silence rsync --delete warnings.
+dashboard
+storage
+assets/prototype
+admin/prototypes
+assets/weui-v2
+assets/weui-v3
+assets/weui-v4
+controllers/weixin/WXCertUtil

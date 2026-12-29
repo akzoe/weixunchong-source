@@ -1,0 +1,87 @@
+{
+  "provider": "wechat",
+  "cases": {
+    "success": {
+      "kind": "settle",
+      "payload": {
+        "refund_status": "SUCCESS",
+        "out_refund_no": "RF_FIXTURE_WX_SUCCESS",
+        "out_trade_no": "ORDER_FIXTURE_WX",
+        "transaction_id": "WX_TX_FIXTURE_SUCCESS",
+        "refund_fee": "13800"
+      },
+      "refund_row": {
+        "id": 101,
+        "voucher_id": 201,
+        "status": "refunding",
+        "refund_amount": 138.0,
+        "out_trade_no": "ORDER_FIXTURE_WX",
+        "wx_transaction_id": "WX_TX_FIXTURE_SUCCESS"
+      },
+      "execution_outcome": "notify_completed",
+      "expected_ack": true,
+      "expected_outcome": "notify_completed",
+      "expected_dead_letter": false
+    },
+    "mismatch": {
+      "kind": "settle",
+      "payload": {
+        "refund_status": "SUCCESS",
+        "out_refund_no": "RF_FIXTURE_WX_MISMATCH",
+        "out_trade_no": "ORDER_TAMPERED",
+        "transaction_id": "WX_TX_FIXTURE_MISMATCH",
+        "refund_fee": "13800"
+      },
+      "refund_row": {
+        "id": 102,
+        "voucher_id": 202,
+        "status": "refunding",
+        "refund_amount": 138.0,
+        "out_trade_no": "ORDER_FIXTURE_WX",
+        "wx_transaction_id": "WX_TX_FIXTURE_MISMATCH"
+      },
+      "execution_outcome": "notify_completed",
+      "expected_ack": false,
+      "expected_outcome": "context_mismatch",
+      "expected_dead_letter": false
+    },
+    "duplicate": {
+      "kind": "settle",
+      "payload": {
+        "refund_status": "SUCCESS",
+        "out_refund_no": "RF_FIXTURE_WX_DUPLICATE",
+        "out_trade_no": "ORDER_FIXTURE_WX_DUP",
+        "transaction_id": "WX_TX_FIXTURE_DUPLICATE",
+        "refund_fee": "13800"
+      },
+      "refund_row": {
+        "id": 103,
+        "voucher_id": 203,
+        "status": "completed",
+        "refund_amount": 138.0,
+        "out_trade_no": "ORDER_FIXTURE_WX_DUP",
+        "wx_transaction_id": "WX_TX_FIXTURE_DUPLICATE"
+      },
+      "execution_outcome": "notify_idempotent",
+      "expected_ack": true,
+      "expected_outcome": "notify_idempotent",
+      "expected_dead_letter": false
+    },
+    "temporary": {
+      "kind": "failure",
+      "error": "Connection refused during sanitized WeChat refund replay",
+      "breaker_open": true,
+      "expected_ack": false,
+      "expected_outcome": "temporary_failure",
+      "expected_dead_letter": true
+    },
+    "terminal_failure": {
+      "kind": "failure",
+      "error": "sanitized WeChat refund state is invalid",
+      "breaker_open": true,
+      "expected_ack": false,
+      "expected_outcome": "terminal_failure",
+      "expected_dead_letter": false
+    }
+  }
+}

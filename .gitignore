@@ -1,0 +1,138 @@
+# 敏感配置文件
+env.php
+.env.php
+.env.php.test
+.env
+.env.ssh
+config.local.php
+.mcp.json
+
+# Composer / PHPUnit
+/vendor/
+/tools/phpunit/vendor/
+/tests/coverage/
+/.phpunit.cache/
+/tools/phpunit.phar
+
+# 备份文件
+*.bak
+*.backup
+*.old
+*.pre-migration.bak
+*.auth-migration.bak
+
+# 日志文件
+logs/
+*.log
+error_log
+
+# 缓存文件
+cache/
+storage/
+rate_limit/
+*.cache
+
+# 上传文件
+upload/
+uploads/
+
+# 证书文件
+cert/
+ops/private-config/
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*SSH_KEY_PATH*
+
+# IDE文件
+.idea/
+.vscode/
+.kiro/
+
+# AI Agent 工作目录
+.omc/
+.sisyphus/
+.task/
+.claude/
+.cursor/*
+!.cursor/skills/
+.cursor/skills/**/evidence/
+.cursor/skills/**/run/
+.cursor/skills/**/__pycache__/
+
+.understand-anything/
+.playwright-mcp/
+.playwright-cli/
+.codegraph/
+.codebase-memory/
+.hermes/
+.ralph/
+.od-skills/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+/.wf-drafts/
+/.agents/wf/state/
+/.agents/wf/wxc/state/
+/.agent-quality/wxc/
+__pycache__/
+*.pyc
+
+# 临时文件
+TMP/
+tmp/
+temp/
+*.tmp
+tests_list.txt
+
+# Worktrees
+.worktrees/
+/review-pr585/
+
+# Node
+node_modules/
+
+# WeUI+ 6.11.01 vendor package (assets/weui/) — selectively track runtime CSS/JS
+# Track runtime: css/weui.css, css/weuix.css
+# Ignore non-runtime: demo/docs/php/images/components/data/tools/manifests/meta files
+assets/weui/.DS_Store
+assets/weui/.gitignore
+assets/weui/README.md
+assets/weui/changelog.html
+assets/weui/components/
+assets/weui/css/docs.css
+assets/weui/data/
+assets/weui/demo/
+assets/weui/favicon.ico
+assets/weui/favicon.png
+assets/weui/guide.html
+assets/weui/images/
+assets/weui/index.html
+assets/weui/legacy.html
+assets/weui/patterns.html
+assets/weui/php/
+assets/weui/resources.html
+assets/weui/ver
+assets/weui/*.md
+assets/weui/**/*.md
+
+# Removed legacy WeUI packages must not re-enter the workspace.
+assets/weui-v2/
+assets/weui-v3/
+assets/weui-v4/
+
+# subagent / phpunit ad-hoc 输出（防再次被 git add -A 收编）
+phpunit_output.txt
+test-results.xml
+test_output.txt
+phpunit_results.txt
+.audit/

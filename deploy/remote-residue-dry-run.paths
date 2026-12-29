@@ -1,0 +1,14 @@
+# WFSP-CLEAN-003 review-only remote residue inventory.
+# This file is not executed automatically and is for dry-run review only.
+# Each non-comment entry is a tightly scoped relative path candidate.
+
+# Merchant API certs moved off this tree; keep listed so a stray copy is pruned.
+controllers/weixin/WXCertUtil
+controllers/weixin/AGENTS.md
+controllers/weixin/config.php
+core/payment/weixinPay/AGENTS.md
+core/payment/weixinPay/h5.php
+core/payment/weixinPay/jsapi-v3.php
+core/payment/weixinPay/native-v3.php
+core/payment/weixinPay/orderquery_pure.php
+core/payment/weixinPay/refund.php

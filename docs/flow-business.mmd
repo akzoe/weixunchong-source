@@ -1,0 +1,291 @@
+flowchart TB
+    subgraph liveLine ["现行产线"]
+        snapshot["完整快照"] --> pendingOrder["wx_submitted_info 待支付立单 仅已登录属主"]
+        snapshot -->|"匿名不立 wx_submitted_info"| canWrite
+        pendingOrder --> canWrite{"快照能否写成交付行"}
+        canWrite -->|"否 fail-close 不回落到卡券"| halt["停且不扣款"]
+        canWrite -->|"是"| writeIntent["Intent 写入 wx_payment_intents"]
+        writeIntent -->|"失败"| halt
+        writeIntent --> writeRow["交付行写入 wx_pet_deliveries"]
+        writeRow -->|"失败"| halt
+        writeRow --> charge["渠道扣款"]
+        charge --> cbPaid{"支付或退款回调 验签且金额一致"}
+        cbPaid -->|"否"| rejectCb["拒绝或渠道重试 不回写 Intent 与交付行"]
+        cbPaid -->|"是"| hasRow{"有交付行？"}
+        hasRow -->|"有 managed"| queueJobs["交付行 jobs 入队 wx_pet_delivery_jobs"]
+        queueJobs --> flipPaid["翻转 wx_submitted_info 待支付为已付"]
+        flipPaid --> intentFacts["Intent 写 matched 与 provider 证据 两个独立事实位"]
+        intentFacts -.->|"只读投影 非支付真相 付款结果回跳"| payResult["付款结果 /app/buy/success"]
+        payResult -.->|"只读投影 非支付真相 导航"| ownerOrder["属主订单 /app/order"]
+        ownerOrder -.->|"只读投影 非支付真相 公开决定入口"| pubChoice["属主决定是否公开 /p/{public_id}"]
+        pendingOrder -->|"同一属主续付复投"| resumeGate{"续付或复用判定 字段一致才复用"}
+        resumeGate -.->|"只读投影 非支付真相 已付导航"| ownerOrder
+        resumeGate -->|"字段一致 复用同单号"| canWrite
+        resumeGate -->|"字段不一致"| supersede["超驰取消旧未付单 同一属主至多一笔可支付单"]
+        supersede -->|"立新待支付单"| pendingOrder
+        resumeGate -->|"在途待回执"| waitConfirm["付款确认等待 不发起平行扣款"]
+        charge -->|"provider 已接手未回执"| waitConfirm
+        waitConfirm -->|"checkout/abort-attempt 退出等待 不解除渠道未决"| resumeGate
+        resumeGate -->|"不可续付"| closedPage["订单已关闭 落点重新购买"]
+        pendingOrder -->|"超时未付"| closedPage
+        pendingOrder -->|"checkout/restart 延长支付窗口不立新单"| pendingOrder
+        writeRow -->|"交付行落行"| dAwaitingPayment["awaiting_payment 待支付回调"]
+        dAwaitingPayment -->|"验签回调确认已付 managed"| dGenerating["generating 三份作业中"]
+        dGenerating -->|"worker delivery:process 三份成品回执齐备"| dReadyPrivate["ready_private 私有就绪"]
+        dGenerating -->|"worker 终态失败"| dGenerationFailed["generation_failed 生成失败"]
+        dReadyPrivate -->|"immediate_public_authorized 系统直转 不经属主确认"| dPublic["public 公开中"]
+        dReadyPrivate -->|"无即时授权 待属主决定"| pubChoice
+        pubChoice -->|"属主发布 随机public_id 30天expires_at 选公开联系方式"| dPublic
+        dPublic -->|"属主隐藏联系方式"| dContactHidden["contact_hidden 公开中隐电话"]
+        dPublic -->|"属主关闭 清public_id"| dClosed["closed 已关闭"]
+        dContactHidden -->|"属主关闭 清public_id"| dClosed
+        dPublic -->|"属主标记找回 清expires_at 留public_id"| dRecovered["recovered 已找回"]
+        dContactHidden -->|"属主标记找回 清expires_at 留public_id"| dRecovered
+        dPublic -->|"到期前24h cron 耐久提醒队列入队 短信best-effort"| expiryRemind["wx_pet_delivery_public_expiry_reminders 到期提醒"]
+        dContactHidden -->|"到期前24h cron 耐久提醒队列入队"| expiryRemind
+        dPublic -->|"cron delivery:expire-public 到期关闭 清public_id 提醒失败不阻断"| dExpired["expired 已到期"]
+        dContactHidden -->|"cron delivery:expire-public 到期关闭 清public_id"| dExpired
+        dClosed -->|"属主重开 重签public_id 30天窗口"| dPublic
+        dRecovered -->|"属主重开 重签public_id 30天窗口"| dPublic
+        dExpired -->|"属主重开 重签public_id 30天窗口"| dPublic
+        pubChoice -->|"属主改资料 owner_update actor owner"| succVer["后继版本 v+1 重排三份 jobs 公开仍看当前公开版本"]
+        adminCandidate["管理员替代 admin_candidate actor admin 仅入队候选"] -->|"立后继版本"| succVer
+        succVer -->|"未公开行 三份 jobs 入队生成"| dGenerating
+        succVer -->|"属主撤回 withdraw actor owner 取消后继 jobs 回滚 public_version 或 v1"| pubChoice
+        succVer -->|"已公开或隐藏行 后继 jobs 入队 原交付行状态不变"| successorJobs["后继三份作业 公开仍看当前公开版本"]
+        successorJobs -->|"当前后继三回执齐 属主发布或该版本即时公开授权"| switchPublicVersion["切换 public_version 属主可重选联系方式 原行态 public_id 到期保留"]
+        switchPublicVersion -.->|"只读投影 非支付真相 后继公开版本"| publicPage
+        succVer -->|"授权审计"| verAudit["wx_pet_delivery_version_actions"]
+        dGenerationFailed -->|"终态失败自动立案或重开 pending"| escPend["催促升级单 wx_pet_delivery_escalations"]
+        escPend -->|"属主催促 /user/materials/expedite 写 requested_by_openid 幂等"| escReq["已催促 requested"]
+        escReq -->|"delivery:recover-expedited cron 失败 jobs 重排 queued 交付行翻回 generating 单转 processing"| dGenerating
+        dReadyPrivate -->|"恢复成功 升级单 resolved"| escDone["升级单 resolved"]
+        payResult -.->|"只读投影 非支付真相 匿名已付且未绑定属主导航"| claimRecovery["claim_recovery 恢复入口 /app/user/materials 订单号/手机号不是授权"]
+        claimRecovery -.->|"只读投影 非支付真相 进入认领工作区"| workspace
+        workspace -->|"当前微信属主请求验证码 存储手机号匹配"| claimOtp["短时 HMAC OTP 600秒 wx_pet_delivery_binding_candidates 限流 wx_pet_delivery_claim_limits"]
+        claimOtp -->|"OTP校验 当前会话与微信绑定 CAS"| claimBind["owner_openid IS NULL 单次绑定 owner_openid"]
+        claimBind -.->|"只读投影 非支付真相 认领成功导航"| workspace
+        publicPage -->|"访客提交 visitor_hash 每小时最多3条"| clueRow["wx_pet_delivery_clues 独立记录 非生成作业"]
+        clueRow -.->|"只读投影 非支付真相 属主私有读取"| workspace
+        workspace -->|"属主 useful/archive/report"| clueDisposition{"线索处置"}
+        clueDisposition -->|"useful/archive"| clueRow
+        clueDisposition -->|"report"| reportedClues["reported 线索"]
+        reportedClues -.->|"管理员只读投影 素材售后页可见"| adminReportedClues["管理员素材售后页 reported线索只读列表"]
+    end
+    subgraph writeAuthority ["谁有权改状态"]
+        cbPaid --> moneyState["Intent或退款单终态"]
+        moneyState -->|"仅确认已付之后"| deliveryQueued["交付行已验签 排队生成"]
+        deliveryQueued --> worker["delivery:process wx_pet_delivery_jobs 成品回执"]
+        worker -.->|"只读投影 非支付真相 成品回执导航"| workspace["属主工作区"]
+        workspace -.->|"只读投影 非支付真相 公开页导航"| publicPage["公开页无支付身份"]
+        worker -->|"生成失败"| humanFix["修素材不建退款"]
+        humanFix -->|"属主 /app/delivery/aftersales 建案"| caseOpen["售后案 wx_pet_delivery_aftersales pending"]
+        caseOpen -->|"admin claim 接单"| caseWork["售后案 processing"]
+        caseWork -->|"complete 记 handled"| caseHandled["售后案 resolved handled 不动资金"]
+        caseWork -->|"authorizeUnavailable"| caseUnable["已授权决定 resolved resolution_code=unable_to_deliver decision_by/at/note 非空 决定不等于退款"]
+        caseUnable -->|"无法交付且已授权 退款审批是另一道门 需 Intent matched 与 provider 证据非空"| refundLedger["退款账 wx_pet_delivery_refunds 账态 approved/retry_pending/refunding/reconciliation_required/failed_review/completed"]
+        refundLedger -->|"dispatch 或 refund:process 消费 wx_refund_requests 与 wx_pet_delivery_refunds 双账"| refundExec["单笔退款执行"]
+        orderRefund["订单页直退 wx_refund_requests approved"] -->|"二级密码 逐笔 审计"| refundExec
+        refundReview["退款审核审批 approve/reject wx_refund_requests"] -->|"二级密码 逐笔 审计 无批量批准"| refundExec
+        opsComp["运维页批量补偿 scope token 单批不超10笔"] -->|"二级密码授权 审计 scope 漂移拒绝"| refundExec
+        cbPaid -->|"退款回调"| refundExec
+        refundExec -->|"回调或同步成功结算"| settleRefund["closeForCompletedRefund 撤公开 jobs cancel artifact 进 purge 队列"]
+        settleRefund --> deliveryRefunded["交付行 refunded 终态"]
+        opsBoard["今日工作台 homeBoard 健康信号采集→计数任务→深链队列页"] -.->|"只读投影 非支付真相 信号驱动运营节奏"| opsGate{"管理动作统一过门 登录 二级密码 限流 AdminOpService 审计"}
+        opsGate -->|"审计动作写回业务表"| orderRefund
+        opsGate -->|"审计动作写回业务表"| refundReview
+        opsGate -->|"审计动作写回业务表"| opsComp
+        opsGate -->|"审计动作写回业务表"| caseWork
+        opsGate -->|"审计动作写回业务表"| refundLedger
+        opsGate -->|"审计动作写回业务表"| adminCandidate
+        opsGate -.->|"写回结果计入下一轮信号采集 运营环闭合"| opsBoard
+    end
+    subgraph historicFirewall ["旧产线禁止汇流"]
+        hasRow -->|"无 unmanaged"| voucherIssue["历史凭证轨 发券 wx_voucher"]
+        voucherIssue -->|"发券失败"| pendingQueue["wx_pending_vouchers 补偿队列"]
+        pendingQueue -->|"queue:process 重试"| voucherIssue
+        voucherIssue --> paidNoRow["已付但无交付行 未托管/历史"]
+        paidNoRow --> histOnly["只退款或领取 禁止接入现行产线"]
+    end
+        classDef owner fill:#e8f5e9,stroke:#237a44,color:#1d2328
+        classDef visitor fill:#fff3e0,stroke:#a35608,color:#1d2328
+        classDef admin fill:#e3f2fd,stroke:#2465a5,color:#1d2328
+        classDef system fill:#f3f4f4,stroke:#596164,color:#1d2328
+        classDef provider fill:#fdeeed,stroke:#ac3b35,color:#1d2328
+        classDef cron fill:#fff8d6,stroke:#887019,color:#1d2328
+        class snapshot,pendingOrder,resumeGate,pubChoice,ownerOrder,workspace,clueDisposition,escReq owner
+        class publicPage visitor
+        class adminCandidate,opsBoard,opsGate,orderRefund,refundReview,opsComp,caseWork,caseUnable,adminReportedClues admin
+        class charge,cbPaid provider
+        class worker,expiryRemind cron
+        class successorJobs,switchPublicVersion,canWrite,halt,writeIntent,writeRow,rejectCb,hasRow,queueJobs,flipPaid,intentFacts,payResult,supersede,waitConfirm,closedPage,dAwaitingPayment,dGenerating,dReadyPrivate,dGenerationFailed,dPublic,dContactHidden,dClosed,dRecovered,dExpired,succVer,verAudit,escPend,escDone,claimRecovery,claimOtp,claimBind,clueRow,reportedClues,moneyState,deliveryQueued,humanFix,caseOpen,caseHandled,refundLedger,refundExec,settleRefund,deliveryRefunded,voucherIssue,pendingQueue,paidNoRow,histOnly system
+%% #410 提交即立单：仅已登录属主立 wx_submitted_info 待支付行，匿名不立行
+%% #412 复投复用：phone/planType 字段一致才复用同一待支付单 refreshPendingPayOrder 刷新载荷；字段不一致 supersedePendingPayOrder 超驰取消旧未付单，同一属主至多一笔可支付单
+%% 续付判定唯一口径 OrderTimeline::isResumePayable 窗口 payment.order_resume_window；超时未付落订单已关闭页 重新购买回首页
+%% checkout/restart 只延长支付窗口：同一订单号续期 expires_at/renewExpiry 或跟随后继 checkout_id，不另立 wx_submitted_info 行
+%% checkout/abort-attempt 退出等待：有渠道未决意图时保持 latch 与在途保护；仅无未决意图的本地窗口可释放
+%% Dual delivery：现行写交付行；无交付行只退款或领取
+%% 有交付行？分流边是 historicFirewall 实际边界：managed 入交付链，unmanaged 走历史凭证轨
+%% 有交付行则历史凭证轨不发券 auto_use 惰性
+%% 顺序写入：先 Intent 再交付行；任一失败 fail-close 停且不扣款 不调网关
+%% Intent 两个独立事实位：matched 位由金额校验先写两路径皆写；provider_transaction_id+payment_confirmed_at 仅 managed 确认后写
+%% 无认领参数时 /user/materials 不是付款默认落地
+%% sequence 已砍：领取与补偿队列仍在代码 不是可渲染 SSOT
+%% 公开页无 OpenID、pay_name 和支付明细
+%% 浏览器回跳 只读投影 非支付真相 不上渲染节点
+%% check-status 轮询 只读投影 非支付真相 check-status poll is not payment truth
+%% 角色色 owner 属主 绿 #e8f5e9/#237a44
+%% 角色色 visitor 访客 橙 #fff3e0/#a35608
+%% 角色色 admin 管理员 蓝 #e3f2fd/#2465a5
+%% 角色色 system 系统状态 灰 #f3f4f4/#596164
+%% 角色色 provider 渠道 红 #fdeeed/#ac3b35
+%% 角色色 cron 定时任务 金 #fff8d6/#887019
+%% live tables wx_payment_intents wx_pet_deliveries wx_pet_delivery_jobs wx_pet_delivery_versions wx_pet_delivery_version_actions wx_submitted_info wx_voucher wx_pending_vouchers wx_refund_requests wx_pet_delivery_aftersales wx_pet_delivery_refunds wx_pet_delivery_artifact_purges wx_pet_delivery_escalations wx_pet_delivery_public_expiry_reminders wx_pet_delivery_binding_candidates wx_pet_delivery_claim_limits wx_pet_delivery_clues wx_sms_notices
+%% 短信在资料付款确认、线索入库、主动关闭公开页、售后结案、历史退款申请或拒绝、各自退款完成后尝试入队。sms:process 复查订单与联系号码，发送结果不参与资金和交付判断。
+%% #430 交付行状态机骨架：wx_pet_deliveries 十态枚举全列 awaiting_payment generating ready_private generation_failed public contact_hidden recovered closed expired refunded
+%% ready 唯一判据：当前版本 page/phone/a4 三份成品回执齐备（job succeeded 且 receipt 字段齐），缺一份保持 generating，任一终态失败翻 generation_failed
+%% immediate_public_authorized 版本级授权记在 wx_pet_delivery_versions：授权版本三回执齐时系统直翻 public（version_immediate_public 审计），不经属主确认
+%% 状态节点命名约定 d<State>：contact_hidden/recovered/closed/expired 公开生命周期边已由 #431 接入、refunded 结算终态边已由 #434 接入、generation_failed 催促回路已由 #432 接入
+%% #431 属主公开生命周期：属主发布 publishForOwner 写随机32位public_id + 30天expires_at + 属主选公开联系方式（share_contact）；两条发布边（属主发布 / immediate_public_authorized 系统直转）同写这三项事实
+%% 隐藏联系方式 hidePublicContactForOwner 源态含 public|contact_hidden（幂等）；contact_hidden 恢复联系方式无直接回 public 边——经 closed|recovered|expired 终态后 reopen 回 public，或 publishForOwner 重发后继版本保持 contact_hidden 仅重选 public_contact_enabled
+%% 关闭公开 closePublicForOwner 清 public_id 页即死；标记找回 markRecoveredForOwner 清 expires_at 留 public_id，找回页仍在 /p/{public_id} 只读；源态同为 public|contact_hidden
+%% 到期由 cron delivery:expire-public 关闭：queueDuePublicExpiryReminders 到期前24h 耐久入队 wx_pet_delivery_public_expiry_reminders（public|contact_hidden 两态都喂），processPublicExpiryReminders 发短信 attempt≤3；expireDueDeliveries 到期无条件关闭，提醒失败不阻断
+%% 重开 reopenForOwner 源态 closed|recovered|expired：重签32位public_id + 30天expires_at + 属主重选联系方式，并删该交付行提醒行
+%% #432 版本后继：owner_update actor owner 属主改资料 / admin_candidate actor admin 仅入队候选（公开仍看当前公开版本）立后继版本重排三份 jobs；withdraw actor owner 撤回未发布更新取消后继 jobs 回滚 public_version 或 v1；四类动作记 wx_pet_delivery_version_actions（action actor_kind actor authorization_source reason）授权审计
+%% #432 后继状态真相：未公开行（READY_PRIVATE/GENERATION_FAILED）后继入队转 generating，首次公开走属主发布 publishForOwner 或即时公开授权直转；已公开或隐藏行后继入队原交付行状态不变（public_id 与 expires_at 保留），三回执齐后属主发布或即时公开授权仅切换 public_version，属主可重选 public_contact_enabled
+%% #432 催促闭环：worker 终态失败自动立案或重开 wx_pet_delivery_escalations pending → 属主 /user/materials/expedite 催促写 requested_by_openid 幂等 → delivery:recover-expedited cron 把 failed jobs 重排 queued 交付行翻回 generating 升级单转 processing → 三份就绪 resolved；再次终态失败重开 pending
+%% 催促升级单与人工售后案两轨：escalations 是 worker 终态失败自动恢复回路，aftersales 是属主建案人工四道门（#434），两轨不共享
+%% 售后四道门 属主建案 pending→admin claim processing→resolved handled|unable_to_deliver 决定落 decision_by/at/note 决定不等于退款
+%% 已授权判据 case resolved + resolution_code=unable_to_deliver + decision_* 非空；managed-refunds approve 是另一道门 需 Intent matched + provider 证据非空
+%% wx_pet_delivery_refunds 账态 approved/retry_pending/refunding/reconciliation_required/failed_review/completed
+%% closeForCompletedRefund 交付行转 refunded 撤公开 jobs cancel artifact 进 wx_pet_delivery_artifact_purges 队列；deliveryRefunded 由 #434 新增接结算边 与 #430 交付行十态骨架命名不冲突
+%% voucher 线 admin 写权 订单页直退/退款审核审批/运维批量补偿 scope token 单批不超10笔；约束 逐笔 二级密码 审计 无批量批准
+%% refund:process 同时消费 wx_refund_requests 与 wx_pet_delivery_refunds 两条退款账
+%% #433 匿名认领：claim_recovery 仅是导航 token（BuyController issueRecoveryFromCheckout 经 /app/user/materials?claim_recovery 进入），不是授权；订单号与手机号本身不构成恢复证明；服务端会话种子单独不绑定属主
+%% #433 认领 OTP：PetMaterialClaim requestOtp 600秒 hash_hmac 存 wx_pet_delivery_binding_candidates，限流记 wx_pet_delivery_claim_limits；claim 事务内 WHERE owner_openid IS NULL 单次绑定并消费候选；认领 HTTP 经 AccountController 登录态 + CSRF
+%% #433 访客线索 wx_pet_delivery_clues 不是生成作业：仅 public|contact_hidden 且未到期的公开链接可提交；PetMaterialClues submitFromPublic 同 visitor_hash 每小时满3条即拒绝插入；属主 actForOwner 处置 useful|archive|report；reported 只读投影到管理员素材售后页 reported_clues，不进 opsBoard 今日工作台
+%% #435 今日工作运营环：homeBoard 健康信号采集→计数任务（count>0 或未采集上任务板）→深链队列页；admin 管理动作统一过门 登录+二级密码+限流+AdminOpService 审计→写回业务表
+%% 健康信号十三键与 AdminHealthInterface::fromSignals 一致：queue_pending queue_failed refund_pending managed_aftersales_pending generation_failed stale_jobs escalations_pending reminders_attention purges_attention managed_refund_pending managed_refunds_attention payments_attention disk
+%% 深链登记：补偿 ?page=system&task=compensation 退款 ?page=refund&status=pending 售后 ?page=aftersales&status=pending 运行时 ?page=system&task=runtime
+%% 运营指标登记：
+%% 素材退款待审批 pending_approval 与 reconciliation_required/failed_review 独立计数并深链 managed-refunds。attention 同时列出超过 10 分钟未确认的已派发审批和微信退款。支付 mismatched 或 created 超过一小时只提醒核对，不据此改账。
+%% 新购只开放标准版 138 元。高级版 198 元保留历史记录、原价续付、已签发会话、交付与售后。续付使用订单金额，忽略链接指定的版本。
+%% 历史未用凭证过期自动进入只读核对，查证实付、未用、未退后由人工审核全额原路退款。过期或退款在途仍保留主体，退款完成才解除该阻断。
+%% 巡检2 AuditInvariantsCommand（audit:invariants）已覆盖历史三表及现行 Intent/交付/回执/公开授权/素材退款；getAllStrict 失败非零退出；排队、证据在途宽限、公开后继版本与注销脱敏不误报。
+%% 现行已付订单停在 /app/order?n=... 订单详情内管理素材；/app/user/materials 无认领凭据时跳订单域。匿名认领后无历史订单也可经属主列表读取。OrderBenefitService::syncOrderStatus 不对现行交付应用历史时间进度。
+%% 今日确认购买额：历史 wx_voucher.purchase_time（排除现行交付订单）加现行 matched Intent.payment_confirmed_at；仅计渠道交易号证实的现行支付，未扣退款，不按 updated_at 归日。
+
+%% Updated: 2026-09-30 (decision graph is the only rendered SSOT)
+
+%% FILEMAP SURFACE REGISTRY
+%% Parse lines: PAGE/SCRIPT/SHELL/ENTRY tagged records; each record has a view-or-path and a matching filemap fid.
+%% 区隔：页面清单 SSOT，非决策图
+%% PAGE key=home method=GET path=/app/ view=views/pages/home/index.php fid=F0922
+%% SCRIPT parent=home path=assets/js/pages/home.js fid=F0086
+%% SCRIPT parent=home path=assets/js/pages/publish-city-picker.js fid=F0098
+%% SCRIPT parent=home path=assets/js/components/form-validation.js fid=F0076
+%% SCRIPT parent=home path=assets/js/components/photo-preview.js fid=F0078
+%% SCRIPT parent=home path=assets/js/components/photo-uploader.js fid=F0079
+%% SCRIPT parent=home path=assets/js/components/textarea-counter.js fid=F0080
+%% SCRIPT parent=home path=assets/weui/js/lrz.min.js fid=F0119
+%% SCRIPT parent=home path=assets/weui/js/picker.city.js fid=F0125
+%% PAGE key=login method=GET path=/app/login view=views/pages/auth/wechat.php fid=F0918
+%% SCRIPT parent=login path=assets/js/pages/auth-wechat.js fid=F0084
+%% PAGE key=checkout method=GET|POST path=/app/payment/checkout view=views/pages/payment/checkout.php fid=F0926
+%% SCRIPT parent=checkout path=assets/js/pages/payment-checkout.js fid=F0091
+%% SCRIPT parent=checkout path=assets/js/pages/payment-wechat-jsapi.js fid=F0093
+%% SCRIPT parent=checkout path=assets/js/pages/payment-wechat.js fid=F0094
+%% SCRIPT parent=checkout path=assets/js/pages/payment-alipay.js fid=F0090
+%% SCRIPT parent=checkout path=assets/js/pages/payment-status-poller.js fid=F0092
+%% SCRIPT parent=checkout path=assets/weui/js/qrcode.js fid=F0127
+%% SCRIPT parent=checkout path=views/pages/payment/partials/gateway_jsapi.php fid=F0928
+%% SCRIPT parent=checkout path=views/pages/payment/partials/gateway_wechat.php fid=F0929
+%% SCRIPT parent=checkout path=views/pages/payment/partials/gateway_alipay.php fid=F0927
+%% SCRIPT parent=checkout path=views/pages/payment/partials/brand_icon.php fid=F1057
+%% checkout gateway SCRIPT records attach as optional extraJs by payment context
+%% PAGE key=recovery method=GET|POST path=/app/payment/checkout view=views/pages/payment/recovery.php fid=F0930
+%% PAGE key=success method=GET path=/app/buy/success view=views/pages/buy/success.php fid=F0919
+%% SCRIPT parent=success path=assets/js/pages/buy-success.js fid=F0085
+%% SCRIPT parent=success path=assets/weui/js/qrcode.js fid=F0127
+%% PAGE key=orders method=GET path=/app/orders view=views/pages/order/list.php fid=F0925
+%% SCRIPT parent=orders path=assets/js/pages/order-list.js fid=F0088
+%% PAGE key=order method=GET path=/app/order view=views/pages/order/detail.php fid=F0924
+%% SCRIPT parent=order path=assets/js/pages/order-detail.js fid=F0087
+%% PAGE key=account method=GET path=/app/user view=views/pages/account/settings.php fid=F0916
+%% SCRIPT parent=account path=assets/js/pages/account-settings.js fid=F0082
+%% PAGE key=materials method=GET path=/app/user/materials view=views/pages/account/materials.php fid=F0915
+%% SCRIPT parent=materials path=assets/js/pages/account-materials.js fid=F0081
+%% PAGE key=public_material method=GET path=/p/{public_id} view=views/pages/delivery/public.php fid=F0920
+%% SCRIPT parent=public_material path=assets/js/pages/poster-photo-recovery.js fid=F0096
+%% PAGE key=recovered method=GET path=/p/{public_id} view=views/pages/delivery/recovered.php fid=F0921
+%% PAGE key=managed_aftersales method=GET|POST path=/app/delivery/aftersales view=views/pages/managed-after-sales/apply.php fid=F0923
+%% SCRIPT parent=managed_aftersales path=assets/js/components/textarea-counter.js fid=F0080
+%% PAGE key=historical_aftersales method=GET|POST path=/app/aftersales view=views/pages/after-sales/apply.php fid=F0917
+%% SCRIPT parent=historical_aftersales path=assets/js/pages/aftersales-apply.js fid=F0083
+%% SCRIPT parent=historical_aftersales path=assets/js/components/textarea-counter.js fid=F0080
+%% PAGE key=voucher_claim method=GET|POST path=/app/voucher/claim view=views/pages/voucher/claim.php fid=F0935
+%% SCRIPT parent=voucher_claim path=assets/js/pages/voucher-claim.js fid=F0099
+%% PAGE key=voucher_claim_error method=GET path=/app/voucher/claim view=views/pages/voucher/claim-error.php fid=F0934
+%% SCRIPT parent=voucher_claim_error path=assets/js/pages/voucher-claim.js fid=F0099
+%% PAGE key=voucher_entry_error method=GET path=/app/voucher view=views/pages/voucher/entry-error.php fid=F0936
+%% PAGE key=voucher_refund method=GET|POST path=/app/voucher/refund view=views/pages/voucher/refund.php fid=F0937
+%% SCRIPT parent=voucher_refund path=assets/js/pages/voucher-refund.js fid=F0100
+%% SCRIPT parent=voucher_refund path=assets/js/components/textarea-counter.js fid=F0080
+%% PAGE key=poster_page method=- path=/page/{order}.html view=views/pages/poster/page.php fid=F0932
+%% SCRIPT parent=poster_page path=assets/js/pages/poster-public.js fid=F0097
+%% SCRIPT parent=poster_page path=assets/js/pages/poster-photo-recovery.js fid=F0096
+%% PAGE key=poster_a4 method=- path=/haibao/a4/{order} view=views/pages/poster/a4.php fid=F0931
+%% SCRIPT parent=poster_a4 path=assets/js/pages/poster-a4.js fid=F0095
+%% SCRIPT parent=poster_a4 path=assets/js/pages/poster-photo-recovery.js fid=F0096
+%% SCRIPT parent=poster_a4 path=assets/weui/js/qrcode.js fid=F0127
+%% SCRIPT parent=poster_a4 path=track.php fid=F0907
+%% PAGE key=poster_phone method=- path=/haibao/phone/{order} view=views/pages/poster/phone.php fid=F0933
+%% SCRIPT parent=poster_phone path=assets/js/pages/poster-photo-recovery.js fid=F0096
+%% PAGE key=wxpreview method=- path=/wxpreview/{order} view=views/pages/wxpreview/show.php fid=F0939
+%% SCRIPT parent=wxpreview path=assets/js/pages/wxpreview-show.js fid=F0101
+%% ENTRY parent=wxpreview path=controllers/wxpreview/index.php fid=F0184
+%% PAGE key=legal_agreement method=GET path=/app/public/legal/agreement.html view=public/legal/agreement.html fid=F0497
+%% SCRIPT parent=legal_agreement path=assets/js/components/legal-document.js fid=F0077
+%% PAGE key=legal_privacy method=GET path=/app/public/legal/privacy.html view=public/legal/privacy.html fid=F0500
+%% SCRIPT parent=legal_privacy path=assets/js/components/legal-document.js fid=F0077
+%% PAGE key=legal_vas method=GET path=/app/public/legal/value-added-service-agreement.html view=public/legal/value-added-service-agreement.html fid=F0504
+%% SCRIPT parent=legal_vas path=assets/js/components/legal-document.js fid=F0077
+%% PAGE key=admin_login method=GET path=/app/admin/index.php?action=login view=admin/views/auth/notice.php fid=F0051
+%% SCRIPT parent=admin_login path=admin/assets/js/login.js fid=F0033
+%% PAGE key=admin_login_error method=- path=admin_auth_error view=admin/views/auth/error.php fid=F0050
+%% PAGE key=admin_home method=GET path=/app/admin/?page=home view=admin/views/home/index.php fid=F0054
+%% PAGE key=admin_orders method=GET path=/app/admin/?page=orders view=admin/views/orders/index.php fid=F0061
+%% SCRIPT parent=admin_orders path=admin/assets/js/pages/orders.js fid=F0036
+%% PAGE key=admin_refund method=GET path=/app/admin/?page=refund view=admin/views/refund/index.php fid=F0062
+%% SCRIPT parent=admin_refund path=admin/assets/js/pages/refund.js fid=F0037
+%% PAGE key=admin_aftersales method=GET path=/app/admin/?page=aftersales view=admin/views/managed-aftersales/index.php fid=F0059
+%% SCRIPT parent=admin_aftersales path=admin/assets/js/pages/managed-aftersales.js fid=F0034
+%% PAGE key=admin_managed_refunds method=GET path=/app/admin/?page=managed-refunds view=admin/views/managed-refunds/index.php fid=F0060
+%% SCRIPT parent=admin_managed_refunds path=admin/assets/js/pages/managed-refunds.js fid=F0035
+%% PAGE key=admin_system method=GET path=/app/admin/?page=system view=admin/views/system/index.php fid=F0063
+%% SCRIPT parent=admin_system path=admin/assets/js/pages/system.js fid=F0038
+%% SHELL key=front view=views/layouts/base.php fid=F0913
+%% SCRIPT parent=front path=assets/weui/js/zepto.min.js fid=F0133
+%% SCRIPT parent=front path=assets/weui/js/zepto.weui.js fid=F0134
+%% SCRIPT parent=front path=assets/js/common/csrf-interceptor.js fid=F0075
+%% SCRIPT parent=front path=assets/js/common/app-bootstrap.js fid=F0074
+%% SCRIPT parent=front path=assets/js/pages/page-ui.js fid=F0089
+%% SCRIPT parent=front path=assets/css/common.css fid=F0064
+%% SHELL key=payment view=views/layouts/payment.php fid=F0914
+%% SCRIPT parent=payment path=assets/css/common.css fid=F0064
+%% SHELL key=admin view=admin/views/layout/header.php fid=F0057
+%% SCRIPT parent=admin path=admin/views/layout/sidebar.php fid=F0058
+%% SCRIPT parent=admin path=admin/views/layout/footer.php fid=F0056
+%% SCRIPT parent=admin path=admin/views/layout/_ticket-helper.php fid=F0055
+%% SCRIPT parent=admin path=assets/js/common/csrf-interceptor.js fid=F0075
+%% SCRIPT parent=admin path=admin/assets/js/components.js fid=F0031
+%% SCRIPT parent=admin path=admin/assets/js/secure-actions.js fid=F0039
+%% SCRIPT parent=admin path=admin/assets/js/interactions.js fid=F0032
+%% SCRIPT parent=admin path=assets/css/common.css fid=F0064
+%% SCRIPT parent=admin path=admin/views/components/health-signals.php fid=F0052
+%% SCRIPT parent=admin path=admin/views/components/pagination.php fid=F0053
+%% SCRIPT parent=admin path=core/modules/AdminPage/AdminPageDefinition.php fid=F0223
+
+%% PublicPoster 与 OrderRepository::buildDueForSearchSubmitSql 均以 NOT EXISTS wx_pet_deliveries 排除现行交付；现行行即使 SUCCESS/USING 也不授予历史公开资格。
+%% 历史十位数字编号仅 PublicPoster 接受，不扩大现行购买/认领编号；照片与分享元数据不输出上传源路径，loadPhoto 经原 GET 入口按版本摘要读取，I/O 后复核公开资格。
+%% RasterImageSource 位于 InputSafety，只共享受限图片 I/O；旧产线不调用现行交付或生成状态。

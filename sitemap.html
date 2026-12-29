@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="微寻宠内部路由注册表：可见页面、现行路由、Admin 配置、公开静态资源、兼容层和拒绝边界。">
+<link rel="canonical" href="https://www.weixunchong.com/app/sitemap.html">
+<link rel="alternate" type="application/xml" title="XML Sitemap" href="https://www.weixunchong.com/app/sitemap.xml">
+<title>Admin 路由全览注册表 - 微寻宠</title>
+<link rel="icon" type="image/png" href="/app/assets/img/logo.png">
+<link rel="stylesheet" href="/app/assets/weui/css/weui.css">
+<link rel="stylesheet" href="/app/assets/weui/css/weuix.css">
+<link rel="stylesheet" href="/app/assets/css/common.css?v=430221859">
+</head>
+<body ontouchstart class="flow-page app-static-page sitemap-page">
+<div class="flow-shell flow-shell--wide">
+  <main class="flow-content page-bd">
+    <div class="page-hd sitemap-hero">
+      <div class="sitemap-hero-brand">
+        <img src="/app/assets/img/logo.png" alt="" class="sitemap-hero-logo" width="48" height="48">
+        <div class="sitemap-hero-titles">
+          <p class="sitemap-hero-eyebrow">微寻宠 · 内部巡检</p>
+          <h1 class="page-hd-title">Admin 路由全览注册表</h1>
+        </div>
+      </div>
+      <p class="page-hd-desc">本页已于 2026-09-27 按可见页面、现行路由、Admin 配置、公开静态资源、兼容层与 deny 边界重建。它服务 Admin / 研发 / 运营巡检，声明 noindex,nofollow，不进入公开 SEO sitemap。</p>
+      <div class="sitemap-hero-meta">
+        <span class="flow-status" data-status="cancelled">noindex,nofollow</span>
+        <span class="flow-status" data-status="active">Admin 巡检</span>
+        <a class="flow-mini-pill sitemap-hero-link" href="/app/sitemap.xml">公开 XML Sitemap</a>
+      </div>
+    </div>
+
+    <article class="weui-article sitemap-intro">
+      <p>公开可索引 URL 只看 <a href="/app/sitemap.xml">sitemap.xml</a>（A1、E1–E8、电子书）。本页先列可见 HTML 画面，再列登录态、管理后台 G1–G8、Webhook、兼容跳转、410 和拒绝暴露边界。</p>
+      <p>可见画面口径：浏览器能渲染的 HTML（含同址错误/找回态）。不含 JSON、Webhook、上传、轮询、PDF、<code>admin/health.php</code>。公开交付仍以 nginx rewrite 的站根 URL 为准；<code>/app/poster/*</code> 与 <code>/app/delivery/public/*</code> 是内部落点。</p>
+      <p>分类口径：配置路由按 <code>GET/POST/ANY /app/path</code> 保留事实；查询态样例单列；只有无额外身份、订单或签名凭据的安全入口可点击；参数不完整、仅供示例、JSON 轮询及 POST-only 路由保留为不可点击的路由事实，不是产品入口。</p>
+      <p>路由来源：<code>config/routes.php</code> 加载 <code>home, buy, voucher, payment, api, account, order, auth, delivery, poster</code>；Admin 来源：<code>admin/config/routes.php</code>；站根交付来源：<code>deploy/nginx-rewrite.conf</code>。</p>
+    </article>
+
+    <nav class="sitemap-toc" aria-label="分区导航">
+      <p class="sitemap-toc-label">快速跳转</p>
+      <div class="sitemap-toc-links">
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-visible">可见页</a>
+        <a class="sitemap-toc-link sitemap-toc-link--admin" href="#sitemap-00">00 Admin</a>
+        <a class="sitemap-toc-link sitemap-toc-link--admin" href="#sitemap-01">01 AJAX</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-02">02 首页</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-03">03 购买</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-04">04 凭证</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-05">05 已删发布</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-06">06 支付</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-07">07 API</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-08">08 账户</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-09">09 订单</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-10">10 登录</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-11">11 海报</a>
+        <a class="sitemap-toc-link sitemap-toc-link--front" href="#sitemap-12">12 查询态</a>
+        <a class="sitemap-toc-link sitemap-toc-link--public" href="#sitemap-13">13 站根</a>
+        <a class="sitemap-toc-link sitemap-toc-link--legal" href="#sitemap-14">14 合规</a>
+        <a class="sitemap-toc-link sitemap-toc-link--assets" href="#sitemap-15">15 前台资源</a>
+        <a class="sitemap-toc-link sitemap-toc-link--admin" href="#sitemap-16">16 Admin 资源</a>
+        <a class="sitemap-toc-link sitemap-toc-link--legacy" href="#sitemap-17">17 兼容</a>
+        <a class="sitemap-toc-link sitemap-toc-link--deny" href="#sitemap-18">18 deny</a>
+        <a class="sitemap-toc-link sitemap-toc-link--ops" href="#sitemap-19">19 CLI</a>
+        <a class="sitemap-toc-link sitemap-toc-link--ops" href="#sitemap-20">20 索引</a>
+      </div>
+    </nav>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-visible">
+    <div class="weui-cells__title">前台页面</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/"><span class="weui-cell__bd">首页下单</span><span class="weui-cell__ft">A1 GET /app/</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/login"><span class="weui-cell__bd">微信登录</span><span class="weui-cell__ft">B1 GET /app/login</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/payment/checkout"><span class="weui-cell__bd">支付收银台</span><span class="weui-cell__ft">A2 ANY /app/payment/checkout · GET /app/buy 回到此页</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/buy/success"><span class="weui-cell__bd">付款结果</span><span class="weui-cell__ft">A3 GET /app/buy/success</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/buy/payment-recovery"><span class="weui-cell__bd">付款结果（旧恢复链接）</span><span class="weui-cell__ft">A4 GET /app/buy/payment-recovery · 仍渲染付款结果</span></div>
+      <a class="weui-cell weui-cell_access" href="/app/user"><span class="weui-cell__bd">我的</span><span class="weui-cell__ft">B2 GET /app/user</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/user/materials"><span class="weui-cell__bd">我的素材（兼容入口）</span><span class="weui-cell__ft">B3 GET /app/user/materials · 无认领参数 302 到订单</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/orders"><span class="weui-cell__bd">我的订单</span><span class="weui-cell__ft">B4 GET /app/orders</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/order"><span class="weui-cell__bd">订单详情</span><span class="weui-cell__ft">B5 GET /app/order</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/aftersales"><span class="weui-cell__bd">申请退款或人工处理</span><span class="weui-cell__ft">B6 ANY /app/aftersales</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/delivery/aftersales"><span class="weui-cell__bd">素材售后申请</span><span class="weui-cell__ft">B7 GET /app/delivery/aftersales</span></div>
+      <a class="weui-cell weui-cell_access" href="/app/voucher"><span class="weui-cell__bd">待使用凭证（兼容入口）</span><span class="weui-cell__ft">D1 GET /app/voucher · 无码 302 待使用订单</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/voucher/claim"><span class="weui-cell__bd">确认绑定凭证</span><span class="weui-cell__ft">D2 GET /app/voucher/claim</span></div>
+      <div class="weui-cell"><span class="weui-cell__bd">领取失败</span><span class="weui-cell__ft">D2 同址 · claim-error</span></div>
+      <div class="weui-cell"><span class="weui-cell__bd">无法打开凭证</span><span class="weui-cell__ft">D1 同址 · entry-error</span></div>
+      <a class="weui-cell weui-cell_access" href="/app/voucher/refund"><span class="weui-cell__bd">凭证退款</span><span class="weui-cell__ft">D5 ANY /app/voucher/refund</span></a>
+    </div>
+    <div class="weui-cells__title">公开物料</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/p/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"><span class="weui-cell__bd">托管公开页</span><span class="weui-cell__ft">C1 /p/{publicId}</span></div>
+      <div class="weui-cell"><span class="weui-cell__bd">已找回</span><span class="weui-cell__ft">C2 同址 recovered · noindex</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/page/20260605000000abcdef01.html"><span class="weui-cell__bd">寻宠专页</span><span class="weui-cell__ft">C3 /page/{order}.html</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/haibao/a4/20260605000000abcdef01"><span class="weui-cell__bd">A4 海报</span><span class="weui-cell__ft">C4 /haibao/a4/{order}</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/haibao/phone/20260605000000abcdef01"><span class="weui-cell__bd">手机海报</span><span class="weui-cell__ft">C5 /haibao/phone/{order}</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/wxpreview/20260605000000abcdef01"><span class="weui-cell__bd">朋友圈预览</span><span class="weui-cell__ft">C6 /wxpreview/{order}</span></div>
+    </div>
+    <div class="weui-cells__title">法律、跳转与错误</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/agreement.html"><span class="weui-cell__bd">用户服务协议</span><span class="weui-cell__ft">E1</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy.html"><span class="weui-cell__bd">隐私保护政策</span><span class="weui-cell__ft">E2</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/value-added-service-agreement.html"><span class="weui-cell__bd">寻+服务协议</span><span class="weui-cell__ft">E3</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/personal-information-protection-guidelines.html"><span class="weui-cell__bd">个人信息保护指引</span><span class="weui-cell__ft">E4</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/collection-list.html"><span class="weui-cell__bd">收集个人信息明示清单</span><span class="weui-cell__ft">E5</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy/info-table.html"><span class="weui-cell__bd">个人信息及用途对照表</span><span class="weui-cell__ft">E6</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy/android-sdk.html"><span class="weui-cell__bd">Android SDK 说明</span><span class="weui-cell__ft">E7</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy/ad-partner.html"><span class="weui-cell__bd">广告合作伙伴信息表</span><span class="weui-cell__ft">E8</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/redirect/gongzhonghao.html"><span class="weui-cell__bd">关注公众号</span><span class="weui-cell__ft">H1</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/redirect/gongyi.html"><span class="weui-cell__bd">公益跳转提示</span><span class="weui-cell__ft">H2</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/404.html"><span class="weui-cell__bd">静态 404</span><span class="weui-cell__ft">F4</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/404-cant-visit-others.html"><span class="weui-cell__bd">静态无权查看</span><span class="weui-cell__ft">F5</span></a>
+      <div class="weui-cell"><span class="weui-cell__bd">动态无权查看</span><span class="weui-cell__ft">F1 views/error/403.php</span></div>
+      <div class="weui-cell"><span class="weui-cell__bd">动态找不到页面</span><span class="weui-cell__ft">F2 views/error/404.php</span></div>
+      <div class="weui-cell"><span class="weui-cell__bd">动态服务失败</span><span class="weui-cell__ft">F3 views/error/500.php</span></div>
+      <a class="weui-cell weui-cell_access" href="/app/sitemap.html"><span class="weui-cell__bd">本页 · 内部巡检</span><span class="weui-cell__ft">P35 GET /app/sitemap.html</span></a>
+    </div>
+    <div class="weui-cells__title">后台</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/admin/"><span class="weui-cell__bd">后台登录门</span><span class="weui-cell__ft">G1 未登录 GET /app/admin/</span></a>
+      <div class="weui-cell"><span class="weui-cell__bd">后台登录失败</span><span class="weui-cell__ft">G2 同址 notice.php</span></div>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=home"><span class="weui-cell__bd">今日工作</span><span class="weui-cell__ft">G3 GET /app/admin/index.php?page=home</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=orders"><span class="weui-cell__bd">订单</span><span class="weui-cell__ft">G4 GET /app/admin/index.php?page=orders</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=refund"><span class="weui-cell__bd">退款审核</span><span class="weui-cell__ft">G5 GET /app/admin/index.php?page=refund</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=aftersales"><span class="weui-cell__bd">素材售后</span><span class="weui-cell__ft">G6 GET /app/admin/index.php?page=aftersales</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=managed-refunds"><span class="weui-cell__bd">素材退款</span><span class="weui-cell__ft">G7 GET /app/admin/index.php?page=managed-refunds</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=system"><span class="weui-cell__bd">运维</span><span class="weui-cell__ft">G8 GET /app/admin/index.php?page=system</span></a>
+      <div class="weui-cell"><span class="weui-cell__bd">后台入口异常</span><span class="weui-cell__ft">独立 weui-msg · error.php</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--admin" id="sitemap-00">
+    <div class="weui-cells__title">00 · Admin 页面与入口</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/admin/"><span class="weui-cell__bd">GET /app/admin/</span><span class="weui-cell__ft">G1 未登录 / G3 已登录默认入口</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php"><span class="weui-cell__bd">GET /app/admin/index.php</span><span class="weui-cell__ft">Admin 入口文件</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=home"><span class="weui-cell__bd">GET /app/admin/index.php?page=home</span><span class="weui-cell__ft">G3 DashboardHome@index · 今日工作</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=orders"><span class="weui-cell__bd">GET /app/admin/index.php?page=orders</span><span class="weui-cell__ft">G4 AdminOrder@index · 订单</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=refund"><span class="weui-cell__bd">GET /app/admin/index.php?page=refund</span><span class="weui-cell__ft">G5 Refund@index · 退款审核</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=aftersales"><span class="weui-cell__bd">GET /app/admin/index.php?page=aftersales</span><span class="weui-cell__ft">G6 AdminManagedAfterSales@index · 素材售后</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=managed-refunds"><span class="weui-cell__bd">GET /app/admin/index.php?page=managed-refunds</span><span class="weui-cell__ft">G7 ManagedRefund@index · 素材退款</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/index.php?page=system"><span class="weui-cell__bd">GET /app/admin/index.php?page=system</span><span class="weui-cell__ft">G8 System@index · 运维</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/health.php"><span class="weui-cell__bd">GET /app/admin/health.php</span><span class="weui-cell__ft">Health payload</span></a>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--admin" id="sitemap-01">
+    <div class="weui-cells__title">01 · Admin 动作、AJAX 与系统只读接口</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=orders&amp;action=refund"><span class="weui-cell__bd">POST /app/admin/index.php?page=orders&amp;action=refund</span><span class="weui-cell__ft">AdminOrder@refund · AJAX / 无布局</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=orders&amp;action=verify"><span class="weui-cell__bd">POST /app/admin/index.php?page=orders&amp;action=verify</span><span class="weui-cell__ft">AdminOrder@verify · AJAX / 无布局</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=refund_review"><span class="weui-cell__bd">POST /app/admin/index.php?page=refund_review</span><span class="weui-cell__ft">Refund@review · AJAX / 无布局</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=aftersales&amp;action=claim"><span class="weui-cell__bd">POST /app/admin/index.php?page=aftersales&amp;action=claim</span><span class="weui-cell__ft">AdminManagedAfterSales@claim · 单条接单</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=aftersales&amp;action=complete"><span class="weui-cell__bd">POST /app/admin/index.php?page=aftersales&amp;action=complete</span><span class="weui-cell__ft">AdminManagedAfterSales@complete · 单条回复完成</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=aftersales&amp;action=candidate"><span class="weui-cell__bd">POST /app/admin/index.php?page=aftersales&amp;action=candidate</span><span class="weui-cell__ft">AdminManagedAfterSales@candidate · 创建候选版本</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=aftersales&amp;action=unavailable"><span class="weui-cell__bd">POST /app/admin/index.php?page=aftersales&amp;action=unavailable</span><span class="weui-cell__ft">AdminManagedAfterSales@unavailable · 记录无法交付</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=managed-refunds&amp;action=approve"><span class="weui-cell__bd">POST /app/admin/index.php?page=managed-refunds&amp;action=approve</span><span class="weui-cell__ft">ManagedRefund@approve · 逐笔审核并提交退款</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=managed-refunds&amp;action=verify"><span class="weui-cell__bd">POST /app/admin/index.php?page=managed-refunds&amp;action=verify</span><span class="weui-cell__ft">ManagedRefund@verify · 核对微信退款结果</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?page=managed-refunds&amp;action=retry_closure"><span class="weui-cell__bd">POST /app/admin/index.php?page=managed-refunds&amp;action=retry_closure</span><span class="weui-cell__ft">ManagedRefund@retryClosure · 仅补关闭已退款素材</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?controller=system&amp;action=executeRefund"><span class="weui-cell__bd">POST /app/admin/index.php?controller=system&amp;action=executeRefund</span><span class="weui-cell__ft">System@executeRefund · SystemController 独立动作</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?controller=system&amp;action=getRefundStats"><span class="weui-cell__bd">POST /app/admin/index.php?controller=system&amp;action=getRefundStats</span><span class="weui-cell__ft">System@getRefundStats · SystemController 独立动作</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?controller=system&amp;action=viewLogs"><span class="weui-cell__bd">POST /app/admin/index.php?controller=system&amp;action=viewLogs</span><span class="weui-cell__ft">System@viewLogs · SystemController 独立动作</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/admin/index.php?action=logout"><span class="weui-cell__bd">POST /app/admin/index.php?action=logout</span><span class="weui-cell__ft">Admin logout · CSRF</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/admin/index.php?dt_k=example&amp;dt_t=0&amp;dt_s=example"><span class="weui-cell__bd">GET /app/admin/index.php?dt_k=...&amp;dt_t=...&amp;dt_s=...</span><span class="weui-cell__ft">DashboardTicket 首跳核销</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-02">
+    <div class="weui-cells__title">02 · 前台路由：首页与首页 API</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/"><span class="weui-cell__bd">GET /app/</span><span class="weui-cell__ft">A1 Home@index · 首页下单</span></a>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-03">
+    <div class="weui-cells__title">03 · 前台路由：购买与成功枢纽</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-method="ANY" data-route-path="/app/buy"><span class="weui-cell__bd">ANY /app/buy</span><span class="weui-cell__ft">Buy@pay · 首页表单提交 / 恢复收银台</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/buy/success"><span class="weui-cell__bd">GET /app/buy/success</span><span class="weui-cell__ft">A3 Buy@successPage · 付款结果</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/buy/payment-recovery"><span class="weui-cell__bd">GET /app/buy/payment-recovery</span><span class="weui-cell__ft">A4 Buy@paymentRecovery · 兼容入口，渲染付款结果</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/buy/claim-status"><span class="weui-cell__bd">GET /app/buy/claim-status</span><span class="weui-cell__ft">Buy@claimStatus · 交付状态轮询</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/buy/claim-token"><span class="weui-cell__bd">POST /app/buy/claim-token</span><span class="weui-cell__ft">Buy@claimToken · H5 领取 token</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-04">
+    <div class="weui-cells__title">04 · 前台路由：凭证领取、核销与退款</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/voucher/refund"><span class="weui-cell__bd">ANY /app/voucher/refund</span><span class="weui-cell__ft">D5 VoucherRefund@request · 凭证退款</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/voucher/claim"><span class="weui-cell__bd">GET /app/voucher/claim</span><span class="weui-cell__ft">D2 VoucherClaim@claim · 确认绑定</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/voucher/claim"><span class="weui-cell__bd">POST /app/voucher/claim</span><span class="weui-cell__ft">D2 VoucherClaim@claim · 提交绑定</span></div>
+      <a class="weui-cell weui-cell_access" href="/app/voucher"><span class="weui-cell__bd">GET /app/voucher</span><span class="weui-cell__ft">D1 VoucherUse@use · 兼容入口，无码 302 待使用订单</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/voucher/XC00000000"><span class="weui-cell__bd">GET /app/voucher/{code:XC[A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9]}</span><span class="weui-cell__ft">D1/D4 VoucherUse@use · pending 则 302 退款确认</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-05">
+    <div class="weui-cells__title">05 · 已删除：凭证发布</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/publish"><span class="weui-cell__bd">410 /app/publish</span><span class="weui-cell__ft">凭证发布已删除，直接 404</span></div>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/publish/submit"><span class="weui-cell__bd">410 /app/publish/submit</span><span class="weui-cell__ft">发布提交已删除，直接 404</span></div>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/voucher/redeem"><span class="weui-cell__bd">410 /app/voucher/redeem</span><span class="weui-cell__ft">核销 POST 已删除，直接 404</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-06">
+    <div class="weui-cells__title">06 · 前台路由：支付收银台与回调</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/notify/wechat"><span class="weui-cell__bd">POST /app/notify/wechat</span><span class="weui-cell__ft">PaymentNotify@notifyWechat · 微信支付通知</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/notify/alipay"><span class="weui-cell__bd">POST /app/notify/alipay</span><span class="weui-cell__ft">PaymentNotify@notifyAlipay · 支付宝支付通知</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/notify/wechat/refund"><span class="weui-cell__bd">POST /app/notify/wechat/refund</span><span class="weui-cell__ft">PaymentNotify@notifyWechatRefund · 微信退款通知</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/notify/alipay/refund"><span class="weui-cell__bd">POST /app/notify/alipay/refund</span><span class="weui-cell__ft">PaymentNotify@notifyAlipayRefund · 支付宝退款通知</span></div>
+      <div class="weui-cell" data-route-method="ANY" data-route-path="/app/payment/checkout"><span class="weui-cell__bd">ANY /app/payment/checkout</span><span class="weui-cell__ft">A2 PaymentCheckout@checkout · 确认并支付</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/payment/checkout/restart"><span class="weui-cell__bd">POST /app/payment/checkout/restart</span><span class="weui-cell__ft">PaymentCheckout@restart · 超时后重开收银台</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/payment/checkout/abort-attempt"><span class="weui-cell__bd">POST /app/payment/checkout/abort-attempt</span><span class="weui-cell__ft">PaymentCheckout@abortAttempt · 取消未确认支付尝试</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/payment/check-status"><span class="weui-cell__bd">GET /app/payment/check-status</span><span class="weui-cell__ft">Payment@checkStatus · 支付状态轮询</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-07">
+    <div class="weui-cells__title">07 · 前台路由：跨页面 API、草稿与上传</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/api/draft/save"><span class="weui-cell__bd">POST /app/api/draft/save</span><span class="weui-cell__ft">Draft@save · 草稿保存</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/api/draft/get"><span class="weui-cell__bd">GET /app/api/draft/get</span><span class="weui-cell__ft">Draft@get · 草稿读取</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/api/draft/preview"><span class="weui-cell__bd">POST /app/api/draft/preview</span><span class="weui-cell__ft">Draft@preview · 草稿预览</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/upload/image"><span class="weui-cell__bd">POST /app/upload/image</span><span class="weui-cell__ft">Upload@image · 图片上传</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/upload/h5"><span class="weui-cell__bd">POST /app/upload/h5</span><span class="weui-cell__ft">Upload@h5Image · H5 图片上传</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/api/upload"><span class="weui-cell__bd">POST /app/api/upload</span><span class="weui-cell__ft">Upload@apiImage · 通用上传</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/api/validate"><span class="weui-cell__bd">POST /app/api/validate</span><span class="weui-cell__ft">Api@validate · 表单校验</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-08">
+    <div class="weui-cells__title">08 · 前台路由：账户设置</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/user"><span class="weui-cell__bd">GET /app/user</span><span class="weui-cell__ft">B2 Account@settings · 我的</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/user/materials"><span class="weui-cell__bd">GET /app/user/materials</span><span class="weui-cell__ft">B3 Account@materials · 兼容入口，无认领参数 302 到订单</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/user/materials/download"><span class="weui-cell__bd">GET /app/user/materials/download?t=…</span><span class="weui-cell__ft">Account@downloadMaterial · OpenID 受限短时下载</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/public"><span class="weui-cell__bd">POST /app/user/materials/public</span><span class="weui-cell__ft">Account@publicMaterialAction · owner、CSRF、短时 opaque locator</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/clue"><span class="weui-cell__bd">POST /app/user/materials/clue</span><span class="weui-cell__ft">Account@clueAction · 线索处理</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/update"><span class="weui-cell__bd">POST /app/user/materials/update</span><span class="weui-cell__ft">Account@requestMaterialUpdate · 更正走失资料</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/expedite"><span class="weui-cell__bd">POST /app/user/materials/expedite</span><span class="weui-cell__ft">Account@requestMaterialExpedite · owner、CSRF、短时 opaque locator</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/claim/request"><span class="weui-cell__bd">POST /app/user/materials/claim/request</span><span class="weui-cell__ft">Account@requestMaterialClaimOtp · 认领验证码</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/claim/verify"><span class="weui-cell__bd">POST /app/user/materials/claim/verify</span><span class="weui-cell__ft">Account@verifyMaterialClaimOtp · 完成素材认领</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/recover/request"><span class="weui-cell__bd">POST /app/user/materials/recover/request</span><span class="weui-cell__ft">Account@requestMaterialRecoveryOtp · 找回已付订单验证码</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/materials/recover/verify"><span class="weui-cell__bd">POST /app/user/materials/recover/verify</span><span class="weui-cell__ft">Account@verifyMaterialRecoveryOtp · 验证并绑定已付订单</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/logout"><span class="weui-cell__bd">POST /app/user/logout</span><span class="weui-cell__ft">Account@logout · 账户登出</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/user/delete"><span class="weui-cell__bd">POST /app/user/delete</span><span class="weui-cell__ft">Account@submitDelete · 账户注销提交</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/delivery/public/{publicId}/clue"><span class="weui-cell__bd">POST /app/delivery/public/{publicId}/clue</span><span class="weui-cell__ft">ManagedPublic@submitClue · 访客线索提交</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/delivery/aftersales"><span class="weui-cell__bd">GET /app/delivery/aftersales</span><span class="weui-cell__ft">B7 ManagedAfterSales@apply · 申请人工处理</span></div>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/delivery/aftersales"><span class="weui-cell__bd">POST /app/delivery/aftersales</span><span class="weui-cell__ft">ManagedAfterSales@apply · owner 人工处理提交</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-09">
+    <div class="weui-cells__title">09 · 前台路由：订单与售后</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/order"><span class="weui-cell__bd">GET /app/order</span><span class="weui-cell__ft">B5 Order@detail · 订单详情</span></div>
+      <a class="weui-cell weui-cell_access" href="/app/orders"><span class="weui-cell__bd">GET /app/orders</span><span class="weui-cell__ft">B4 Order@list · 我的订单</span></a>
+      <div class="weui-cell" data-route-method="POST" data-route-path="/app/order/sync"><span class="weui-cell__bd">POST /app/order/sync</span><span class="weui-cell__ft">Order@syncStatus · 订单状态同步</span></div>
+      <div class="weui-cell" data-route-method="ANY" data-route-path="/app/aftersales"><span class="weui-cell__bd">ANY /app/aftersales</span><span class="weui-cell__ft">B6 AfterSales@apply · 申请退款或人工处理</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-10">
+    <div class="weui-cells__title">10 · 前台路由：登录与 OAuth</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/login"><span class="weui-cell__bd">GET /app/login</span><span class="weui-cell__ft">B1 Auth@wechat · 微信登录</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/login/start"><span class="weui-cell__bd">GET /app/login/start</span><span class="weui-cell__ft">Auth@start · OAuth 拉起</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/login/callback"><span class="weui-cell__bd">GET /app/login/callback</span><span class="weui-cell__ft">Auth@callback · OAuth callback</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-11">
+    <div class="weui-cells__title">11 · 前台路由：公开交付与海报</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/poster/page/20260605000000abcdef01"><span class="weui-cell__bd">GET /app/poster/page/{order:[A-Za-z0-9]+}</span><span class="weui-cell__ft">C3 Poster@page · 内部落点</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/poster/a4/20260605000000abcdef01"><span class="weui-cell__bd">GET /app/poster/a4/{order:[A-Za-z0-9]+}</span><span class="weui-cell__ft">C4 Poster@a4 · 内部落点</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/poster/phone/20260605000000abcdef01"><span class="weui-cell__bd">GET /app/poster/phone/{order:[A-Za-z0-9]+}</span><span class="weui-cell__ft">C5 Poster@phone · 内部落点</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/delivery/public/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"><span class="weui-cell__bd">GET /app/delivery/public/{publicId:[a-f0-9]{32}}</span><span class="weui-cell__ft">C1/C2 ManagedPublic@show · noindex</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--front" id="sitemap-12">
+    <div class="weui-cells__title">12 · 查询态样例与 subject 约束入口</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/orders?status=pending_use"><span class="weui-cell__bd">GET /app/orders?status=pending_use</span><span class="weui-cell__ft">Order@list · 待填写凭证</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/orders?status=aftersales"><span class="weui-cell__bd">GET /app/orders?status=aftersales</span><span class="weui-cell__ft">Order@list · 售后列表</span></a>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/order?n=20260605000000abcdef01"><span class="weui-cell__bd">GET /app/order?n={order}</span><span class="weui-cell__ft">Order@detail · 需本人 subject</span></div>
+      <div class="weui-cell" data-route-method="GET" data-route-path="/app/voucher?code=XC00000000"><span class="weui-cell__bd">GET /app/voucher?code={code}</span><span class="weui-cell__ft">VoucherUse@use · query code 样例</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--public" id="sitemap-13">
+    <div class="weui-cells__title">13 · 站根公开交付 rewrite</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/page/20260605000000abcdef01.html"><span class="weui-cell__bd">https://www.weixunchong.com/page/{order}.html</span><span class="weui-cell__ft">C3 → /app/poster/page/{order}</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/haibao/a4/20260605000000abcdef01"><span class="weui-cell__bd">https://www.weixunchong.com/haibao/a4/{order}</span><span class="weui-cell__ft">C4 → /app/poster/a4/{order}</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/haibao/phone/20260605000000abcdef01"><span class="weui-cell__bd">https://www.weixunchong.com/haibao/phone/{order}</span><span class="weui-cell__ft">C5 → /app/poster/phone/{order}</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/wxpreview/20260605000000abcdef01"><span class="weui-cell__bd">https://www.weixunchong.com/wxpreview/{order}</span><span class="weui-cell__ft">C6 → controllers/wxpreview/index.php</span></div>
+      <div class="weui-cell" data-example-url="https://www.weixunchong.com/p/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"><span class="weui-cell__bd">https://www.weixunchong.com/p/{publicId}</span><span class="weui-cell__ft">C1/C2 → /app/delivery/public/{publicId} · noindex</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--legal" id="sitemap-14">
+    <div class="weui-cells__title">14 · 静态合规、电子书、跳转与错误资源</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/agreement.html"><span class="weui-cell__bd">用户服务协议</span><span class="weui-cell__ft">E1</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy.html"><span class="weui-cell__bd">隐私保护政策</span><span class="weui-cell__ft">E2</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/value-added-service-agreement.html"><span class="weui-cell__bd">寻+服务协议</span><span class="weui-cell__ft">E3</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/collection-list.html"><span class="weui-cell__bd">收集个人信息明示清单</span><span class="weui-cell__ft">E5</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/personal-information-protection-guidelines.html"><span class="weui-cell__bd">个人信息保护指引</span><span class="weui-cell__ft">E4</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy/info-table.html"><span class="weui-cell__bd">个人信息及用途对照表</span><span class="weui-cell__ft">E6</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy/ad-partner.html"><span class="weui-cell__bd">广告合作伙伴信息表</span><span class="weui-cell__ft">E8</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/legal/privacy/android-sdk.html"><span class="weui-cell__bd">Android SDK 说明</span><span class="weui-cell__ft">E7</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/ebook/FindMyPet.pdf"><span class="weui-cell__bd">FindMyPet.pdf</span><span class="weui-cell__ft">ebook</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/ebook/FindMyCat.pdf"><span class="weui-cell__bd">FindMyCat.pdf</span><span class="weui-cell__ft">ebook</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/ebook/FindMyDog.pdf"><span class="weui-cell__bd">FindMyDog.pdf</span><span class="weui-cell__ft">ebook</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/redirect/gongyi.html"><span class="weui-cell__bd">公益跳转提示</span><span class="weui-cell__ft">H2</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/redirect/gongzhonghao.html"><span class="weui-cell__bd">关注公众号</span><span class="weui-cell__ft">H1</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/404.html"><span class="weui-cell__bd">public/404.html</span><span class="weui-cell__ft">F4 静态 404</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/public/404-cant-visit-others.html"><span class="weui-cell__bd">public/404-cant-visit-others.html</span><span class="weui-cell__ft">F5 静态无权查看</span></a>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--assets" id="sitemap-15">
+    <div class="weui-cells__title">15 · 前台 CSS 与业务 JS</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/assets/weui/css/weui.css"><span class="weui-cell__bd">CSS /app/assets/weui/css/weui.css</span><span class="weui-cell__ft">front CSS</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/weui/css/weuix.css"><span class="weui-cell__bd">CSS /app/assets/weui/css/weuix.css</span><span class="weui-cell__ft">front CSS</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/css/common.css"><span class="weui-cell__bd">CSS /app/assets/css/common.css</span><span class="weui-cell__ft">front CSS</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/weui/js/picker.city.js"><span class="weui-cell__bd">JS /app/assets/weui/js/picker.city.js</span><span class="weui-cell__ft">weui · home city picker</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/common/app-bootstrap.js"><span class="weui-cell__bd">JS /app/assets/js/common/app-bootstrap.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/common/csrf-interceptor.js"><span class="weui-cell__bd">JS /app/assets/js/common/csrf-interceptor.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/components/form-validation.js"><span class="weui-cell__bd">JS /app/assets/js/components/form-validation.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/components/legal-document.js"><span class="weui-cell__bd">JS /app/assets/js/components/legal-document.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/components/photo-preview.js"><span class="weui-cell__bd">JS /app/assets/js/components/photo-preview.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/components/photo-uploader.js"><span class="weui-cell__bd">JS /app/assets/js/components/photo-uploader.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/components/textarea-counter.js"><span class="weui-cell__bd">JS /app/assets/js/components/textarea-counter.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/account-materials.js"><span class="weui-cell__bd">JS /app/assets/js/pages/account-materials.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/account-settings.js"><span class="weui-cell__bd">JS /app/assets/js/pages/account-settings.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/aftersales-apply.js"><span class="weui-cell__bd">JS /app/assets/js/pages/aftersales-apply.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/auth-wechat.js"><span class="weui-cell__bd">JS /app/assets/js/pages/auth-wechat.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/buy-success.js"><span class="weui-cell__bd">JS /app/assets/js/pages/buy-success.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/home.js"><span class="weui-cell__bd">JS /app/assets/js/pages/home.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/order-detail.js"><span class="weui-cell__bd">JS /app/assets/js/pages/order-detail.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/order-list.js"><span class="weui-cell__bd">JS /app/assets/js/pages/order-list.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/page-ui.js"><span class="weui-cell__bd">JS /app/assets/js/pages/page-ui.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/payment-alipay.js"><span class="weui-cell__bd">JS /app/assets/js/pages/payment-alipay.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/payment-checkout.js"><span class="weui-cell__bd">JS /app/assets/js/pages/payment-checkout.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/payment-status-poller.js"><span class="weui-cell__bd">JS /app/assets/js/pages/payment-status-poller.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/payment-wechat-jsapi.js"><span class="weui-cell__bd">JS /app/assets/js/pages/payment-wechat-jsapi.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/payment-wechat.js"><span class="weui-cell__bd">JS /app/assets/js/pages/payment-wechat.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/material-render-check.js"><span class="weui-cell__bd">JS /app/assets/js/pages/material-render-check.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/poster-a4.js"><span class="weui-cell__bd">JS /app/assets/js/pages/poster-a4.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/poster-photo-recovery.js"><span class="weui-cell__bd">JS /app/assets/js/pages/poster-photo-recovery.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/poster-public.js"><span class="weui-cell__bd">JS /app/assets/js/pages/poster-public.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/publish-city-picker.js"><span class="weui-cell__bd">JS /app/assets/js/pages/publish-city-picker.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/voucher-claim.js"><span class="weui-cell__bd">JS /app/assets/js/pages/voucher-claim.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/voucher-refund.js"><span class="weui-cell__bd">JS /app/assets/js/pages/voucher-refund.js</span><span class="weui-cell__ft">front business</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/js/pages/wxpreview-show.js"><span class="weui-cell__bd">JS /app/assets/js/pages/wxpreview-show.js</span><span class="weui-cell__ft">front business</span></a>
+    </div>
+    <div class="sitemap-list">VIEW views/components/page-header.php
+VIEW views/components/radio-group.php
+VIEW views/components/result-card.php
+VIEW views/error/403.php
+VIEW views/error/404.php
+VIEW views/error/500.php
+VIEW views/error/_document.php
+VIEW views/layouts/base.php
+VIEW views/layouts/payment.php
+VIEW views/pages/account/materials.php
+VIEW views/pages/account/settings.php
+VIEW views/pages/after-sales/apply.php
+VIEW views/pages/auth/wechat.php
+VIEW views/pages/buy/success.php
+VIEW views/artifacts/pet-material.php
+VIEW views/artifacts/render-check.php
+VIEW views/pages/delivery/public.php
+VIEW views/pages/delivery/recovered.php
+VIEW views/pages/home/index.php
+VIEW views/pages/managed-after-sales/apply.php
+VIEW views/pages/order/detail.php
+VIEW views/pages/order/list.php
+VIEW views/pages/payment/checkout.php
+VIEW views/pages/payment/partials/brand_icon.php
+VIEW views/pages/payment/partials/gateway_alipay.php
+VIEW views/pages/payment/partials/gateway_jsapi.php
+VIEW views/pages/payment/partials/gateway_wechat.php
+VIEW views/pages/payment/recovery.php
+VIEW views/pages/poster/a4.php
+VIEW views/pages/poster/page.php
+VIEW views/pages/poster/phone.php
+VIEW views/pages/voucher/claim-error.php
+VIEW views/pages/voucher/claim.php
+VIEW views/pages/voucher/entry-error.php
+VIEW views/pages/voucher/refund.php
+VIEW views/pages/wxpreview/show.php</div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--admin" id="sitemap-16">
+    <div class="weui-cells__title">16 · Admin WeUI/common 静态资源</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/assets/weui/css/weui.css"><span class="weui-cell__bd">CSS /app/assets/weui/css/weui.css</span><span class="weui-cell__ft">WeUI bundle</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/weui/css/weuix.css"><span class="weui-cell__bd">CSS /app/assets/weui/css/weuix.css</span><span class="weui-cell__ft">WeUI bundle</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/assets/css/common.css"><span class="weui-cell__bd">CSS /app/assets/css/common.css</span><span class="weui-cell__ft">admin scope</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/components.js"><span class="weui-cell__bd">JS /app/admin/assets/js/components.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/interactions.js"><span class="weui-cell__bd">JS /app/admin/assets/js/interactions.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/login.js"><span class="weui-cell__bd">JS /app/admin/assets/js/login.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/pages/managed-aftersales.js"><span class="weui-cell__bd">JS /app/admin/assets/js/pages/managed-aftersales.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/pages/managed-refunds.js"><span class="weui-cell__bd">JS /app/admin/assets/js/pages/managed-refunds.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/pages/orders.js"><span class="weui-cell__bd">JS /app/admin/assets/js/pages/orders.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/pages/refund.js"><span class="weui-cell__bd">JS /app/admin/assets/js/pages/refund.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/pages/system.js"><span class="weui-cell__bd">JS /app/admin/assets/js/pages/system.js</span><span class="weui-cell__ft">admin</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/admin/assets/js/secure-actions.js"><span class="weui-cell__bd">JS /app/admin/assets/js/secure-actions.js</span><span class="weui-cell__ft">admin</span></a>
+    </div>
+    <div class="sitemap-list">VIEW admin/views/auth/error.php
+VIEW admin/views/auth/notice.php
+VIEW admin/views/components/health-signals.php
+VIEW admin/views/components/pagination.php
+VIEW admin/views/home/index.php
+VIEW admin/views/layout/_ticket-helper.php
+VIEW admin/views/layout/footer.php
+VIEW admin/views/layout/header.php
+VIEW admin/views/layout/sidebar.php
+VIEW admin/views/managed-aftersales/index.php
+VIEW admin/views/managed-refunds/index.php
+VIEW admin/views/orders/index.php
+VIEW admin/views/refund/index.php
+VIEW admin/views/system/index.php</div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--legacy" id="sitemap-17">
+    <div class="weui-cells__title">17 · 兼容、301/302 与 410 附录</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/dashboard/"><span class="weui-cell__bd">301 /app/dashboard/*</span><span class="weui-cell__ft">→ /app/admin/*</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/user/delete"><span class="weui-cell__bd">301 /app/user/delete GET</span><span class="weui-cell__ft">→ /app/user#delete-section</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/controllers/weixin/index.php"><span class="weui-cell__bd">302 /app/controllers/weixin/index.php</span><span class="weui-cell__ft">→ /app/login</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/controllers/weixin/login.php"><span class="weui-cell__bd">302 /app/controllers/weixin/login.php</span><span class="weui-cell__ft">→ /app/login/start</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/controllers/weixin/callback.php"><span class="weui-cell__bd">302 /app/controllers/weixin/callback.php</span><span class="weui-cell__ft">→ /app/login/callback</span></a>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/controllers/notify-voucher.php"><span class="weui-cell__bd">410 /app/controllers/notify-voucher.php</span><span class="weui-cell__ft">Gone</span></div>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/controllers/notify-voucher-alipay.php"><span class="weui-cell__bd">410 /app/controllers/notify-voucher-alipay.php</span><span class="weui-cell__ft">Gone</span></div>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/controllers/pay-voucher.php"><span class="weui-cell__bd">410 /app/controllers/pay-voucher.php</span><span class="weui-cell__ft">Gone</span></div>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/controllers/pay-voucher-alipay.php"><span class="weui-cell__bd">410 /app/controllers/pay-voucher-alipay.php</span><span class="weui-cell__ft">Gone</span></div>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/controllers/ip_proxy.php"><span class="weui-cell__bd">410 /app/controllers/ip_proxy.php</span><span class="weui-cell__ft">Gone</span></div>
+      <div class="weui-cell" data-route-boundary="gone" data-route-path="/app/controllers/fetch_top_info.php"><span class="weui-cell__bd">410 /app/controllers/fetch_top_info.php</span><span class="weui-cell__ft">Gone</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--deny" id="sitemap-18">
+    <div class="weui-cells__title">18 · deny 附录：HTTP 拒绝暴露边界</div>
+    <div class="weui-cells">
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/AGENTS.md"><span class="weui-cell__bd">404 /app/*.md / governance md</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/docs/"><span class="weui-cell__bd">404 /app/docs/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/tmp/"><span class="weui-cell__bd">404 /app/tmp/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/TMP/"><span class="weui-cell__bd">404 /app/TMP/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/.kiro/"><span class="weui-cell__bd">404 /app/.kiro/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/vendor/"><span class="weui-cell__bd">404 /app/vendor/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/tasks/"><span class="weui-cell__bd">404 /app/tasks/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/core/"><span class="weui-cell__bd">404 /app/core/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/config/"><span class="weui-cell__bd">404 /app/config/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/database/"><span class="weui-cell__bd">404 /app/database/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/scripts/"><span class="weui-cell__bd">404 /app/scripts/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/tools/"><span class="weui-cell__bd">404 /app/tools/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/tests/"><span class="weui-cell__bd">404 /app/tests/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/logs/"><span class="weui-cell__bd">404 /app/logs/</span><span class="weui-cell__ft">deny</span></div>
+      <div class="weui-cell" data-route-boundary="deny" data-route-path="/app/rate_limit/"><span class="weui-cell__bd">404 /app/rate_limit/</span><span class="weui-cell__ft">deny</span></div>
+    </div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--ops" id="sitemap-19">
+    <div class="weui-cells__title">19 · Ops：CLI 与 cron 参考</div>
+    <div class="sitemap-list">php bin/console audit:invariants              资金安全状态机不变量巡检（只读，违规时非零退出码）
+php bin/console backlog:monitor               积压告警监控（有积压时以非零退出码返回）
+php bin/console db:cleanup                    历史数据清理（pending_vouchers + refund_requests 过期行）
+php bin/console delivery:expire-public        关闭到期的 managed 寻宠公开页（每小时 cron；flock 防重入）
+php bin/console delivery:process              生成受控寻宠素材并写入可信回执（每分钟 cron；flock 防重入）
+php bin/console delivery:purge-artifacts      删除注销账号遗留的 managed 私有 COS 素材（每分钟 cron；flock 防重入）
+php bin/console delivery:recover-expedited    重新排队已催促的失败寻宠素材（每分钟 cron；flock 防重入）
+php bin/console queue:process                 处理待发卡券补偿队列（每 5 分钟 cron；flock 防重入）
+php bin/console refund:process                处理已批准退款补偿队列（每 5 分钟 cron；flock 防重入）
+php bin/console search:status                 搜索引擎收录可见性诊断（提交量 + URL 健康抽查）
+php bin/console search:submit                 向百度与头条提交最近 24 小时寻宠专页 URL（配置缺失时静默跳过）
+php bin/console sms:process                   核验并发送服务短信（每分钟，默认关闭）</div>
+    </section>
+
+    <section class="sitemap-block sitemap-block--ops" id="sitemap-20">
+    <div class="weui-cells__title">20 · Ops：索引文件与配置事实源</div>
+    <div class="weui-cells">
+      <a class="weui-cell weui-cell_access" href="/app/sitemap.xml"><span class="weui-cell__bd">GET /app/sitemap.xml</span><span class="weui-cell__ft">公开 SEO 子集</span></a>
+      <a class="weui-cell weui-cell_access" href="/app/sitemap.html"><span class="weui-cell__bd">GET /app/sitemap.html</span><span class="weui-cell__ft">本页 · noindex</span></a>
+    </div>
+    <div class="sitemap-list">Repo-only config/routes/*.php        前台路由事实源
+Repo-only admin/config/routes.php      Admin 路由事实源
+Repo-only deploy/nginx-rewrite.conf    生产 nginx rewrite 镜像
+Repo-only docs/robots.txt.snapshot     生产 robots 快照
+Repo-only filemap.tsv                  Git 文件清单</div>
+    </section>
+
+    <footer class="weui-footer">
+      <p class="weui-footer__links">
+        <a href="/app/admin/" class="weui-footer__link">Admin</a>
+        <a href="/app/" class="weui-footer__link">前台首页</a>
+        <a href="/app/sitemap.xml" class="weui-footer__link">XML Sitemap</a>
+      </p>
+      <p class="weui-footer__text">© 微寻宠 · Admin 内部路由注册表</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

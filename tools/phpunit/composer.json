@@ -1,0 +1,17 @@
+{
+  "name": "weixunchong/phpunit-tool",
+  "description": "PHPUnit runtime for the PHP 7.4 application",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^7.4.33",
+    "phpunit/phpunit": "^9.6"
+  },
+  "config": {
+    "sort-packages": true,
+    "preferred-install": "dist",
+    "platform": {
+      "php": "7.4.33"
+    }
+  }
+}

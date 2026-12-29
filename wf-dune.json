@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "wf-dune-map",
+      "argv": [
+        "python3",
+        ".wf-dune/check-map.py"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "id": "composer-ci",
+      "argv": [
+        "composer",
+        "ci"
+      ],
+      "timeout_seconds": 3600
+    }
+  ]
+}

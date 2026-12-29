@@ -1,0 +1,33 @@
+# Third-party sources and licenses
+
+Keep the [package license](LICENSE), the notices below, and the notices inside each file.
+This local integration has no Tencent endorsement.
+
+## Tencent
+
+- [WeUI](https://github.com/Tencent/weui/tree/7a6f8ad7700d0d6f1361dbe5e2942b4b129e7a7e) supplies the 2.6.26 visual reference.
+  See the [original notice](dist/LICENSE) for the MIT terms and other notices.
+  The package keeps [the reference CSS](dist/style/weui.css) separate from the application styles.
+- [WeUI.js](https://github.com/Tencent/weui.js) version 1.2.17 supplies the reference runtime.
+  See [its license](dist/WEUI-JS-LICENSE.txt) and [the baseline record](dist/baseline.json).
+  The reference demos include Zepto and WAH. Keep their embedded notices.
+- [WeUI Design](https://github.com/weui/weui-design) has separate terms.
+  The package excludes the original design files and fonts. Check the upstream terms before reuse.
+
+## logoove and dependencies
+
+The application uses [logoove WeUI](https://github.com/logoove/weui/tree/c77dc69d7e0c600bf061c8d1a593c12dc0f18a59).
+Keep the [logoove license](dist/LOGOOVE-LICENSE.txt).
+The core bundle includes Zepto and `zepto.weui.js`. Preserve the credits for Template7, Framework7, and jquery-weui.
+
+Check the [plugin inventory](dist/plus/manifest.json) and the notice in each plugin.
+The QR code file includes qrcanvas 3.0.6 under the ISC license. The clipboard file includes an MIT notice.
+Each dependency retains its own terms. Keep the [parser notices](bin/PARSER-LICENSES.txt) with the CLI.
+
+## Local changes
+
+The application combines adapted HTML, CSS, and scripts. The CSS omits embedded icon fonts.
+Use the [HTML record](dist/html-provenance.json), [CSS record](dist/css-provenance.json), and
+[script patch report](dist/plus/patch-report.json) for the integration history.
+These records do not certify current file equality or dependency security.
+The package excludes the upstream business services and databases.

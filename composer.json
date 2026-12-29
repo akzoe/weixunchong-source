@@ -1,0 +1,91 @@
+{
+  "name": "weixunchong/app",
+  "description": "微寻宠 (WeXunChong) — 自研 MVC 项目",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=7.4",
+    "nyholm/psr7": "^1.8",
+    "psr/log": "^1.1",
+    "sentry/sentry": "^3.22",
+    "symfony/console": "^5.4",
+    "symfony/deprecation-contracts": "^2.5",
+    "symfony/http-client": "^5.4.53",
+    "symfony/options-resolver": "^5.4",
+    "symfony/service-contracts": "^2.5",
+    "symfony/string": "^5.4"
+  },
+  "require-dev": {
+    "nikic/php-parser": "^4.19",
+    "phpstan/phpstan": "^1.12",
+    "qossmic/deptrac-shim": "0.24.0"
+  },
+  "autoload": {
+    "classmap": ["core/", "controllers/"],
+    "exclude-from-classmap": [
+      "controllers/weixin/",
+      "controllers/wxpreview/"
+    ]
+  },
+  "config": {
+    "process-timeout": 1200,
+    "sort-packages": true,
+    "optimize-autoloader": false,
+    "preferred-install": "dist",
+    "allow-plugins": {
+      "php-http/discovery": true
+    },
+    "platform": {
+      "php": "7.4.33"
+    }
+  },
+  "scripts": {
+    "test": "bash tools/run-phpunit.sh --no-coverage",
+    "test:unit": "bash tools/run-phpunit.sh --testsuite unit",
+    "test:fund-path": "bash tools/run-fund-path-tests.sh",
+    "test:fund-path:interaction": "bash tools/run-fund-path-interaction-tests.sh",
+    "test:integration": "bash tools/run-integration-db.sh",
+    "test:coverage": "bash tools/run-phpunit.sh --coverage-html tests/coverage",
+    "deep-modules:inventory": "php tools/deep-modules/check-inventory.php --format=summary",
+    "deep-modules:boundaries": "php tools/deep-modules/check-module-boundaries.php --production-roots=core,controllers,admin,views,config --modules-root=core/modules --tests-root=tests --entrypoints=index.php,track.php,bin/console,tools/alert-webhook.php",
+    "deep-modules:cycles": "php tools/deep-modules/check-module-cycles.php --modules-root=core/modules",
+    "deep-modules:references": "php tools/deep-modules/check-references.php --format=summary --production-roots=core,controllers,admin,config,views,database,tasks,public --modules-root=core/modules --entrypoints=index.php,track.php,bin/console,tools/alert-webhook.php",
+    "deep-modules:probe-php74": "bash tools/deep-modules/probe-php74.sh",
+    "deep-modules": [
+      "@deep-modules:inventory",
+      "@deep-modules:boundaries",
+      "@deep-modules:cycles",
+      "@deep-modules:references"
+    ],
+    "phpstan": "phpstan analyse --memory-limit=512M",
+    "phpstan:baseline": "phpstan analyse --memory-limit=512M --generate-baseline",
+    "check-raw-echo": "bash tools/check-raw-echo.sh",
+    "check-css-tokens": "bash tools/check-css-tokens.sh",
+    "check-forbidden-words": "php tools/check_forbidden_words.php",
+    "lint": [
+      "bash tools/check-verify-harness.sh",
+      "@check-raw-echo",
+      "@check-css-tokens",
+      "@check-forbidden-words",
+      "@phpstan"
+    ],
+    "ci:checks": [
+      "bash tools/ci-php74-runtime.sh",
+      "@lint",
+      "@test:fund-path",
+      "@test:unit",
+      "@test:integration"
+    ],
+    "ci:php74-deep-modules": "bash tools/ci-php74-deep-modules.sh",
+    "ci:php74-syntax": "bash tools/ci-php74-docker.sh",
+    "check:dune-map": "python3 .wf-dune/check-map.py",
+    "ci": [
+      "composer validate --strict",
+      "@check:dune-map",
+      "@ci:checks",
+      "@ci:php74-deep-modules",
+      "@ci:php74-syntax",
+      "WXC_RELEASE_VERIFIED=1 bash tools/ci-receipt.sh write"
+    ]
+  }
+}

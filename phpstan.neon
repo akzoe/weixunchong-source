@@ -1,0 +1,33 @@
+parameters:
+    level: 3
+    bootstrapFiles:
+        - tools/phpstan-bootstrap.php
+    paths:
+        - core
+        - controllers
+        - admin/controllers
+    scanFiles:
+        - admin/DashboardController.php
+        - core/modules/AdminCollection/AdminCollectionWorkbench.php
+        - core/modules/AdminCollection/Internal/AdminCollectionPresentation.php
+        - core/modules/AdminCollection/Internal/AdminFilterState.php
+        - core/modules/AdminHealth/AdminHealthInterface.php
+        - core/modules/AdminPage/AdminPageDefinition.php
+        - core/modules/AdminSecurity/AdminOpService.php
+        - core/modules/AdminSecurity/DashboardConfig.php
+    excludePaths:
+        - controllers/weixin
+        - controllers/wxpreview
+        - admin/controllers/refund-request.php
+        - TMP
+        - tests
+        - scripts
+        - tools
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false
+    phpVersion: 70433
+    ignoreErrors:
+        - identifier: missingType.iterableValue
+
+includes:
+    - phpstan-baseline.neon

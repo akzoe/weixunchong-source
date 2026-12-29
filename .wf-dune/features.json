@@ -1,0 +1,15 @@
+{
+  "entry_globs": [
+    "controllers/*CheckoutController.php"
+  ],
+  "features": [
+    {
+      "name": "查看确认付款页",
+      "entry": "GET /app/payment/checkout",
+      "entry_file": "controllers/PaymentCheckoutController.php",
+      "implementation": "core/modules/PaymentOperations/CheckoutHandoff.php",
+      "guide": ".cursor/skills/verify-weixunchong/features/payment-checkout.md",
+      "check": "composer-ci"
+    }
+  ]
+}

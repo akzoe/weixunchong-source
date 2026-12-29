@@ -1,0 +1,28 @@
+-- 退款申请表
+CREATE TABLE IF NOT EXISTS `wx_refund_requests` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `voucher_id` int(11) NOT NULL COMMENT '卡券ID',
+  `voucher_code` varchar(16) NOT NULL COMMENT '卡券码',
+  `user_openid` varchar(64) NOT NULL COMMENT '用户OpenID',
+  `user_phone` varchar(20) DEFAULT NULL COMMENT '用户手机号',
+  `refund_reason` varchar(500) DEFAULT NULL COMMENT '退款原因',
+  `refund_amount` decimal(10,2) NOT NULL COMMENT '退款金额',
+  `status` enum('pending','approved','rejected','refunding','completed','failed') NOT NULL DEFAULT 'pending' COMMENT '状态：pending待审核，approved已批准，rejected已拒绝，refunding退款中，completed已完成，failed失败',
+  `active_refund_voucher_id` int(11) GENERATED ALWAYS AS (CASE WHEN `status` IN ('pending','approved','refunding','completed') THEN `voucher_id` ELSE NULL END) STORED COMMENT 'DB final guard for one active refund per voucher',
+  `admin_note` varchar(500) DEFAULT NULL COMMENT '管理员备注',
+  `approved_by` varchar(50) DEFAULT NULL COMMENT '审核人',
+  `approved_at` datetime DEFAULT NULL COMMENT '审核时间',
+  `refund_no` varchar(64) DEFAULT NULL COMMENT '退款单号',
+  `refund_time` datetime DEFAULT NULL COMMENT '退款完成时间',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '申请时间',
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_voucher_id` (`voucher_id`),
+  KEY `idx_voucher_code` (`voucher_code`),
+  KEY `idx_status` (`status`),
+  KEY `idx_created_at` (`created_at`),
+  KEY `idx_user_openid` (`user_openid`),
+  KEY `idx_user_phone_created` (`user_phone`, `created_at`),
+  UNIQUE KEY `uk_refund_no` (`refund_no`),
+  UNIQUE KEY `uk_active_refund_voucher` (`active_refund_voucher_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='退款申请表';

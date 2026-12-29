@@ -1,0 +1,13 @@
+# 仅供测试检查命令集合，请勿安装。监测目标使用保留域名。
+*/5 * * * * /usr/bin/php /srv/example.invalid/app/bin/console queue:process >> /srv/example.invalid/app/tmp/cron_pending_vouchers.log 2>&1
+* * * * * /usr/bin/php /srv/example.invalid/app/bin/console sms:process >> /srv/example.invalid/app/tmp/cron_sms.log 2>&1
+* * * * * /usr/bin/php /srv/example.invalid/app/bin/console delivery:process >> /srv/example.invalid/app/tmp/cron_pet_material_delivery.log 2>&1
+0 * * * * /usr/bin/php /srv/example.invalid/app/bin/console delivery:expire-public >> /srv/example.invalid/app/tmp/cron_pet_material_public_expiry.log 2>&1
+* * * * * /usr/bin/php /srv/example.invalid/app/bin/console delivery:purge-artifacts >> /srv/example.invalid/app/tmp/cron_pet_material_artifact_purge.log 2>&1
+* * * * * /usr/bin/php /srv/example.invalid/app/bin/console delivery:recover-expedited >> /srv/example.invalid/app/tmp/cron_pet_material_expedite.log 2>&1
+*/5 * * * * /usr/bin/php /srv/example.invalid/app/bin/console refund:process >> /srv/example.invalid/app/tmp/cron_refund_retries.log 2>&1
+*/10 * * * * /usr/bin/php /srv/example.invalid/app/bin/console backlog:monitor >> /srv/example.invalid/app/tmp/cron_monitor.log 2>&1
+0 3 * * * /usr/bin/php /srv/example.invalid/app/bin/console db:cleanup >> /srv/example.invalid/app/tmp/cron_cleanup.log 2>&1
+30 3 * * * /usr/bin/php /srv/example.invalid/app/bin/console audit:invariants >> /srv/example.invalid/app/tmp/cron_audit_invariants.log 2>&1
+0 * * * * /usr/bin/php /srv/example.invalid/app/bin/console search:submit >> /srv/example.invalid/app/logs/search_submit.log 2>&1
+*/15 * * * * cd /srv/example.invalid/app && BASE=https://example.invalid bash tools/health-poll.sh --once >> tmp/health-cron.log 2>&1

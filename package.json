@@ -1,0 +1,22 @@
+{
+  "name": "weixunchong-source",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "find controllers config core views -type f -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null && echo 'Root PHP syntax smoke tests passed'",
+    "test:a11y": "bash tools/run-a11y-e2e.sh",
+    "lint:legal": "php tools/check_forbidden_words.php"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@playwright/test": "^1.60.0",
+    "playwright": "^1.60.0"
+  },
+  "private": true
+}

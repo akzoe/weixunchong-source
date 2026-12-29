@@ -1,0 +1,494 @@
+/*! Front business page layer. Design tokens + generic WeUI patches live in weui.css; flow/order/status primitives live here in common.css. */
+:root {
+  --paper:#fefdfb;--sand:#f4f3f0;--ink:#1b1a18;--sky:#f0f8ff;--coral:#fff3ed;--lime:#eef773;
+  --card-edge:inset 0 0 0 1px #d1cdc7;--brand-grad-top: #15c569;
+  --card-radius: 18px;--control-radius: 8px;--control-radius-hairline:16px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --ds-primary: var(--weui-BRAND);--ds-color-primary-active: var(--common-FG-BRAND);--ds-text-display: 38px;
+  /* 只补冻结版本未定义的变量。 */
+  --weui-INFO: #576b95;--weui-ORANGE: #fab702;
+  --weui-FG-1: rgba(0,0,0,0.55);--weui-FG-2: rgba(0,0,0,0.3);--weui-FG-3: rgba(0,0,0,0.1);
+  --weui-BG-2: #fff;--weui-LINK: #576b95;--weui-BRAND-on: #fff;
+  --common-FG-MUTED: #55534e;--common-FG-LIGHT: rgba(0,0,0,0.3);--common-FG-BRAND: #0a6b30;
+  --common-BORDER-SUBTLE: rgba(0,0,0,0.1);--common-DARK-OVERLAY: rgba(0,0,0,0.82);
+}
+/* Tencent WeUI 2.6.26 · dist/style/widget @ 7a6f8ad7。仅补冻结版差异，页面尺寸与交互状态优先。 */
+.weui-agree{display:inline-flex;vertical-align:bottom;max-width:100%;box-sizing:border-box;text-align:left;overflow-wrap:break-word;hyphens:auto;line-height:1.4;}
+.weui-agree__text{min-width:0;}.weui-agree__checkbox{flex-shrink:0;}.weui-agree__checkbox+.weui-agree__text{margin-left:4px;}
+.weui-agree__checkbox[disabled],.weui-check[disabled]+.weui-icon-checked{opacity:.3;}.weui-switch{vertical-align:bottom;}
+button.weui-btn_mini,input.weui-btn_mini{width:auto;min-width:0;}.weui-loading{font-size:16px;}.weui-btn_loading .weui-loading{font-size:20px;}
+.weui-cell{line-height:1.41176471;}.weui-cell__bd,.weui-flex__item{min-width:0;}.weui-cell__ft button{vertical-align:bottom;}
+.weui-cells__title,.weui-cells__tips{line-height:1.4;}.weui-label{hyphens:auto;}.weui-input,.weui-textarea{font-family:inherit;}
+.weui-textarea{background:transparent;}.weui-textarea:not([rows]){height:80px;}.weui-textarea-counter{font-size:14px;}
+.weui-select{min-height:56px;padding-right:40px;box-sizing:border-box;vertical-align:bottom;color:var(--weui-FG-0);}
+div.weui-select{width:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;}
+.weui-form-preview__label{width:4.2em;}.weui-form-preview__value{color:var(--weui-FG-0);}
+button.weui-vcode-btn{position:relative;border:0;}button.weui-vcode-btn::after{content:"";position:absolute;inset:0 auto 0 0;border-left:1px solid var(--weui-FG-3);transform:scaleX(.5);transform-origin:left;}
+.weui-uploader{flex:1;}.weui-uploader__file{position:relative;overflow:hidden;}.weui-uploader__input-box{box-sizing:border-box;}
+.weui-uploader__input-box:active::before,.weui-uploader__input-box:active::after{opacity:.7;}
+.weui-gallery__img,.weui-gallery__opr{left:env(safe-area-inset-left);right:env(safe-area-inset-right);}.weui-gallery__img{top:env(safe-area-inset-top);}.weui-gallery__del:active{opacity:.5;}
+.weui-grids::before,.weui-grids::after,.weui-grid::before,.weui-grid::after{border-color:var(--weui-FG-3);}
+.weui-panel__hd{font-weight:500;}.weui-panel .weui-cells::after{display:none;}.weui-footer{line-height:1.4;}
+.weui-media-box__title{display:block;line-height:1.4;hyphens:auto;}.weui-media-box__desc{padding-top:4px;overflow-wrap:break-word;hyphens:auto;}
+.weui-article{line-height:1.6;overflow-wrap:break-word;hyphens:auto;padding:48px calc(24px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));}
+.weui-article h1{text-align:center;}.weui-article :is(h1,h2,h3,h4,h5,h6){line-height:1.4;}.weui-article img{vertical-align:bottom;}
+.weui-article ol,.weui-article ul{margin:0 0 24px 1.2em;}.weui-article ol{list-style:decimal;}.weui-article ul{list-style:disc;}.weui-article li,.weui-article li :is(ul,ol){margin-block:.5em;}
+.weui-msg:not([hidden]){display:flex;flex-direction:column;box-sizing:border-box;line-height:1.4;}.weui-msg__text-area{flex:1;line-height:1.6;overflow-wrap:break-word;hyphens:auto;}
+.weui-msg__extra-area{position:static;box-sizing:border-box;padding:0 32px;}.weui-msg__desc a{display:inline-block;vertical-align:baseline;}
+.weui-navbar__item{line-height:1.41176471;}.weui-navbar__item:first-child{padding-left:env(safe-area-inset-left);}.weui-navbar__item:last-child{padding-right:env(safe-area-inset-right);}
+.weui-link,.weui-link:visited,.weui-cells__tips a,.weui-msg__desc a{color:var(--weui-LINK);}.weui-link:active{opacity:.5;}
+.weui-actionsheet__action .weui-actionsheet__cell:last-child{padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+.weui-dialog{max-height:90%;overflow-wrap:break-word;hyphens:auto;}.weui-dialog:where(:not(dialog),[open]):where(:not([hidden])){display:flex;flex-direction:column;}
+.weui-dialog__title{line-height:1.4;}.weui-dialog__bd{overflow-y:auto;}.weui-dialog__ft{align-items:center;}.weui-dialog__btn{user-select:none;}
+.weui-loadmore .weui-loading{margin-right:8px;}.weui-loadmore__tips{font-size:14px;line-height:1.6;}
+.weui-toast__content{max-width:100%;font-size:14px;overflow-wrap:break-word;hyphens:auto;}.weui-toptips{border-radius:var(--control-radius);}
+a{font-weight:400;}
+.flow-wrap{display:block;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;word-break:break-word;-webkit-line-clamp:unset;}
+.flow-page a:focus-visible,.flow-page button:focus-visible,.flow-page summary:focus-visible{outline:2px solid var(--weui-INFO);outline-offset:2px;}.weui-cells_checkbox .weui-check:focus-visible+.weui-icon-checked{outline:2px solid var(--weui-BRAND);outline-offset:2px;}
+.weui-header .weui-header-left,.weui-header .weui-header-right{top:1px}.weui-header .weui-header-left{left:16px}.weui-header .weui-header-left a,.weui-header .weui-header-left button,.weui-header .weui-header-right a,.weui-header .weui-header-right button{display:inline-flex;box-sizing:border-box;min-width:44px;min-height:44px;align-items:center;justify-content:center;}.weui-header .weui-header-left a,.weui-header .weui-header-left button{justify-content:flex-start;}.flow-page .weui-header{box-sizing:border-box;min-height:48px;padding:env(safe-area-inset-top) 8px 0;border-bottom:1px solid rgba(0,0,0,0.06);background:var(--weui-BG-2,#fff)}.flow-page .weui-header .weui-header-title,.flow-page .weui-header h1{height:auto;min-height:44px;line-height:44px;color:var(--weui-FG-0);font-size:17px;font-weight:600}
+.flow-page .weui-header .weui-header-title{margin:0 80px;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;}
+.flow-page .weui-header-title:has(+.weui-header-right[aria-hidden="true"]){margin:0 56px;font-size:clamp(16px,5vw,17px);}
+.weui-cell[hidden]{display:none;}
+.weui-toptips{top:0;left:0;right:0;width:auto;margin:0;box-sizing:border-box;}
+.weui-btn:not(.weui-btn_mini):not(.weui-btn_xmini),.weui-btn:not(.weui-btn_mini):not(.weui-btn_xmini):active:before{border-radius:var(--control-radius);}
+.weui-btn:not(.weui-btn_mini):not(.weui-btn_xmini):after{border-radius:var(--control-radius-hairline);}
+.home-page a,body.flow-page a,.flow-page a,.checkout-page a,.visual-page a,.payment-gateway-page a{text-decoration:none;}
+.flow-page .flow-card,.flow-page .flow-section,.flow-page .flow-row-main,.flow-page .weui-media-box__desc,.flow-page .weui-article,.flow-page .flow-card a,.flow-page .flow-card b,.flow-page .flow-section a,.flow-page .flow-section b,.flow-page .weui-media-box__desc a{min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+.weui-media-box__desc a{color:var(--weui-INFO);}
+body.app-static-page .flow-content section>div,body.app-static-page .flow-content code{overflow-wrap:anywhere;word-break:break-word;white-space:normal;}
+body.app-static-page .weui-cell{align-items:flex-start;}
+body.app-static-page .weui-cell__bd{min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+body.app-static-page .weui-cell__ft{flex:0 1 auto;max-width:54%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.45;}
+.home-page{background:var(--weui-BG-1,#f7f7f7);}
+.flow-page .is-visually-hidden,.home-page .is-visually-hidden,.is-visually-hidden,.is-tracking-pixel{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;border:0 !important;margin:-1px !important;opacity:0 !important;padding:0 !important;pointer-events:none !important;}
+.home-page .plan-cmp{margin:0;font-size:14px;}.home-page .plan-cmp__row{padding:11px 16px;}.home-page .plan-cmp__row--head{padding:12px 16px;background:var(--weui-BG-2,#fff);}
+.home-page .plan-cmp__bd{color:var(--common-FG-MUTED);}.home-page .plan-cmp__bd--strong{font-weight:600;color:var(--weui-FG-0);}
+.home-page .plan-cmp__ft{min-width:60px;text-align:center;color:var(--weui-FG-0);}.home-page .plan-cmp__ft--strong{font-weight:600;}
+.home-page .plan-cmp__mark--has{color:var(--common-FG-BRAND);}.home-page .plan-cmp__mark--miss{color:var(--common-FG-MUTED);}
+.home-page .plan-cmp__info{display:inline-flex;width:1.5em;height:1.5em;align-items:center;justify-content:center;font-size:1em !important;line-height:1;margin-left:4px;vertical-align:-1px;color:var(--weui-INFO)!important;}
+.home-page .plan-cmp__row--info{cursor:pointer;user-select:none;}
+.home-page .plan-cmp__row--info[aria-expanded="true"] .plan-cmp__info{color:var(--common-FG-BRAND)!important;}
+.home-page .plan-cmp__row--info:hover,.home-page .plan-cmp__row--info[aria-expanded="true"]{background:var(--weui-BG-1,#f7f7f7);}
+.home-page .plan-cmp__row--info:focus-visible{outline:2px solid var(--ds-primary);outline-offset:-2px;}
+.home-page .home-top{position:relative;overflow:hidden;margin-right:calc(50% - 50vw);margin-bottom:12px;margin-left:calc(50% - 50vw);padding:calc(10px + env(safe-area-inset-top)) 0 16px;color:#fff;background:linear-gradient(168deg,#098140 0%,#06783f 46%,#056937 100%);border-radius:0 0 var(--control-radius) var(--control-radius);}
+.home-page .home-nav,.home-page .home-brand{display:flex;align-items:center;}
+.home-page .home-nav{position:relative;justify-content:space-between;gap:12px;width:min(calc(100vw - 32px),968px);min-height:48px;margin:0 auto;padding:6px 0 10px;}
+.home-page .home-brand{min-width:0;gap:10px;}.home-page .home-logo{width:40px;height:40px;flex:none;border:0;background:#fff;object-fit:cover;}
+.home-page .home-brand h1{margin:0;color:#fff;font-size:22px;font-weight:600;line-height:1.3;}.home-page .home-brand p{margin-top:2px;color:inherit;font-size:13px;line-height:1.4;}
+.home-page .plan-card__flag{display:inline-flex;min-height:24px;align-items:center;white-space:nowrap;}
+.home-page .home-card{overflow:hidden;border:0;background:transparent;}
+.home-page .home-hero-card{position:relative;display:flex;width:min(calc(100vw - 32px),968px);flex-direction:column;align-items:center;margin:0 auto;padding:10px 0 2px;text-align:center;}
+.home-page .home-hero-copy{min-width:0;width:min(100%,560px);}
+.home-page .home-hero-card h2{max-width:15em;margin:0 auto;color:#fff;font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25;text-wrap:balance;}
+.home-page .home-hero-card p{max-width:20em;margin:6px auto 0;color:inherit;font-size:14px;line-height:1.5;}
+.home-page .home-main{padding:0 12px 26px;}
+.home-page .form-section>.weui-cells,.home-page .plan-comparison .plan-cmp,.home-page .uploader-panel,.home-page .plan-card__flag,.home-page .home-toast{border-radius:var(--control-radius);}
+/* 首页设计语言收敛（2026-07-02）：对齐 flow/checkout 的「BG-1 灰底 + 白卡分组」微信表单式样，每个表单分组一张圆角白卡。 */
+.home-page .form-section>.weui-cells,.home-page .plan-comparison .plan-cmp{margin-top:0;overflow:hidden;background:var(--weui-BG-2,#fff);}
+.home-page .form-section>.weui-cells::before,.home-page .form-section>.weui-cells::after,.home-page .plan-comparison .plan-cmp::before,.home-page .plan-comparison .plan-cmp::after{display:none;}
+.home-page .form-section{margin-top:20px;}.home-page .form-section:first-child{margin-top:12px;}
+.home-page .form-section__title{margin:0 16px 8px;color:var(--weui-FG-1,rgba(0,0,0,0.55));font-size:14px;font-weight:500;}
+.home-page #homeStepPlan .plan-list+.form-section__title{margin-top:16px;}
+.home-page .form-field{flex-wrap:wrap;}
+.home-page .agreement-field,.flow-page .agreement-field{display:block;}
+.flow-page .agreement-field .weui-agree{padding:.5em 0;}
+.home-page .agreement-field label{display:inline;align-items:flex-start;box-sizing:border-box;min-width:44px;position:relative;vertical-align:top;}
+.flow-page .agreement-field label{display:inline-flex;align-items:flex-start;gap:6px;box-sizing:border-box;min-width:44px;min-height:44px;position:relative;vertical-align:top;}
+.home-page .agreement-field .weui-agree__checkbox,.flow-page .agreement-field .weui-agree__checkbox{position:absolute;width:1px;height:1px;margin:0;opacity:0;}
+.home-page .agreement-field .agreement-radio,.flow-page .agreement-field .agreement-radio{position:relative;flex:0 0 auto;margin:0.15em 6px 0 0;vertical-align:top;}
+.home-page .agreement-field .weui-agree__checkbox:checked+.agreement-radio,.flow-page .agreement-field .weui-agree__checkbox:checked+.agreement-radio{background-color:var(--weui-BRAND);background-image:none;border-color:var(--weui-BRAND);}
+.home-page .agreement-field .weui-agree__checkbox:checked+.agreement-radio::after,.flow-page .agreement-field .weui-agree__checkbox:checked+.agreement-radio::after{content:"";position:absolute;left:3px;top:4px;width:8px;height:4px;border-bottom:2px solid #fff;border-left:2px solid #fff;transform:rotate(-45deg);}
+.home-page .agreement-field .weui-agree__checkbox:focus-visible+.agreement-radio,.flow-page .agreement-field .weui-agree__checkbox:focus-visible+.agreement-radio{box-shadow:inset 0 0 0 2px var(--weui-BG-2,#fff),0 0 0 2px var(--weui-BRAND);}
+.home-page .agreement-field{box-sizing:border-box;padding:8px 4px;}
+.home-page .agreement-field .weui-agree{display:block;box-sizing:border-box;width:100%;padding:0;font-size:14px;line-height:1.6;}
+.home-page .agreement-field .weui-agree + .weui-agree{margin-top:4px;}
+.home-page .agreement-field .weui-agree{color:var(--weui-FG-1,rgba(0,0,0,0.55));}
+.home-page .agreement-field .weui-agree__text{min-width:0;max-width:72ch;line-height:1.6;color:inherit;}
+.home-page .agreement-field .weui-agree>.weui-agree__text{display:inline;}
+.home-page .agreement-field label::before,.flow-page .agreement-field label::before{content:"";position:absolute;top:0;left:0;width:44px;height:44px;}
+.flow-page .agreement-field .weui-agree>.weui-agree__text{display:block;padding-left:calc(18px + 6px);}
+.home-page .agreement-field .weui-agree__text a,.flow-page .agreement-field .weui-agree__text a{color:var(--weui-INFO);text-decoration:underline;text-underline-offset:2px;}
+.home-page .agreement-field .weui-agree__text a{display:inline;min-height:0;}
+.home-page .selector-card p,.home-page .plan-card p{margin:0;color:var(--weui-FG-0,rgba(0,0,0,0.9));font-size:17px;font-weight:500;line-height:1.4;}
+.home-page .plan-card .weui-cell__bd span{display:block;margin-top:2px;color:var(--common-FG-MUTED);font-size:14px;line-height:1.45;}
+.home-page .plan-card__price{display:block;margin-top:6px;color:var(--weui-BRAND);font-size:20px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;}
+.home-page .plan-item.is-active .plan-item__name,.home-page .plan-item.is-active .plan-item__desc,.home-page .plan-item.is-active .plan-item__price{color:var(--common-FG-BRAND);}
+.home-submit-price{font-variant-numeric:tabular-nums;}
+.home-page .plan-card .weui-cell__bd .plan-item__name{display:inline;}
+.home-page .plan-card .weui-cell__bd .plan-card__flag{display:inline-flex;align-items:center;min-height:24px;margin-left:6px;padding:0 7px;background:rgba(87,107,149,0.12);color:var(--weui-INFO,#576b95);font-size:13px;font-weight:500;white-space:nowrap;vertical-align:1px;}
+.home-page .plan-preview{margin:0 0 16px;}
+.home-page .selector-card input,.home-page .plan-card input{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;margin:0;opacity:0;visibility:visible;pointer-events:none;}/* 单选卡原生 radio：weuix .weui-form-checkbox 是 visibility:hidden 0×0；改为全卡覆盖不可见实盒恢复焦点与组语义。 */
+/* Selector/Plan 单选项 — weui+ weui-icon-radio 圆形单选框在左，emoji/价格内容在右。*/
+.home-page .selector-label,.home-page .plan-label{display:flex;gap:6px;}.home-page .selector-label{align-items:center;}.home-page .plan-label{align-items:flex-start;}
+.home-page .selector-label .weui-icon-radio,.home-page .plan-label .weui-icon-radio{flex:none;margin-top:0;margin-right:0;}.home-page .plan-label .weui-icon-radio{margin-top:7px;}
+.home-page .selector-card input[type="radio"]:checked+.selector-label .weui-icon-radio,.home-page .plan-card input[type="radio"]:checked+.plan-label .weui-icon-radio{position:relative;background-color:var(--weui-BRAND);background-image:none;border-color:var(--weui-BRAND);}
+.home-page .selector-card input[type="radio"]:checked+.selector-label .weui-icon-radio::after,.home-page .plan-card input[type="radio"]:checked+.plan-label .weui-icon-radio::after{content:"";position:absolute;left:3px;top:4px;width:8px;height:4px;border-bottom:2px solid #fff;border-left:2px solid #fff;transform:rotate(-45deg);}
+.home-page .plan-body{flex:1;min-width:0;}
+.home-page .selector-mark{display:inline-flex;align-items:center;font-size:20px;line-height:1;}
+.home-page .home-form .form-field{position:relative;flex-wrap:wrap;transition:background-color 0.2s var(--ease);}
+.home-page .home-form .form-field:not(.textarea-field){padding-top:6px;padding-bottom:6px;}
+.home-page .home-form .weui-cell_select-after{padding-right:16px;padding-left:16px;}
+.home-page .home-form .form-input,.home-page .home-form .weui-select{box-sizing:border-box;height:44px;min-height:44px;line-height:24px;}
+.home-page .home-form .weui-cell_select .weui-cell__bd::after{border-color:rgba(0,0,0,0.3);}
+.home-page .home-form .form-field .weui-cell__bd{min-width:0;}
+.home-page .home-picker-field .weui-cell__bd{position:relative;padding-right:28px;}
+.home-page .home-picker-field .weui-cell__bd::after{content:"";position:absolute;top:50%;right:3px;width:6px;height:6px;margin-top:-4px;border-width:2px 2px 0 0;border-style:solid;border-color:rgba(0,0,0,.3);transform:rotate(45deg);}
+.home-page .required,.flow-page .required{color:var(--weui-RED-100);}
+/* 首页必填红星默认透明（提交被打回后由 JS 加 .show-required 显现）；用 opacity 保留占位不跳版、
+   且元素留在无障碍树，读屏始终播报"必填"（a11y 不回退）。仅首页；flow 页红星保持常显。 */
+.home-page .required{opacity:0;transition:opacity .2s var(--ease);}
+.home-page .home-form.show-required .required{opacity:1;}
+.home-page .form-input,.home-page .form-textarea{color:var(--weui-FG-0,rgba(0,0,0,0.9));}
+.home-page .form-input::placeholder,.home-page .form-textarea::placeholder{color:var(--weui-FG-2);}
+.home-page .field-error{display:none;flex:0 0 calc(100% - 105px);max-width:calc(100% - 105px);margin:6px 0 0 105px;pointer-events:none;color:var(--weui-RED-100);font-size:13px;font-weight:600;line-height:1.35;}
+.home-page .field-help{display:block;flex:0 0 calc(100% - 105px);max-width:calc(100% - 105px);margin:6px 0 0 105px;color:var(--common-FG-MUTED);font-size:13px;line-height:1.35;}.home-page .field-help[hidden]{display:none;}.home-page .home-picker-field.is-manual .weui-cell__bd{padding-right:0;}.home-page .home-picker-field.is-manual .weui-cell__bd::after{display:none;}
+.home-page .section-error,.flow-page .section-error{margin:8px 16px 0;color:var(--weui-RED-100);font-size:13px;font-weight:600;line-height:1.35;}
+.home-page .textarea-field .textarea-meta .field-error{flex:1 1 auto;min-width:0;margin:0;}
+.home-page .textarea-field>.weui-cell__bd{flex:0 0 100%;max-width:100%;}
+.home-page .textarea-meta{display:flex;align-items:center;gap:12px;min-height:28px;padding-top:8px;}
+.home-page .form-field.is-error .field-error{display:block;}
+.home-page .form-field.is-error{z-index:1;}
+.home-page .form-field.is-error,.home-page .selector-list.is-error,.home-page .uploader-panel.is-error,.home-page .agreement-field.is-error{outline:0;background:rgba(250,81,81,0.08);}
+.home-page .form-field.is-error{border-radius:0;}
+.flow-page .agreement-field.is-error{outline:2px solid var(--weui-RED);outline-offset:2px;background:rgba(250,81,81,0.08);}
+.flow-page .agreement-error{margin:8px 0 0;padding-left:22px;color:#c02626;font-size:13px;font-weight:600;line-height:1.4;}
+.home-page .uploader-panel.is-error .weui-uploader__input-box{background:rgba(250,81,81,0.10);}
+.home-page .uploader-panel.is-error .weui-uploader__input-box::before,.home-page .uploader-panel.is-error .weui-uploader__input-box::after{background-color:var(--weui-RED);}
+.home-page .is-error-pulse,.flow-page .is-error-pulse{animation:form-error-pulse 680ms ease-out 1;}
+@keyframes form-error-pulse{0%,100%{transform:translateX(0);}18%{transform:translateX(-4px);}36%{transform:translateX(4px);}54%{transform:translateX(-2px);}72%{transform:translateX(2px);}}
+dialog.weui-gallery[open]{display:block;overflow:hidden;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;}.weui-gallery__img{bottom:calc(60px + env(safe-area-inset-bottom));background-image:var(--gallery-image);cursor:pointer;}.weui-gallery__opr{padding-bottom:env(safe-area-inset-bottom);}.weui-gallery__del{width:100%;min-height:60px;border:0;background:transparent;color:inherit;cursor:pointer;}.weui-gallery__del:active{background:rgba(255,255,255,.08);}.weui-gallery__del:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
+.home-page .uploader-status{width:100%;padding:0;border:0;background:transparent;font-size:12px;text-align:center;}.home-page .uploader-status .weui-loading{margin-right:4px;}
+.home-page .disclosure-card{margin:10px 0 0;padding:0 16px;color:var(--common-FG-MUTED);font-size:12px;line-height:1.45;}
+.home-page .home-footer{padding:16px 16px 4px;color:var(--weui-FG-4,rgba(0,0,0,0.3));font-size:13px;text-align:center;}
+.home-page .textarea-counter{flex:none;margin-left:auto;padding:0;color:var(--common-FG-MUTED);font-size:12px;text-align:right;}
+.home-page .uploader-panel{margin-right:0;margin-bottom:12px;margin-left:0;background:var(--weui-BG-2,#fff);padding:16px;}
+/* WeUI demo/form12 多图上传：79px 缩略图和加号框随可用宽度换行。 */
+.home-page .uploader-panel .weui-uploader__bd{margin:0 -9px -4px 0;}.home-page .uploader-panel .weui-uploader__hd{gap:8px;padding-bottom:10px;}.home-page .uploader-panel .weui-uploader__title{min-width:0;white-space:normal;}.home-page .uploader-panel .weui-uploader__info{flex:none;}
+.home-page .uploader-panel .weui-uploader__file,.home-page .uploader-panel .weui-uploader__input-box{box-sizing:border-box;width:79px;height:79px;margin:0 9px 9px 0;}
+.home-page .uploader-panel .weui-uploader__file{position:relative;overflow:hidden;cursor:pointer;}.home-page .uploader-panel .weui-uploader__file:focus-visible{outline:2px solid var(--weui-BRAND);outline-offset:-2px;}.home-page .uploader-panel .weui-uploader__file>img{width:100%;height:100%;object-fit:cover;}
+.home-page .uploader-panel .weui-uploader__input-box{border-color:var(--common-FG-MUTED);}.home-page .uploader-panel .weui-uploader__input-box:focus-within{outline:2px solid var(--weui-BRAND);outline-offset:-2px;}.home-page .uploader-panel .weui-uploader__input-box.is-hidden{display:none;}
+.home-page .uploader-panel .weui-uploader__input-box:before{height:39.5px;}.home-page .uploader-panel .weui-uploader__input-box:after{width:39.5px;}.home-page .uploader-panel:not(.is-error) .weui-uploader__input-box:not(:active):before,.home-page .uploader-panel:not(.is-error) .weui-uploader__input-box:not(:active):after{background-color:var(--common-FG-MUTED);}
+.home-page .uploader-panel .weui-uploader__file_status::before{background-color:rgba(0,0,0,.6);}
+.home-page .is-uploading .uploader-status{height:100%;}.home-page .is-upload-failed .uploader-status{top:23%;}.home-page .uploader-status .weui-icon-warn{font-size:16px;margin-right:3px;color:inherit;}
+.home-page .is-upload-failed>button{position:absolute;bottom:0;width:50%;height:40px;padding:0;border:0;border-radius:0;background:var(--common-DARK-OVERLAY);color:var(--weui-BRAND-on);font-size:13px;}.home-page .is-upload-failed>.weui-badge{left:0;}.home-page .is-upload-failed>.weui-uploader__file-clear{right:0;}
+.home-page #photoRemoveDialog[open]{opacity:1;visibility:visible;inset:0;margin:auto;transform:none;max-width:calc(100% - 32px);max-height:90vh;overflow:auto;border:0;padding:0;}.home-page #photoRemoveDialog::backdrop{background:rgba(0,0,0,.5);}
+.home-page #photoRemoveDialog [data-photo-action="delete"]{color:#c02626;}
+.home-page #photoRemoveDialog button{background:transparent;border:0;font:inherit;cursor:pointer;}.home-page #photoRemoveDialog .weui-dialog__btn{min-height:48px;}.home-page #photoRemoveDialog .weui-link{font-size:14px;padding:0 0 16px;}.home-page #photoRemoveDialog img{display:block;width:100%;height:clamp(72px,24vh,180px);object-fit:contain;margin-bottom:8px;}
+.home-page .submit-box{margin:0;padding:14px 0 8px;}
+.home-page .submit-box .weui-btn{box-sizing:border-box;width:100%;max-width:none;margin-top:0;border-radius:var(--control-radius);min-height:50px;font-weight:600;}
+.home-page .submit-box .weui-btn:before{border-radius:var(--control-radius);}
+.home-page .submit-box .weui-btn:after{display:none;}
+.home-page .home-toast{position:fixed;z-index:999;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;display:none;padding:10px 16px;background:var(--common-DARK-OVERLAY);color:#fff;font-size:13px;transform:translateX(-50%);}.home-page .home-toast.is-visible{display:block;}
+.checkout-page{min-height:100vh;padding:0;background:var(--paper);color:var(--ink);}
+.checkout-page .flow-shell{width:min(100%,520px);}
+.checkout-page .flow-content{min-height:100vh;padding:12px 12px calc(var(--checkout-dock-space,94px) + env(safe-area-inset-bottom));}
+.checkout-page .payment-confirm-form{margin:0;}.checkout-topbar .flow-top-action{width:44px}.checkout-back{color:var(--weui-FG-0);text-decoration:none;}.checkout-back .icon{font-size:20px;line-height:1;}.checkout-back:focus-visible,.checkout-order-more summary:focus-visible,.checkout-timeout-exit:focus-visible{outline:2px solid var(--weui-INFO);outline-offset:-2px}
+.checkout-summary{margin:0 0 16px;text-align:center;color:var(--weui-FG-0);}
+.checkout-summary__inner.weui-pay-inner{box-sizing:border-box;padding:22px 16px 18px;background:#fff;}
+.checkout-summary__inner.weui-pay-inner:after{display:none;}
+.checkout-summary__timer.weui-payselect-title{margin:0 0 12px;color:var(--common-FG-MUTED);font-size:14px;font-weight:500;line-height:1.35;letter-spacing:0;}
+.checkout-countdown{display:inline-flex;min-height:auto;align-items:center;justify-content:center;gap:6px;color:var(--common-FG-MUTED);font-size:14px;font-weight:500;line-height:1.35;flex-wrap:wrap;}
+.checkout-countdown::before{display:none;}
+.checkout-countdown output{color:inherit;font-size:14px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;}
+.checkout-countdown.is-urgent{padding:2px 8px;border-radius:4px;background:rgba(250,183,2,0.16);color:#8a5a00;}/* #471：紧急态复用 pending 警示配对，浅橙底+#8a5a00 文字 ≥4.5:1，不全局重定义 --weui-ORANGE。 */
+.checkout-countdown.is-expired{color:var(--weui-RED);}
+.checkout-amount,.payment-gateway__amount{margin:0;color:var(--weui-FG-0);font-size:40px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;}
+.checkout-page .checkout-amount.weui-pay-num{color:var(--weui-FG-0);font-size:40px;font-weight:600;line-height:1;}
+.checkout-amount small,.payment-gateway__amount small{margin-right:4px;font-size:24px;font-weight:600;vertical-align:.18em;}
+.checkout-summary__hint.weui-pay-info{margin:12px 0 0;color:var(--common-FG-MUTED);font-size:13px;line-height:1.45;text-wrap:pretty;}.checkout-summary__subject{margin:10px 0 0;color:var(--weui-FG-0);font-size:17px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.checkout-order-card{margin:0 0 8px;background:transparent;}
+.checkout-order-panel{overflow:hidden;background:var(--weui-BG-2,#fff);}
+.checkout-order-list.weui-pay-u{overflow:hidden;margin:0;background:transparent;}
+.checkout-order-list.weui-pay-u li{box-sizing:border-box;align-items:flex-start;padding:12px 16px;}
+.checkout-order-list.weui-pay-u .title{font-size:14px;line-height:1.4;}
+.checkout-order-list.weui-pay-u .content{min-width:0;overflow-wrap:anywhere;word-break:break-word;font-size:14px;line-height:1.4;}
+.checkout-order-more{margin-top:0;background:transparent;overflow:hidden;border-top:1px solid rgba(0,0,0,0.06);}
+.checkout-order-more summary{display:flex;box-sizing:border-box;min-height:44px;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;color:var(--weui-INFO);font-size:14px;line-height:1.4;cursor:pointer;list-style:none}.checkout-order-more summary::-webkit-details-marker{display:none}.checkout-order-more summary::after{width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;content:"";transform:rotate(45deg);transition:transform .2s var(--ease)}.checkout-order-more[open] summary::after{transform:rotate(-135deg)}.checkout-more-open{display:none}.checkout-order-more[open] .checkout-more-open{display:inline}.checkout-order-more[open] .checkout-more-closed{display:none}
+.checkout-order-more:not([open]) .checkout-order-list--more{display:none;}
+@media(max-width:420px){.checkout-order-list.weui-pay-u li{gap:12px;}.checkout-order-list.weui-pay-u .title{flex:none;width:72px;}.checkout-order-list.weui-pay-u .content{flex:1 1 0;text-align:left;}}.checkout-service-rule{margin:8px 16px 0;color:var(--common-FG-MUTED);font-size:14px;line-height:1.45}@media(max-width:360px){.checkout-method{flex-wrap:wrap}.checkout-method__body{flex:1 1 170px}.checkout-method__label{display:block;white-space:nowrap}.checkout-method__check{margin-left:auto}}
+.checkout-payment-card{overflow:visible;margin:0 0 16px;background:transparent;}
+.checkout-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 8px;}
+.checkout-section-title.weui-cells__title{margin:0;padding:0;color:var(--common-FG-MUTED);font-size:14px;font-weight:500;line-height:1.35;}
+.checkout-methods{overflow:hidden;}
+.checkout-methods.weui-cells{margin-top:0;}
+.checkout-methods.weui-cells::before,.checkout-methods.weui-cells::after{display:none;}
+.checkout-method,.checkout-method.weui-cell{box-sizing:border-box;min-height:64px;gap:10px;padding:12px 16px;color:var(--weui-FG-0);transition:background-color 0.2s var(--ease);}
+.checkout-method:active{background:var(--weui-FG-5);}
+.checkout-method__icon{display:inline-flex;width:32px;height:32px;flex:none;align-items:center;justify-content:center;overflow:hidden;}
+.checkout-method__icon .payment-brand-icon{display:block;width:32px;height:32px;border-radius:var(--control-radius);overflow:hidden;}
+.payment-brand-icon--alipay{fill:#1677ff;}
+.payment-brand-icon--wechat{fill:#0dc161;}
+.checkout-method__body{display:flex;min-width:0;flex:1 1 auto;flex-direction:column;gap:2px;}
+.checkout-method__label{min-width:0;color:var(--weui-FG-0);font-size:17px;font-weight:500;line-height:1.35;}
+.checkout-method__badge{display:inline-flex;align-items:center;margin-left:8px;padding:1px 6px;border-radius:4px;background:rgba(7,193,96,0.14);color:var(--common-FG-BRAND);font-size:12px;font-style:normal;font-weight:500;vertical-align:2px;}
+.checkout-method__meta{min-width:0;color:var(--common-FG-MUTED);font-size:14px;line-height:1.35;}
+.checkout-method__check{display:inline-flex;box-sizing:border-box;width:42px;height:24px;flex:none;align-items:center;justify-content:flex-end;margin-left:auto;padding-left:12px;}
+.checkout-method__mark.weui-icon-checked{position:relative;display:inline-flex;box-sizing:border-box;width:22px;height:22px;align-items:center;justify-content:center;border:1px solid var(--common-BORDER-SUBTLE);border-radius:50%;background:#fff;}
+.checkout-method__mark.weui-icon-checked:before{display:none;content:"";}
+.checkout-method__input:checked+.checkout-method__mark.weui-icon-checked{border-color:var(--weui-BRAND);background:var(--weui-BRAND);}
+.checkout-method__input:checked+.checkout-method__mark.weui-icon-checked:before{display:block;width:9px;height:5px;content:"" !important;margin:-2px 0 0;border-bottom:2px solid #fff;border-left:2px solid #fff;transform:rotate(-45deg);}
+.checkout-method--static{cursor:default;}
+.checkout-empty{margin:0;padding:18px;color:var(--common-FG-MUTED);font-size:14px;text-align:center;}.checkout-empty a{display:inline-flex;min-height:44px;align-items:center;color:var(--weui-INFO)}
+.checkout-dock.pay-div{position:fixed;box-sizing:border-box;right:0;bottom:0;left:0;z-index:40;width:min(100%,520px);margin:0 auto;padding:10px 12px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--weui-FG-5,rgba(0,0,0,0.1));background:var(--weui-BG-2,#fff);}
+.checkout-pay-button,.payment-primary-action{display:block;width:100%;max-width:none;min-height:52px;border:0;border-radius:var(--control-radius);background:var(--common-FG-BRAND);color:#fff;font-size:17px;font-weight:600;line-height:1.41176471;padding:12px 16px;text-align:center;transition:background-color 0.2s var(--ease),transform 0.2s var(--ease);}
+.checkout-pay-button{width:100%;min-width:0;}button.checkout-pay-button.weui-btn:focus,button.checkout-restart-button.weui-btn:focus-visible{outline:3px solid var(--weui-INFO);outline-offset:2px}
+.checkout-pay-button:active{transform:scale(0.96);}
+.checkout-pay-button.weui-btn:before,.checkout-restart-button.weui-btn:before,.admin-btn--primary.weui-btn:before{border-radius:var(--control-radius);}
+.checkout-pay-button.weui-btn:after,.checkout-restart-button.weui-btn:after,.admin-btn--primary.weui-btn:after{display:none;}
+.checkout-pay-button:active,.payment-primary-action:active{background:var(--common-FG-BRAND);}
+.checkout-pay-button.weui-btn_disabled,.checkout-pay-button:disabled{background:rgba(0,0,0,0.15);color:var(--common-FG-LIGHT);}
+body.checkout-timeout-open{overflow:hidden;}
+.checkout-gateway-panel{padding:8px 12px 0;text-align:center;}
+.checkout-gateway-actions{position:static;margin-top:12px;padding:0 12px 8px;}
+.checkout-provider-page .payment-action-panel--qr{margin-top:8px;}.payment-qr-refresh{margin:12px}.payment-qr-refresh .weui-btn{min-height:44px;font-size:17px}
+.checkout-page #paymentSelectFallbackTip{min-height:20px;margin:8px 16px 0;color:var(--weui-RED);}
+.checkout-page #paymentSelectFallbackTip:empty{display:none;}
+.checkout-timeout-popup{z-index:5100;}
+.checkout-timeout-popup .weui-popup__modal{max-height:min(72vh,420px);background:var(--weui-BG-2,#fff);}
+.checkout-timeout-body{padding:24px 20px calc(24px + env(safe-area-inset-bottom));text-align:left;}
+.checkout-timeout-kicker{margin:0 0 8px;color:var(--common-FG-MUTED);font-size:14px;font-weight:500;line-height:1.35;}
+.checkout-timeout-body h2{margin:0;color:var(--weui-FG-0);font-size:17px;font-weight:600;line-height:1.35;letter-spacing:0;}
+.checkout-timeout-body p{margin:10px 0 0;color:var(--common-FG-MUTED);font-size:17px;line-height:1.4;}
+.checkout-restart-button{width:100%;min-height:52px;margin-top:20px;background:var(--common-FG-BRAND);color:var(--weui-BRAND-on,#fff);font-size:17px;font-weight:500;line-height:1.41176471;}.checkout-restart-error:empty{display:none}.checkout-restart-error{color:var(--weui-RED)!important;font-size:14px!important}.checkout-timeout-exit.weui-btn{min-height:44px;margin-top:10px;font-size:17px}.checkout-timeout-exit.weui-btn:after{border-radius:var(--control-radius)}
+.checkout-restart-button.weui-btn_disabled,.checkout-restart-button:disabled{background:rgba(0,0,0,0.15);color:var(--common-FG-LIGHT);}
+.visual-page .flow-row-main,.visual-page .weui-media-box__desc,.visual-page .weui-media-box__desc a{min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+.visual-page .poster-photo img{display:block;width:100%;height:100%;object-fit:contain;}
+.admin-page,.admin-login-page{min-height:100vh;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Helvetica Neue",sans-serif;}
+.admin-skip-link{position:fixed;z-index:10000;top:8px;left:8px;transform:translateY(-150%);background:#fff;padding:10px 14px;border-radius:var(--control-radius);}.admin-skip-link:focus{transform:none;outline:2px solid var(--weui-INFO);}
+.admin-page a,.admin-login-page a{color:var(--weui-INFO);text-decoration:none;}.admin-page .weui-btn_primary,.admin-login-page .weui-btn_primary{color:var(--weui-BRAND-on,#fff);}
+.admin-shell{display:flex;min-height:100vh;}
+.admin-nav{position:sticky;top:0;flex:0 0 220px;height:100vh;overflow:auto;border-right:1px solid rgba(0,0,0,.1);background:#fff;padding:12px 0 16px;}
+.admin-nav__brand{display:flex;min-height:44px;align-items:center;padding:0 16px 8px;color:var(--weui-FG-0);font-size:17px;font-weight:600;}
+.admin-nav__cells.weui-cells{margin-top:0;}.admin-nav__cells.weui-cells::before,.admin-nav__cells.weui-cells::after{display:none;}
+.admin-nav__link.weui-cell{box-sizing:border-box;min-width:0;color:var(--weui-FG-0);font-size:15px;}.admin-nav__link[aria-current="page"]{background:var(--weui-FG-5,#ededed);color:var(--weui-FG-0);}
+.admin-main{flex:1;min-width:0;max-width:720px;padding:20px clamp(12px,3vw,32px) 36px;}
+.admin-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff;}
+.admin-header__title{margin:0;color:var(--weui-FG-0);font-size:17px;font-weight:600;line-height:1.35;}
+.admin-header .weui-cells__title{margin:4px 0 0;padding:0;color:var(--common-FG-MUTED);font-size:14px;line-height:1.4;}
+.admin-header__meta{display:flex;align-items:center;gap:8px;color:var(--common-FG-MUTED);font-size:13px;}
+.admin-panel,.admin-empty{margin-bottom:16px;border-radius:var(--card-radius);}.admin-panel h2{margin:0 0 8px;color:var(--weui-FG-0);font-size:17px;font-weight:600;}
+.admin-muted{color:var(--common-FG-MUTED);}.admin-mt-3{margin-top:12px;}.admin-mt-4{margin-top:16px;}.admin-mt-5{margin-top:24px;}
+.admin-filter.weui-navbar{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;margin:0 0 14px;background:#fff;border-radius:var(--card-radius);}
+.admin-filter--system.weui-navbar{grid-template-columns:repeat(4,minmax(0,1fr))}
+.admin-filter__item.weui-navbar__item{box-sizing:border-box;min-width:0;min-height:44px;padding:11px 6px;color:var(--common-FG-MUTED);font-size:13px;line-height:1.3;text-align:center;white-space:nowrap;}
+.admin-filter__item.weui-bar__item_on{background:var(--lime);color:var(--ink);font-weight:600;}.admin-filter__item.weui-bar__item_on::before{display:none;}
+.admin-search{margin:0 0 16px;}.admin-search .weui-cells{margin-top:0;border-radius:var(--card-radius);overflow:hidden;}.admin-search .weui-cells::before,.admin-search .weui-cells::after{display:none;}
+.admin-search .weui-btn-area{margin-top:12px;}.admin-search .weui-btn-area .admin-btn{width:100%;}
+.admin-field,.admin-field.weui-cell{margin:0;padding:12px 16px;}
+.admin-field--stack{display:block;padding:12px 0;}.admin-field__label.weui-label{width:auto;margin-bottom:6px;color:var(--common-FG-MUTED);font-size:14px;font-weight:500;}
+.admin-input.weui-input,.admin-textarea.weui-textarea,.admin-input.weui-select{box-sizing:border-box;width:100%;min-height:44px;color:var(--weui-FG-0);font-size:17px;}
+.admin-textarea.weui-textarea{min-height:84px;resize:vertical;}
+.admin-btn.weui-btn{display:inline-flex;min-width:72px;min-height:44px;align-items:center;justify-content:center;margin:0;font-size:14px;font-weight:500;line-height:1.2;padding:8px 14px;}
+.admin-btn--primary.weui-btn{background:var(--common-FG-BRAND);color:var(--weui-BRAND-on,#fff);}
+.admin-btn--ghost.weui-btn,.admin-btn.weui-btn_default{background:#fff;color:var(--weui-INFO);}
+.admin-btn--danger-secondary.weui-btn{background:#fff;color:#c02626;box-shadow:0 0 0 1px rgba(250,81,81,.28);}.admin-btn--danger-secondary.weui-btn:after{display:none}
+.admin-btn--sm.weui-btn{min-width:56px;min-height:36px;padding:6px 10px;font-size:13px;}
+.admin-btn--lg.weui-btn{width:100%;min-height:48px;font-size:17px;}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.admin-badge,.admin-badge--neutral{display:inline-flex;align-items:center;background:var(--weui-BG-1);color:var(--common-FG-MUTED);padding:2px 7px;font-size:12px;font-weight:500;line-height:1.5;border-radius:4px;}
+.admin-badge--brand,.admin-badge--success{background:rgba(7,193,96,.14);color:var(--common-FG-BRAND);}
+.admin-badge--warning{background:rgba(250,183,2,.16);color:#8a5a00;}
+.admin-badge--danger{background:rgba(250,81,81,.13);color:#c02626;}
+.admin-badge--info{background:rgba(22,119,255,.13);color:var(--weui-INFO);}
+.admin-alert{background:rgba(250,81,81,.10);color:#c02626;padding:10px 12px;margin-bottom:14px;border-radius:var(--control-radius);}.admin-alert h2{margin:0 0 4px;font-size:15px;font-weight:600;}
+.admin-alert--warning{background:rgba(250,170,45,.12);color:#8a5a00;}
+.admin-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;margin:0 0 14px;}
+.admin-dl dt{color:var(--common-FG-MUTED);font-size:13px;}.admin-dl dd{min-width:0;margin:0;color:var(--weui-FG-0);font-size:13px;overflow-wrap:anywhere;}
+.admin-empty{padding:32px 16px;text-align:center;color:var(--common-FG-MUTED);}.admin-empty__title,.admin-empty .weui-msg__title{margin:0 0 10px;color:var(--weui-FG-0);font-size:17px;font-weight:600;}.admin-empty .weui-msg__desc{color:var(--common-FG-MUTED);font-size:14px;}
+.admin-list{display:grid;gap:12px;margin:0 0 16px;max-width:720px;}
+.admin-list__item.weui-form-preview{margin:0;overflow:hidden;border-radius:var(--card-radius);}
+.admin-page [aria-current="true"]{outline:2px solid var(--weui-INFO);outline-offset:-2px;background:rgba(22,119,255,.06);}
+.admin-page dialog{box-sizing:border-box;width:min(320px,calc(100vw - 32px));max-width:none;border:0;margin:auto;padding:0;background:transparent;color:inherit;}
+.admin-page dialog::backdrop{background:rgba(0,0,0,.45);}
+.admin-page dialog form{margin:0;}.admin-page dialog .weui-dialog{position:static;transform:none;opacity:1;visibility:visible;width:100%;max-height:calc(100vh - 48px);overflow:auto;border-radius:var(--card-radius);}
+.admin-page dialog .weui-dialog__hd{padding:20px 20px 8px;}.admin-page dialog .weui-dialog__bd{padding:0 20px 16px;}
+.admin-page dialog .weui-dialog__ft{display:flex;}.admin-page dialog .weui-dialog__btn{flex:1;display:inline-flex;min-height:48px;align-items:center;justify-content:center;margin:0;border:0;background:#fff;color:#576b95;font-size:17px;cursor:pointer;}.admin-page dialog .weui-dialog__btn_primary{color:var(--common-FG-BRAND);}.admin-page dialog .weui-dialog__btn.weui-btn_warn{color:#c02626;}
+.admin-page dialog .admin-dialog__actions{display:flex;gap:0;}.admin-page dialog .admin-dialog__actions .admin-btn,.admin-page dialog .admin-dialog__actions .weui-dialog__btn{flex:1;border-radius:0;}
+.admin-page .kbd{display:inline-block;min-width:1.5em;padding:1px 5px;border:1px solid var(--common-BORDER-SUBTLE);border-radius:4px;background:var(--weui-BG-1);font:12px/1.5 "SF Mono","Menlo","Consolas",monospace;text-align:center;}
+output#adminFeedback.weui-toptips{display:none;}output#adminFeedback.weui-toptips.weui-toptips_visible{display:block;}output#adminFeedback.weui-toptips_warn{background:var(--weui-RED);}
+.admin-login{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;}
+.admin-login__card{box-sizing:border-box;width:min(100%,400px);border-radius:var(--card-radius);}.admin-login__title{margin:0;padding:0 16px 2px;color:var(--weui-FG-0);font-size:17px;font-weight:600;line-height:1.35;text-align:center;}.admin-login__sub{margin:0 0 16px;padding:0 16px;color:var(--common-FG-MUTED);font-size:14px;line-height:1.45;text-align:center;}
+.admin-login .weui-cells{margin-top:0;border-radius:var(--card-radius);overflow:hidden;background:var(--weui-BG-2,#fff);}.admin-login .weui-btn-area{margin:24px 0 0;padding:0;}.admin-login .weui-btn-area .weui-btn{width:100%;max-width:none;}
+.admin-login__msg.weui-msg{padding-top:48px;background:transparent;}
+.admin-more-filters summary,.admin-health-details summary{display:flex;min-height:44px;align-items:center;color:var(--weui-INFO);cursor:pointer;list-style:none;}.admin-more-filters summary::-webkit-details-marker,.admin-health-details summary::-webkit-details-marker{display:none}.admin-more-filters summary::after,.admin-health-details summary::after{content:"›";margin-left:auto;font-size:20px;line-height:1;transition:transform .2s var(--ease)}.admin-more-filters[open] summary::after,.admin-health-details[open] summary::after{transform:rotate(90deg)}
+.admin-health-details{margin:0 0 16px;}.admin-health-details .weui-cells{margin-top:8px;}
+.admin-compensation-grids.weui-grids{margin:0 0 16px;border-top:0;}.admin-compensation-grids .weui-grid{padding:16px 8px;color:inherit;}
+.admin-compensation-grids .admin-metric__label{display:block;color:var(--common-FG-MUTED);font-size:12px;}.admin-compensation-grids .admin-metric__value{display:block;margin-top:4px;color:var(--weui-FG-0);font-family:"SF Mono","Menlo","Consolas",monospace;font-size:22px;font-weight:600;}.admin-compensation-grids .admin-metric__sub{display:block;margin-top:4px;color:var(--common-FG-MUTED);font-size:12px;}
+.admin-task-bar{margin:0 0 12px;}.admin-more-filters{margin:0 0 12px;padding:12px;background:#fff;border-radius:var(--card-radius);}
+.admin-health-action{display:inline-flex;min-width:44px;min-height:44px;align-items:center;color:var(--weui-INFO);}.admin-health-action:focus-visible{outline:2px solid var(--weui-INFO);outline-offset:2px;}
+.admin-page .admin-btn:focus,.admin-page .admin-input:focus,.admin-login-page .admin-btn:focus,.admin-login-page .admin-input:focus{outline:2px solid var(--weui-INFO);outline-offset:2px;}
+@media (min-width: 980px){
+.home-page{width:min(100%,760px);margin:0 auto;}
+.home-page .home-hero-card{padding-top:24px;padding-bottom:0;}
+.home-page .home-hero-card h2{font-size:var(--ds-text-display);}
+}
+@media (max-width: 768px){
+.admin-shell{display:block;}.admin-nav{position:static;height:auto;flex:none;border-right:0;border-bottom:1px solid rgba(0,0,0,.1);padding:8px 0 10px;}
+.admin-nav__cells{display:flex;flex-wrap:wrap;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;min-height:44px;margin:0;padding:0 8px;}
+.admin-nav__cells.weui-cells::before,.admin-nav__cells.weui-cells::after{display:none;}
+.admin-nav__link.weui-cell{flex:0 0 auto;align-items:center;min-width:max-content;min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap;}.admin-nav__link.weui-cell::before{display:none;}.admin-nav__link .weui-cell__ft{display:none;}
+.admin-main{max-width:none;padding:16px 12px 28px;}.admin-header{flex-direction:column;gap:8px;margin-bottom:14px;}
+.admin-filter.weui-navbar{grid-template-columns:repeat(4,minmax(72px,1fr));overflow-x:auto;}
+.admin-btn--sm.weui-btn{min-height:44px;padding:10px 12px;}
+.admin-page dialog .admin-dialog__actions{display:grid;grid-template-columns:1fr 1fr;}
+}
+/* WeUI native gap fixes: text-only loadmore and low-contrast footer; no redundant shims. */
+.weui-loadmore{font-size:14px}.weui-footer__text{color:rgba(0,0,0,0.6)}
+.weui-footer .flow-btn-secondary{color:var(--weui-FG-0)}
+.home-page .home-footer .weui-footer__links{gap:8px;padding:0 16px}.home-page .home-footer .weui-footer__link{color:var(--common-FG-MUTED);font-size:13px}.home-page .home-footer .weui-footer__link::before{display:none}
+/* 小屏压缩（≤380px）：这束规则在原型期就是 380 断点专属，2026-06-22 同步原型时丢失媒体查询包裹被拍平到全宽度（admin 指标卡永远单列、支付方式说明 meta 全宽度隐藏、结算行/倒计时条被压缩值覆盖）。2026-07-02 归位回 @media，恢复上方各基线规则在常规宽度生效。 */
+@media (max-width: 380px){
+.home-page .plan-cmp__ft{min-width:48px}.checkout-summary{padding-top:28px}.checkout-method,.checkout-method.weui-cell{padding-right:14px;padding-left:14px}.checkout-method__meta{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+.home-page .home-hero-card,.home-page .home-hero-copy{opacity:1;transform:none;animation:none;}
+.home-page .is-error-pulse,.flow-page .is-error-pulse{animation:none}
+.home-page .selector-card,.home-page .plan-card,.home-page .home-form .form-field,.checkout-order-more summary::after{transition:none}
+.home-page .selector-card:active,.home-page .plan-card:active,.poster-cta__call:active{transform:none}
+}
+/* Front flow/order/status primitives — restored design layer (no weui*.css edits; budget-dense). */
+.flow-page{min-height:100vh;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}.flow-shell{box-sizing:border-box;width:100%;max-width:520px;margin:0 auto;}.flow-topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;min-height:48px;padding:env(safe-area-inset-top) 8px 0;background:var(--weui-BG-2,#fff);border-bottom:1px solid rgba(0,0,0,0.06);}.flow-back,.flow-top-action{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:none;text-decoration:none;}.flow-back{color:var(--weui-FG-0);font-size:24px;line-height:1;}.flow-top-action{color:var(--weui-INFO);font-size:14px;}.flow-title{flex:1 1 auto;min-width:0;margin:0;color:var(--weui-FG-0);font-size:17px;font-weight:600;line-height:1.4;text-align:center;overflow-wrap:anywhere;}.flow-content{padding:0 12px calc(24px + env(safe-area-inset-bottom));}
+.flow-header{padding:16px 4px 12px;}.flow-header--green{margin:12px 0;padding:20px 16px;background:linear-gradient(168deg,var(--brand-grad-top),var(--weui-BRAND));color:#fff;border-radius:var(--card-radius);}.flow-header--green .flow-headline,.flow-header--green .flow-desc{color:#fff;}.flow-brand-logo{width:56px;height:56px;border-radius:var(--control-radius);object-fit:cover;background:#fff;}.flow-avatar,.flow-avatar--fallback{width:64px;height:64px;border-radius:50%;object-fit:cover;}.flow-avatar--fallback{display:inline-flex;align-items:center;justify-content:center;background:var(--weui-BRAND);color:#fff;font-size:28px;font-weight:600;}.flow-icon{display:inline-flex;width:32px;height:32px;flex:none;align-items:center;justify-content:center;border-radius:var(--control-radius);background:var(--common-FG-BRAND);color:#fff;font-size:13px;font-weight:600;}.flow-icon--orange{background:#b45309;color:#fff;}.flow-icon--blue{background:var(--weui-INFO,#576b95);color:#fff;}
+.flow-card{margin:12px 0;padding:16px;border-radius:var(--card-radius);background:var(--weui-BG-2,#fff);}.flow-card--center{text-align:center;}.flow-card-title{margin:0 0 10px;color:var(--weui-FG-0);font-size:17px;font-weight:600;}.flow-section{margin:12px 0;}.flow-row{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 16px;color:inherit;text-decoration:none;}.flow-row--access:active{background:var(--weui-FG-5,rgba(0,0,0,0.04));}.flow-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}.flow-row-main p{margin:0;color:var(--weui-FG-0);font-size:17px;font-weight:500;line-height:1.4;}.flow-row-main span{margin:0;color:var(--common-FG-MUTED);font-size:14px;line-height:1.4;}
+.flow-status{display:inline-flex;align-items:center;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--weui-BG-1);color:var(--common-FG-MUTED);}.flow-status[data-status="pending"]{background:rgba(250,183,2,0.16);color:#8a5a00;}.flow-status[data-status="active"]{background:rgba(22,119,255,0.12);color:var(--weui-INFO,#576b95);}.flow-status[data-status="done"]{background:rgba(7,193,96,0.14);color:var(--common-FG-BRAND);}.flow-status[data-status="cancelled"],.flow-status[data-status="refunded"]{background:rgba(250,81,81,0.12);color:var(--weui-RED);}.flow-preview-item{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;}.flow-preview-label{flex:none;color:var(--common-FG-MUTED);font-size:14px;}.flow-preview-value{min-width:0;color:var(--weui-FG-0);font-size:14px;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}.flow-page .weui-navbar{background:var(--weui-BG-2,#fff);z-index:1;}.flow-page .weui-navbar ~ .weui-panel{margin:12px;}.flow-page .weui-navbar ~ .weui-panel:before{display:none;}.flow-page a.weui-media-box:not(.flow-row){display:block;}.flow-page .weui-navbar__item{color:var(--common-FG-MUTED);font-size:15px;font-weight:500;}.flow-page .weui-navbar__item.weui-bar__item_on{color:var(--ink);font-weight:600;background:var(--lime);}.flow-page .weui-panel .weui-media-box_text .weui-media-box__title{font-weight:600;}.flow-page .weui-panel .weui-media-box_text .weui-media-box__desc{color:var(--common-FG-MUTED);}.flow-page .weui-media-box_text .weui-form-preview{margin:12px -16px -16px;}.flow-page [data-od-id="orders-section-3"]{margin-top:20px;margin-bottom:calc(24px + env(safe-area-inset-bottom));}
+.flow-qr{width:160px;height:160px;margin:0 auto 12px;}.flow-qr img,.flow-qr canvas{width:100%;height:100%;}.order-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.order-photo{display:block;overflow:hidden;aspect-ratio:1;border-radius:var(--control-radius);background:var(--weui-BG-1);}.order-photo img{width:100%;height:100%;object-fit:cover;}
+.flow-page .status-banner{padding:16px 16px 8px;text-align:center;}.status-banner__icon{display:inline-flex;width:56px;height:56px;align-items:center;justify-content:center;border-radius:50%;background:var(--common-FG-BRAND);color:#fff;font-size:28px;}.status-banner__title{margin:12px 0 4px;color:var(--weui-FG-0);font-size:22px;font-weight:600;}.status-banner__hint{margin:0;color:var(--common-FG-MUTED);font-size:14px;}.bottom-bar{margin-top:16px;}.submit-inner{display:flex;flex-direction:column;gap:10px;}.admin-btn[aria-disabled="true"]{opacity:.5;pointer-events:none;}.u-danger-panel{border-left:3px solid var(--weui-RED);background:rgba(250,81,81,0.05);}.u-danger-panel__hd{display:flex;box-sizing:border-box;min-height:44px;align-items:center;color:#c02626;font-weight:600;cursor:pointer;list-style:none;}.u-danger-panel__hd:focus-visible{outline:2px solid var(--weui-RED);outline-offset:2px;}.u-danger-panel__hd:active{opacity:.8;}.u-danger-panel__hd::-webkit-details-marker{display:none;}
+.app-confirm-mask{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.48);}.app-confirm-dialog{position:relative;top:auto;left:auto;transform:none;box-sizing:border-box;width:min(100%,320px);max-width:100%;border-radius:var(--card-radius);background:var(--weui-BG-2,#fff);color:var(--weui-FG-0);overflow:hidden;}.app-confirm-message{margin:0;padding:24px 20px 18px;font-size:17px;line-height:1.4;text-align:center;white-space:pre-line;}.app-confirm-description{min-height:0;margin:0;padding:0 20px 20px;color:var(--common-FG-MUTED);font-size:14px;line-height:1.5;text-align:center;}.app-confirm-actions{display:flex;border-top:1px solid rgba(0,0,0,.08);}.app-confirm-btn{flex:1;min-height:48px;border:0;background:var(--weui-BG-2,#fff);color:var(--weui-FG-0);font-size:17px;}.app-confirm-btn--primary{color:var(--common-FG-BRAND);font-weight:600;}.app-confirm-btn--danger{color:#c02626;font-weight:600;}.app-confirm-btn:focus-visible{outline:2px solid currentColor;outline-offset:-4px;}
+.flow-benefit-timeline.timeline{padding:12px 0 0;}.flow-benefit-timeline li:last-child .timeline-item-tail{display:none;}.flow-benefit-timeline .timeline-item.is-pending .timeline-item-head{background:rgba(0,0,0,0.12);}.flow-benefit-timeline .timeline-item.is-pending .timeline-item-tail{background:rgba(0,0,0,0.08);}.flow-benefit-timeline h4{font-size:15px;font-weight:500;}.flow-benefit-timeline p{margin-top:2px;min-width:0;overflow-wrap:anywhere;word-break:break-word;}.flow-benefit-timeline p a{display:inline-flex;min-width:44px;min-height:44px;align-items:center;color:var(--weui-INFO);}.weui-progress__inner-bar.flow-progress-fill{width:var(--progress,0%)!important;}
+/* Design-language convergence (方向甲): collapse divergent front primitives into the weui flat baseline. */
+.flow-cells-title{margin:16px 16px 8px;color:var(--common-FG-MUTED);font-size:14px;font-weight:500;line-height:1.4;}
+/* 项目保留 6px 导航箭头，下拉方向由各页指定。 */
+.weui-cell_select .weui-cell__bd::after{display:inline-block;width:6px;height:6px;margin-top:-4px;right:15px;}
+.weui-cell_access .weui-cell__ft::after{display:inline-block;width:6px;height:6px;margin-top:-4px;}
+/* 冻结版 select 高 45px，按 56px 行高对齐。 */
+.weui-select{height:56px;}
+.flow-page .weui-cell_select .weui-cell__bd::after,.checkout-page .weui-cell_select .weui-cell__bd::after,.app-static-page .weui-cell_select .weui-cell__bd::after,.flow-page .weui-cell_access .weui-cell__ft::after,.checkout-page .weui-cell_access .weui-cell__ft::after,.app-static-page .weui-cell_access .weui-cell__ft::after{border-color:var(--common-FG-LIGHT);}
+/* 表单下拉箭头归一：weui 默认给 select 用的是右向导航箭头(›)，与「就地展开下拉」语义冲突、和真·跳转 access 箭头无法区分。表单流程页(flow/checkout/static) select 统一改为向下箭头(⌄)；首页 select 按需求保持 weui 默认右向箭头(›)，access 导航箭头保持右向不动。*/
+.flow-page .weui-cell_select .weui-cell__bd::after,.checkout-page .weui-cell_select .weui-cell__bd::after,.app-static-page .weui-cell_select .weui-cell__bd::after{width:8px;height:8px;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-6px;right:18px;}
+/* Runtime-injected UI lives in the trio: JS toggles classes, never writes inline style. */
+.app-toast{position:fixed;top:auto;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:99999;width:max-content;max-width:80vw;min-height:0;margin:0;padding:8px 16px;background:rgba(0,0,0,0.75);color:#fff;font-size:14px;line-height:1.5;text-align:center;pointer-events:none;border-radius:var(--control-radius);transform:translateX(-50%);transition:opacity 0.2s var(--ease);}.app-toast .weui-toast__content{margin:0;}
+.app-toast.is-hiding{opacity:0;}
+.u-offscreen{position:fixed;left:-9999px;top:auto;}
+/* a11y(2.4.7 Focus Visible)：自定义单选/多选卡的原生控件 opacity:0 可聚焦但不可见，键盘 Tab 到时须给卡片可见焦点环（inset 抗 overflow 裁剪）。 */
+.home-page .selector-card:focus-within,.home-page .plan-card:focus-within{outline:2px solid var(--weui-BRAND);outline-offset:-2px;}.checkout-method__input:focus-visible+.checkout-method__mark{outline:2px solid var(--weui-BRAND);outline-offset:2px;}.checkout-method--alipay .checkout-method__input:focus-visible+.checkout-method__mark{outline-color:#1677ff}
+/* P2 收编：flow 进度条 / FAQ 手风琴(折叠+视觉) / poster 公开页文本块 / species 选择 / submit-bar —— 统一 weui 扁平基线 + token 复用，无内联。*/
+.faq-question{display:flex;align-items:center;gap:8px;cursor:pointer;}.faq-q-icon,.faq-a-icon{flex:none;display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border-radius:50%;font-size:12px;font-weight:600;}.faq-q-icon{background:var(--common-FG-BRAND);color:#fff;}.faq-a-icon{background:var(--weui-FG-5,rgba(0,0,0,0.05));color:var(--weui-FG-0);}.faq-q-text{flex:1 1 auto;color:var(--weui-FG-0);font-size:17px;}.faq-arrow{flex:none;width:8px;height:8px;border-right:2px solid var(--common-FG-LIGHT);border-bottom:2px solid var(--common-FG-LIGHT);transform:rotate(45deg);transition:transform .2s var(--ease);}.faq-item_active .faq-arrow{transform:rotate(-135deg);}.faq-answer{display:flex;gap:8px;overflow:hidden;max-height:0;transition:max-height .3s var(--ease);}.faq-answer .faq-a-text{flex:1 1 auto;color:var(--common-FG-MUTED);font-size:14px;line-height:1.5;padding:8px 0;}
+.poster-photo{margin:12px 0;border-radius:var(--card-radius);overflow:hidden;background:var(--weui-BG-2,#fff);}.poster-page .poster-photo img{height:auto;max-height:520px;outline:1px solid var(--common-BORDER-SUBTLE);outline-offset:-1px;}.poster-photo-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0;}.poster-photo-strip img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--control-radius);outline:1px solid var(--common-BORDER-SUBTLE);outline-offset:-1px;}.poster-info,.poster-section,.poster-share{overflow:hidden;margin:12px 0;background:var(--weui-BG-2,#fff);border-radius:var(--card-radius);}.poster-section,.poster-share{padding:16px;}.poster-section__title{margin:0 0 8px;color:var(--weui-FG-0);font-size:17px;font-weight:600;}.poster-section__body{margin:0;color:var(--weui-FG-0);font-size:17px;line-height:1.6;text-wrap:pretty;}.poster-cta{margin:16px 0;text-align:center;}.poster-cta__call{transition:transform 0.15s var(--ease);}.poster-cta__call:active{transform:scale(0.96);}.poster-share__url{display:block;box-sizing:border-box;margin:8px 0 0;padding:10px 12px;background:var(--weui-BG-1,#f7f7f7);border-radius:var(--control-radius);text-align:left;overflow-wrap:anywhere;word-break:break-word;}.poster-footer{margin:16px 0;text-align:center;}.poster-cta__hint,.poster-share__hint,.poster-footer__sub{margin:8px 0 0;color:var(--common-FG-MUTED);font-size:13px;}
+.species-selector-wrap{display:flex;flex-direction:column;gap:4px;}.species-name{color:var(--weui-FG-0);font-size:17px;font-weight:500;}.species-desc{color:var(--common-FG-MUTED);font-size:13px;}.submit-bar{margin-top:16px;}
+.flow-label:not(.weui-cell__hd){display:flex;flex-basis:100%;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 6px;color:var(--weui-FG-0);font-size:14px;}.flow-label:not(.weui-cell__hd) span{color:var(--common-FG-MUTED);font-size:13px;}
+/* flow 表单 textarea 顶标签（2026-07-03 截图审查）：flow-label 设计为全宽顶标签但缺 flex-basis:100%，在 weui-cell flex 行内塌成与 textarea 并排粘连；cell 须允许换行承载全宽标签。同批：发布页上传区骑 weui-uploader（float+background 方案）裸奔——flex 化断 float 绕排、<img> 填充、删除钮补样式、加号框对齐首页灰底观感；订单列表筛选 tab 降位（weui-navbar 冻结基线 z-index:500 会压过 z-index:10 的 sticky 顶栏）。 */
+.flow-page .form-field{flex-wrap:wrap;}
+.flow-label:not(.weui-cell__hd)+.weui-cell__bd{flex:0 0 100%;max-width:100%;}
+/* C2 字段级校验反馈（2026-07-03）：flow-page 体系（publish 等）对齐 home-page 的错误态语言——红框 + 展示 .field-error 文案；容器由 form-validation.js 组件写入。 */
+.flow-page .field-error{display:none;flex-basis:100%;margin-top:6px;pointer-events:none;color:var(--weui-RED-100);font-size:13px;font-weight:600;line-height:1.35;}
+.flow-page .form-field.is-error{z-index:1;background:rgba(250,81,81,0.08);}
+.flow-page .form-field.is-error .field-error{display:block;}.voucher-refund-page .form-field .weui-textarea:focus-visible{outline:2px solid var(--weui-INFO);outline-offset:2px;}/* #480：退款原因 textarea 键盘焦点环，复用 flow 页 2px INFO 描边；冻结 weui.css 的 outline:0 仅在此作用域内恢复。 */
+.flow-upload-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.flow-upload-grid .weui-uploader__file,.flow-upload-grid .weui-uploader__input-box{float:none;margin:0;}
+.flow-photo{position:relative;overflow:hidden;border-radius:var(--control-radius);}
+.flow-photo img{display:block;width:100%;height:100%;object-fit:cover;}
+.publish-photo-remove{width:44px!important;height:44px!important;}
+.flow-upload.weui-uploader__input-box{border:0;background:var(--weui-BG-1,#f7f7f7);border-radius:var(--control-radius);}
+.flow-page .publish-uploader-card .weui-uploader__hd{padding-bottom:10px;}.flow-page .publish-uploader-card .weui-uploader__bd{margin-bottom:0;}.flow-page .publish-uploader-card .flow-note{margin:10px 0 0;padding:0;}.flow-upload-grid .weui-uploader__file,.flow-upload-grid .weui-uploader__input-box{width:calc((100% - 16px)/3);height:auto;aspect-ratio:1;}.flow-upload-grid .weui-uploader__file{position:relative;overflow:hidden;border-radius:var(--control-radius);}.flow-upload-grid .weui-uploader__file>img{display:block;width:100%;height:100%;object-fit:cover;}.flow-photo .weui-uploader__file-clear,.flow-upload-grid .weui-uploader__file-clear{position:absolute;top:2px;right:2px;display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,0.55);color:#fff;}.flow-btn,.flow-btn-secondary{transition:transform .15s var(--ease);}.flow-btn:active,.flow-btn-secondary:active{transform:scale(.96);}.flow-page.buy-success-page .flow-content{display:flex;box-sizing:border-box;min-height:calc(100vh - 48px - env(safe-area-inset-top));flex-direction:column;justify-content:center;padding:32px 12px calc(32px + env(safe-area-inset-bottom));}.flow-page.buy-success-page .success-hero{text-align:center;}.flow-page.buy-success-page .success-hero .weui-msg__icon-area{margin-bottom:12px;}.flow-page.buy-success-page .success-hero .flow-headline{margin:2px 0 8px;text-wrap:balance;}.flow-page.buy-success-page .success-hero .flow-desc{max-width:22em;margin:0 auto;color:var(--common-FG-MUTED);font-size:17px;line-height:1.4;text-wrap:pretty;}.success-qr-panel{display:flex;justify-content:center;margin:20px auto 12px;}.flow-page.buy-success-page .flow-qr{display:flex;width:188px;height:188px;align-items:center;justify-content:center;overflow:hidden;background:#fff;border-radius:var(--control-radius);box-shadow:0 0 0 1px rgba(0,0,0,.08);}.flow-page.buy-success-page .flow-qr canvas,.flow-page.buy-success-page .flow-qr img{width:180px;height:180px;}.success-status-line{max-width:24em;margin:18px auto 0;color:var(--common-FG-BRAND);font-size:14px;line-height:1.5;}.success-status-line--warning{color:var(--weui-RED);}.success-reference{margin:12px auto 0;color:var(--common-FG-MUTED);font-size:12px;line-height:1.5;overflow-wrap:anywhere;}.flow-page.buy-success-page .flow-actions{margin:24px 0 0;}.flow-page.buy-success-page #successPrimaryAction{box-sizing:border-box;width:100%;min-height:50px;}.flow-page.buy-success-page #successPrimaryAction[aria-disabled="true"]{opacity:.55;}@media (max-height:620px){.flow-page.buy-success-page .flow-content{justify-content:flex-start;padding-top:8px;padding-bottom:8px;}.flow-page.buy-success-page .weui-icon-success{display:none;}.flow-page.buy-success-page .success-qr-panel{margin:6px auto 4px;}.flow-page.buy-success-page .flow-qr{width:112px;height:112px;}.flow-page.buy-success-page .flow-qr canvas,.flow-page.buy-success-page .flow-qr img{width:104px;height:104px;}.flow-page.buy-success-page .success-status-line{margin-top:4px;}.flow-page.buy-success-page .success-reference{margin-top:4px;}.flow-page.buy-success-page .flow-actions{margin-top:8px;}}
+.flow-page.voucher-page .voucher-hero .flow-headline{margin-bottom:8px;}
+.flow-page.voucher-page .flow-form-preview{overflow:hidden;margin:12px 0;background:var(--weui-BG-2,#fff);border-radius:var(--card-radius);}
+.flow-page.voucher-page .flow-preview-item{align-items:flex-start;min-height:48px;}
+.flow-page.voucher-page .species-option{min-height:64px;}
+.flow-page.voucher-page .voucher-refund-alert{margin:10px 16px;line-height:1.5;text-wrap:pretty;}
+.flow-page.voucher-page .voucher-empty-card .weui-msg__text-area{padding:0;}
+.flow-page.voucher-page .voucher-record-list .flow-row{align-items:flex-start;}
+.flow-page.voucher-page .voucher-record-list .weui-cell__ft{max-width:34%;white-space:normal;text-align:right;}
+.flow-page .weui-btn-area .weui-btn:not(.weui-btn_mini):not(.weui-btn_xmini),.flow-page .weui-msg__opr-area .weui-btn:not(.weui-btn_mini):not(.weui-btn_xmini),.flow-card.weui-msg .flow-btn,.flow-card.weui-msg .flow-btn-secondary,.poster-cta .weui-btn,.poster-share .weui-btn{box-sizing:border-box;width:100%;max-width:none;min-height:50px;font-weight:600;}
+.flow-primary-action{box-sizing:border-box;width:100%;max-width:280px;min-height:50px;font-weight:600;}
+.order-detail-refresh{box-sizing:border-box;min-height:44px;color:var(--common-FG-BRAND)!important;}[class~="account-menu-description"].weui-media-box__desc{color:var(--common-FG-MUTED);}.flow-page .weui-avatar-circle{display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;}.flow-page .weui-grids{background:var(--weui-BG-2,#fff);}.flow-page .weui-grids .weui-grid{width:25%;}.flow-page .weui-grid__icon{display:flex;align-items:center;justify-content:center;}.flow-page .weui-grid__icon .icon{font-size:28px;line-height:1;}.flow-page.account-page .flow-primary-action,.flow-page.account-page .weui-btn-area .weui-btn{max-width:none;width:100%;}.flow-page.account-page [data-od-id="account-section-identity"]{margin-top:0;}
+.legal-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}.legal-table-scroll:focus-visible{outline:2px solid var(--weui-INFO);outline-offset:2px;}.legal-table-scroll>.doc-table{min-width:560px;}.legal-table-scroll--wide>.doc-table{min-width:720px;}
+.legal-inline-link{display:inline-flex;min-height:44px;align-items:center;vertical-align:middle;color:var(--weui-LINK,#576b95);}
+.legal-footer-links{display:flex;flex-wrap:wrap;justify-content:center;}
+.legal-page h2[id],.legal-page h3[id],.legal-page h4[id]{scroll-margin-top:12px;}
+.legal-page{background:var(--weui-BG-1,#f7f7f7);color:var(--weui-FG-0);}.legal-page .flow-shell{max-width:40em;}.legal-page .flow-content{padding:12px 12px 40px;}.legal-page .weui-article{font-size:17px;line-height:1.6;}.legal-page .weui-article h1.flow-headline{margin:0 0 12px;font-size:22px;font-weight:600;}.legal-page .weui-article h2,.legal-page .weui-article h3,.legal-page .weui-article h4{margin:1.35em 0 .45em;font-weight:600;break-after:avoid-page;page-break-after:avoid;}.legal-page .weui-article h2{font-size:17px;}.legal-page .weui-article p,.legal-page .weui-article li{orphans:3;widows:3;}.legal-page .weui-article a.legal-inline-link{display:inline;min-height:0;}.legal-page .weui-article h1.flow-headline+p .legal-inline-link{display:inline-flex;min-height:44px;align-items:center;}
+.publish-city-confirm,.publish-photo-retry,[data-photo-retry],#retryPreviewImage,button.picker-button{box-sizing:border-box;min-width:44px;min-height:44px;}
+button.picker-button{-webkit-appearance:none;appearance:none;margin:0;border:0;background:transparent;font:inherit;}
+/* weui-cell__desc：本 WeUI+ build 未含该类，但账户/退款页用它承载次要描述文字 —— 补回 weui 次要文本观感（muted/小字），免裸奔为正文黑字。*/
+.weui-cell__desc{color:var(--common-FG-MUTED);font-size:14px;line-height:1.4;}
+/* 错误页 403/404/500 错误码数字（2026-07-02 三页统一）：此前 .error-code 为零样式裸类、层级缺失；仅文本样式，weui-msg 组件同类 mask 图标不受字体属性影响。 */
+.flow-page .error-code{margin:8px 0 0;color:var(--common-FG-MUTED);font-size:56px;font-weight:600;line-height:1;letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+/* 文本原语收编（2026-06-30）：flow-headline/desc/note 自给自足，不再寄生 weui-msg__title/desc 配套（漏配即裸奔的病根）。headline/desc 值等价 weui-msg__title(22/500)/__desc(17)，绿头白字覆盖见 .flow-header--green；note 归一为 muted 14（次要说明）。*/
+.flow-headline{font-weight:500;font-size:22px;margin-bottom:16px;overflow-wrap:break-word;word-break:normal;text-wrap:balance;}.flow-desc{color:var(--weui-FG-0);font-size:17px;overflow-wrap:break-word;word-break:normal;}.flow-note{color:var(--common-FG-MUTED);font-size:14px;line-height:1.4;}
+/* 支付 provider handoff：金额/主 CTA 复用 checkout 原语；支付宝/H5/JSAPI 自动调起，Native 保留完整二维码页。*/
+.payment-gateway-page .flow-content{padding-bottom:calc(120px + env(safe-area-inset-bottom));}.payment-cashier{display:flex;flex-direction:column;align-items:center;padding:24px 16px 8px;text-align:center;}.payment-icon{display:block;width:52px;height:52px;margin:0 auto 10px;}.payment-icon .payment-brand-icon{display:block;width:52px;height:52px;border-radius:var(--control-radius);}.payment-gateway__provider{margin:0;color:var(--weui-FG-0);font-size:17px;font-weight:500;line-height:1.4;}.payment-gateway__status{margin:6px 0 0;color:var(--common-FG-MUTED);font-size:14px;line-height:1.4;}.payment-gateway__meta{margin:6px 0 0;color:var(--common-FG-MUTED);font-size:13px;}.payment-countdown{margin:8px 0 0;color:var(--common-FG-MUTED);font-size:14px;font-variant-numeric:tabular-nums;}.payment-qr-panel{display:flex;justify-content:center;margin:12px auto;}.payment-qr-panel #qrcode,.payment-qr-panel canvas,.payment-qr-panel img{width:200px;height:200px;}.payment-status-line{margin:8px auto 0;}.weui-loading[hidden]{display:none;}.payment-primary-action--alipay,.payment-primary-action--alipay:active{background:var(--weui-BRAND);}.payment-primary-action--alipay:active{background:var(--weui-BRAND-80);}.payment-gateway-page .payment-action-dock.pay-div{position:fixed;box-sizing:border-box;right:0;bottom:0;left:0;width:min(100%,520px);margin:0 auto;padding:10px 12px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--weui-FG-5,rgba(0,0,0,0.1));background:var(--weui-BG-1,#f7f7f7);}.payment-gateway-page .payment-action-dock__inner{margin:0;}
+.home-page .weui-uploader__info,.flow-page .weui-uploader__info{color:var(--common-FG-MUTED);}.home-page .plan-card .weui-cell__bd .plan-card__flag{color:var(--weui-INFO,#576b95);}.home-page .plan-card__price{color:var(--common-FG-BRAND);}.home-page .form-section__tips>span{color:var(--common-FG-MUTED);}.checkout-order-list.weui-pay-u .title{color:var(--common-FG-MUTED);}.flow-status[data-status="cancelled"],.flow-status[data-status="refunded"]{background:rgba(250,81,81,0.12);color:#a32626;}.flow-benefit-timeline h4.recent{color:var(--common-FG-BRAND);}.flow-benefit-timeline p a{color:var(--weui-INFO);text-decoration:underline;text-underline-offset:2px;}
+.home-page .plan-comparison{margin:12px 0 0;}.flow-disclosure{margin:12px 0;border-radius:var(--control-radius);background:var(--weui-BG-2,#fff)}.flow-disclosure summary{min-height:44px;padding:12px 16px;color:var(--weui-FG-0);font-weight:500;cursor:pointer}.flow-disclosure>section{margin-top:0}
+.admin-login .admin-field--stack.weui-cell{display:block;padding:12px 0;}.admin-login .admin-field--stack+.admin-field--stack{margin-top:12px;}.admin-login .admin-field--stack .weui-cell__hd{margin-bottom:6px;}
+.flow-page .form-input,.flow-page .form-select,.flow-page .weui-input:not([type=hidden]),.flow-page .weui-select{box-sizing:border-box;min-height:44px;}
+.home-page .selector-label,.home-page .plan-label,.checkout-method,.faq-question{min-height:44px;}
+.home-page .agreement-field a,.flow-page .agreement-field a,.weui-footer__link,.sitemap-toc-link,.sitemap-hero-link,.sitemap-intro a,.admin-health-details a{display:inline-flex;min-height:44px;align-items:center;}
+.flow-page .weui-form-radio+label{display:inline-flex;box-sizing:border-box;min-height:44px;align-items:center;justify-content:center;}
+.flow-page .weui-form-radio:focus-visible+label{outline:2px solid var(--weui-BRAND);outline-offset:2px;}
+.weui-footer__link{min-width:44px;justify-content:center;}
+/* 登录门（2026-07-31）：原生 WeUI msg + agree + 唯一主 CTA，不增加装饰层。 */
+.flow-page.login-page .flow-content{box-sizing:border-box;min-height:calc(100vh - 44px);padding:0 12px calc(24px + env(safe-area-inset-bottom));}
+.flow-page.login-page .login-task{margin-top:12px;padding:16px;border-radius:var(--card-radius);background:var(--weui-BG-2,#fff);}.flow-page.login-page .login-task .weui-msg__icon-area{margin-bottom:16px;}.flow-page.login-page .login-brand-logo{display:block;width:72px;height:72px;margin:0 auto;border-radius:var(--control-radius);object-fit:cover;}
+.flow-page.login-page .login-task .weui-msg__text-area{margin-bottom:16px;padding:0;}.flow-page.login-page .login-task .weui-msg__title{margin-bottom:8px;}.flow-page.login-page .login-task .weui-msg__desc{color:var(--common-FG-MUTED);font-size:14px;line-height:1.6;}
+.flow-page.login-page .login-agreement{padding:0 4px;text-align:left;}.flow-page.login-page .login-agreement .weui-agree{display:block;padding:0;line-height:1.6;}.flow-page.login-page .login-agreement .weui-agree__text{display:inline;padding-left:0;font-size:14px;}.flow-page.login-page .login-agreement a{display:inline;min-height:0;}.flow-page.login-page .login-task .weui-btn-area{margin:16px 0 0;}.flow-page.login-page #authEnter{min-height:50px;font-weight:600;}.flow-page.login-page .login-tip{margin:10px 0 0;padding:0;text-align:center;}
+.flow-page.public-notice{background:var(--weui-BG-2,#fff);}.flow-page.public-notice .flow-content{padding:16px 20px calc(28px + env(safe-area-inset-bottom));}.public-notice .poster-photo{margin:0;border-radius:0;aspect-ratio:1;max-height:min(100vw,520px);background:var(--weui-BG-1,#f7f7f7);}.public-photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;}.public-photos .poster-photo{flex:0 0 100%;scroll-snap-align:start;}.public-notice .flow-headline{margin:2px 0 8px;font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.25;}.public-notice .flow-note{margin:0 0 6px;}.public-notice .flow-desc{margin:12px 0 20px;line-height:1.55;text-wrap:pretty;}.public-notice .weui-btn-area{position:sticky;bottom:0;z-index:2;margin:20px 0 0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:var(--weui-BG-2,#fff);}.public-notice .weui-btn-area .weui-btn{min-height:50px;font-weight:600;}
+.flow-card,.flow-content>.weui-msg,.flow-content>.weui-article,.flow-content>.weui-cells,.flow-content>.weui-panel,.flow-content>.weui-form-preview,.checkout-summary__inner,.checkout-methods,.checkout-order-panel{box-shadow:var(--card-edge);}
+.admin-header,.admin-list__item,.admin-panel,.admin-empty,.admin-search.weui-cells,.admin-login .weui-cells,.admin-filter{box-shadow:var(--card-edge);}
+.flow-section.weui-cells,.flow-page .weui-cells,.flow-page .weui-panel,.flow-page .weui-form-preview,.flow-page .weui-grids,.checkout-summary__inner.weui-pay-inner,.checkout-order-panel,.checkout-methods{border-radius:var(--card-radius);}
+.flow-section.weui-cells::before,.flow-section.weui-cells::after,.flow-page .weui-cells::before,.flow-page .weui-cells::after,.flow-page .weui-panel::before,.flow-page .weui-panel::after{display:none;}
+.legal-page .flow-content>.weui-article{margin:0;padding:16px;border-radius:var(--card-radius);background:var(--weui-BG-2,#fff);}
+@media print{.legal-page .weui-footer,.legal-page .weui-article h1.flow-headline+p{display:none;}.legal-page .legal-table-scroll{overflow:visible;}.legal-page .legal-table-scroll>.doc-table,.legal-page .legal-table-scroll--wide>.doc-table{min-width:0;width:100%;}}
+.flow-page .weui-msg{padding-top:16px}.flow-page .weui-msg__icon-area{margin-bottom:16px}.flow-page .weui-msg__text-area{margin-bottom:16px;padding:0 16px}.flow-page .weui-cells__title{margin:16px 16px 8px;padding:0;color:var(--common-FG-MUTED);font-size:14px;font-weight:500}
+.flow-page.sitemap-page .flow-shell{max-width:760px}.flow-page.sitemap-page .page-hd,.flow-page.sitemap-page .weui-article{margin:12px 0;padding:16px;border-radius:var(--card-radius);background:var(--weui-BG-2,#fff)}
+.admin-header{padding:16px;border:0;border-radius:var(--card-radius);}.admin-panel,.admin-empty{background:var(--weui-BG-2,#fff);}
+.admin-btn--sm.weui-btn{min-height:44px;}.admin-page a:focus-visible,.admin-page summary:focus-visible{outline:2px solid var(--weui-INFO);outline-offset:2px;}
+.flow-row-main span,.poster-cta__hint,.poster-share__hint,.poster-footer__sub,.payment-gateway__meta,.checkout-summary__hint.weui-pay-info{font-size:14px;}
+@media screen{.flow-page.public-notice{background:var(--sand);}.flow-page.public-notice .flow-content{margin:12px;padding:16px;border-radius:var(--card-radius);background:var(--weui-BG-2,#fff);}}
+.flow-page.account-page .flow-content>.weui-cells{overflow:hidden;}.material-workspace-page [data-material-card]{background:transparent;}.material-workspace-page .material-management>summary{cursor:pointer;list-style:none;}.material-workspace-page .material-management>summary::-webkit-details-marker{display:none;}.material-workspace-page .material-management[open]>summary .weui-cell__ft::after{transform:rotate(135deg);}.material-workspace-page .material-management .weui-form-preview__btn{min-height:48px;white-space:normal;}.admin-page .weui-form-preview__ft>.weui-form-preview__btn{flex:1;min-width:0;white-space:normal;}
+.admin-login .admin-field--stack.weui-cell{padding:12px 16px;}.admin-login-page .admin-input:focus{outline-offset:-2px;}
+.flow-page .flow-content>section.weui-msg[role="alert"]{background:var(--coral);}
+.legal-page .weui-article{color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty;}
+.flow-page .weui-msg .weui-msg__title,.flow-page .weui-msg .flow-headline{margin-bottom:12px;text-wrap:pretty;}
+.flow-page .weui-msg .weui-msg__desc,.flow-page .weui-msg .flow-desc{margin:0 auto 8px;text-wrap:pretty;}.payment-recovery-page .weui-msg .weui-msg__desc{text-wrap:balance;}
+.flow-page .weui-msg .flow-note,.flow-page .weui-msg .weui-cells__tips{margin:8px 0 0;padding:0;font-size:13px;line-height:1.5;text-wrap:pretty;}
+.flow-page .weui-msg .success-reference{margin-top:8px;}.flow-page .weui-msg__text-area .weui-btn{margin-top:8px;}
+.flow-page .weui-msg .weui-msg__opr-area{margin-left:16px;margin-right:16px;}
+/* 2026-11-21 前端重构：页级结果/空态/说明区统一为白卡外壳，与 flow-card 同一套间距与字号；结算网关面板保持原样。 */
+.flow-content>.weui-msg:not(.flow-card):not(.checkout-gateway-panel){margin:12px 0;padding:24px 16px;border-radius:var(--card-radius);background:var(--weui-BG-2,#fff);text-align:center}
+.flow-content>.weui-msg .weui-msg__title{font-size:17px;font-weight:600;line-height:1.4}.flow-content>.weui-msg .weui-msg__desc{color:var(--common-FG-MUTED);font-size:14px;line-height:1.5}.flow-card>*:first-child{margin-top:0}.flow-card>*:last-child{margin-bottom:0}
+.u-link{color:var(--weui-LINK,#576b95);}.flow-page .weui-msg>.u-link,.flow-page .weui-msg__text-area>.u-link,.weui-cells__tips>.u-link:only-child{display:inline-flex;min-height:44px;align-items:center;}
+/* 我的：顶栏提示与原生 WeUI form-preview 底栏并存，不再覆盖 ft 为竖排实心钮。 */
+.flow-page.account-page .flow-content>.weui-cells__tips{margin-top:12px;}.flow-page.account-page .weui-cells__tips a.u-link{text-decoration:underline;text-underline-offset:2px;}
+.flow-page.account-page .weui-form-preview .weui-agree{display:block;padding:8px 16px 0;}
+.flow-page.account-page .weui-form-preview>.weui-cells__tips{margin:8px 16px 0;padding:0;}
+/* 我的：待办卡沿用 weui-msg 整页结果图标（93px）在页内过重，收敛 56px（对齐 status-banner 图标惯例）；btn-area 页面级 48px 上下距在卡内失速，统一收敛 16px 卡内节奏。 */
+.flow-page.account-page [data-od-id="account-section-next"] .weui-msg__icon-area{margin-bottom:8px;}
+.flow-page.account-page [data-od-id="account-section-next"] .weui-icon_msg{font-size:56px;}.flow-page.account-page [data-od-id="account-section-next"] .weui-msg__text-area{margin-bottom:12px;}
+.flow-page.account-page [data-od-id="account-section-next"] .weui-btn-area,.flow-page.account-page [data-od-id="account-security"] .weui-btn-area{margin-top:16px;margin-bottom:16px;}
+/* 售后「需要怎么处理」：WeUIX 45% 双列收敛为单列全宽，保底 44px 触达。 */
+[data-od-id="after-sales-section-4"] .weui-form-div{padding:0;text-align:left;}
+[data-od-id="after-sales-section-4"] .weui-form-radio-li{display:block;width:auto;padding:0;}
+[data-od-id="after-sales-section-4"] .weui-form-radio-li+.weui-form-radio-li{margin-top:8px;}
+[data-od-id="after-sales-section-4"] .weui-form-radio+label{justify-content:flex-start;padding:0 12px;text-align:left;}
+/* 公开页线索表单：去嵌套内缩，单元格内容/分隔线/提交钮与上方主按钮同边线；textarea 行标签顶对齐。 */
+.flow-page.public-notice .weui-cells .weui-cell{padding-left:0;padding-right:0;}.flow-page.public-notice .weui-cells .weui-cell::before{left:0;}.flow-page.public-notice .weui-cells .weui-cell:has(.weui-textarea){align-items:flex-start;}.flow-page.public-notice .weui-cells .weui-cell:has(.weui-textarea) .weui-label{padding-top:10px;}
+.flow-page.public-notice .weui-cells .weui-btn-area{position:static;margin:0;padding:0 0 16px;background:transparent;}
+/* 后台行卡内动作条：去实心填充，按 weui-form-preview__btn 语义着色（主=INFO、默认=FG-0、警告=#c02626）；页面级 .admin-actions 不受影响。 */
+.admin-page .weui-form-preview__ft .weui-btn{min-width:0;background:transparent;box-shadow:none;color:var(--weui-FG-0);}
+.admin-page .weui-form-preview__ft .weui-btn.weui-btn_primary{color:#576b95;}
+.admin-page .weui-form-preview__ft .weui-btn.weui-btn_warn,.admin-page .weui-form-preview__ft .admin-btn--danger-secondary.weui-btn{color:#c02626;}
+.admin-page .weui-form-preview__ft .weui-btn:not(.weui-form-preview__btn):after{display:none;}
+/* 后台面板/筛选卡：独立 admin-panel 内填充（不叠加 weui-panel/weui-form-preview 自身留白），weui-cells 形态的筛选卡补圆角、去多余顶线、按钮内缩对齐。 */
+.admin-panel:not(.weui-panel):not(.weui-form-preview){padding:16px;}.admin-panel.weui-panel .weui-panel__bd{padding:0 16px 16px;}.admin-panel.weui-panel .weui-panel__bd .weui-cell{padding-left:0;padding-right:0;}.admin-panel.weui-panel .weui-panel__bd .weui-cell::before{left:0;}
+[data-focused-review] output{display:block;margin-top:8px;color:var(--common-FG-MUTED);font-size:14px;}
+.flow-page.app-static-page a:not(.weui-btn):not(.weui-cell){color:var(--weui-LINK,#576b95);}
+.admin-search.weui-cells{display:flex;flex-direction:column;border-radius:var(--card-radius);overflow:hidden;}.admin-search.weui-cells::before,.admin-search.weui-cells::after{display:none;}.admin-search.weui-cells .weui-cell:first-of-type::before{display:none;}.admin-search.weui-cells>.weui-btn{width:auto;max-width:none;margin:0 16px 16px;}
+.admin-footer{margin-top:24px;}
+/* Quiet task-first surfaces: hierarchy, status and controls carry the meaning. */
+.admin-header__user{max-width:18ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.admin-header__title{font-size:22px;letter-spacing:-.02em;}.admin-page .admin-task-bar:empty{display:none;}
+.admin-page .admin-nav__link[aria-current="page"]{box-shadow:inset 3px 0 0 var(--weui-BRAND);font-weight:600;}.admin-footer__front{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--weui-LINK);}.admin-page .weui-form-preview__label{max-width:38%;}.admin-page .weui-form-preview__value{min-width:0;overflow-wrap:anywhere;}
+@media (min-width:769px){
+.admin-main{max-width:1080px;margin:0 auto;padding-top:28px;}.admin-header{align-items:center;padding:18px 22px;}.admin-list{max-width:none;}.admin-search:not(.weui-cells)>.weui-cells{display:grid;grid-template-columns:minmax(200px,1fr) minmax(260px,1.4fr);}
+.admin-search:not(.weui-cells)>.weui-btn-area{display:flex;justify-content:flex-end;margin-top:8px;}.admin-search:not(.weui-cells)>.weui-btn-area .admin-btn{width:auto;min-width:128px;}.admin-search.weui-cells{display:grid;grid-template-columns:minmax(220px,1fr) auto;align-items:center;gap:12px;padding:8px 12px;}.admin-search.weui-cells>.admin-field{padding:0 10px;}.admin-search.weui-cells>.admin-btn{min-width:120px;margin:0;}
+.admin-more-filters>.admin-search.weui-cells{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;}.admin-more-filters>.admin-search.weui-cells>.admin-field{padding:4px 8px;}.admin-more-filters>.admin-search.weui-cells>.admin-btn{align-self:end;}}
+@media (min-width:1180px){.admin-list{grid-template-columns:repeat(2,minmax(0,1fr));}.admin-list__item.weui-form-preview{min-width:0;}.admin-list>:not(.admin-list__item){grid-column:1/-1;}}
+@media (max-width:768px){.admin-nav{position:sticky;top:0;z-index:20;padding:0;background:var(--weui-BG-2,#fff);}.admin-nav__brand{display:none;}.admin-nav__cells{scrollbar-width:none;}.admin-nav__cells::-webkit-scrollbar{display:none;}.admin-page .admin-nav__link[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--weui-BRAND);}.admin-header{flex-direction:row;align-items:center;}.admin-header__title{font-size:20px;}.admin-header__user{display:none;}.admin-page .admin-header__meta{flex:none;}.admin-page .admin-more-filters>.admin-search.weui-cells>.admin-btn{margin:0 12px 12px;}}

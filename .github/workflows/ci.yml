@@ -1,0 +1,64 @@
+name: PHP checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '7.4'
+          extensions: curl, fileinfo, gd, mbstring, mysqli, pcntl, pdo_mysql, sqlite3, xml, zip
+          coverage: none
+          tools: none
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 检查 PHP 运行环境
+        run: |
+          php -r 'exit(PHP_VERSION === "7.4.33" ? 0 : 1);'
+          command -v rsync
+          bash tools/ci-php74-runtime.sh
+          bash tools/php74-exec.sh --ri fileinfo
+      - name: 并行准备浏览器和执行 PHP 静态检查
+        shell: bash
+        run: |
+          (
+            npm ci
+            npx playwright install --with-deps chromium
+          ) &
+          browser_pid=$!
+          (
+            bash tools/php74-exec.sh composer.phar install --no-interaction --prefer-dist --no-progress
+            bash tools/php74-exec.sh composer.phar validate --strict
+            bash tools/php74-exec.sh composer.phar lint
+          ) &
+          php_pid=$!
+          status=0
+          wait "$browser_pid" || { echo "::error::浏览器依赖安装失败"; status=1; }
+          wait "$php_pid" || { echo "::error::PHP 依赖或静态检查失败"; status=1; }
+          exit "$status"
+      - name: 单元测试
+        env:
+          WXC_PHP74_BIN: ${{ github.workspace }}/tools/ci-php74-shards.py
+        run: bash tools/run-phpunit.sh --testsuite unit

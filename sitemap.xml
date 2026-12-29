@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- 站点地图（应用入口）· 微寻宠 · 更新于 2026-09-21
+       仅列出无需参数、可公开访问、可索引的页面与静态资源（A1 首页、E1–E8 法律、电子书）。
+       参数化寻宠页 /page /haibao /p 由支付后生成，不在此枚举。
+       Admin 路由注册表、登录、账户、订单、卡券、售后、支付、成功页、H1/H2、静态错误页及其他 noindex URL 不纳入，
+       避免爬虫得到 302/noindex/空页。
+       URL 必须是规范化最终地址，不得指向 301/302 重定向链。 -->
+
+  <!-- 公开入口 A1 -->
+  <url>
+    <loc>https://www.weixunchong.com/app/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 法律与合规 -->
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/agreement.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/privacy.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/value-added-service-agreement.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/collection-list.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/personal-information-protection-guidelines.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/privacy/info-table.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/privacy/ad-partner.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/legal/privacy/android-sdk.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+
+  <!-- 公开资源 -->
+  <url>
+    <loc>https://www.weixunchong.com/app/public/ebook/FindMyPet.pdf</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/ebook/FindMyCat.pdf</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.weixunchong.com/app/public/ebook/FindMyDog.pdf</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+</urlset>

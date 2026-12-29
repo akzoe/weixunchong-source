@@ -1,0 +1,1043 @@
+fid	path	module	layer	surface	type	description	modified_time	relevant_fids
+F1063	.cursor/skills/verify-weixunchong/features/payment-checkout.md	.cursor	document	internal	document	Documentation file: payment-checkout.md.	2026-12-29T21:54:57+00:00	-
+F0009	.cursor/skills/verify-weixunchong/scripts/capture-page.js	.cursor	tool	cli	script	Repository tool or script: capture-page.js.	2026-12-29T21:54:57+00:00	-
+F0010	.cursor/skills/verify-weixunchong/scripts/cleanup.sh	.cursor	tool	cli	other	Repository tool or script: cleanup.sh.	2026-12-29T21:54:57+00:00	-
+F0011	.cursor/skills/verify-weixunchong/scripts/daemonize.py	.cursor	tool	cli	other	Repository tool or script: daemonize.py.	2026-12-29T21:54:57+00:00	-
+F0012	.cursor/skills/verify-weixunchong/scripts/doctor.sh	.cursor	tool	cli	other	Repository tool or script: doctor.sh.	2026-12-29T21:54:57+00:00	-
+F0013	.cursor/skills/verify-weixunchong/scripts/hold-test-db-lock.php	.cursor	tool	cli	other	Repository tool or script: hold-test-db-lock.php.	2026-12-29T21:54:57+00:00	-
+F0014	.cursor/skills/verify-weixunchong/scripts/launch.sh	.cursor	tool	cli	other	Repository tool or script: launch.sh.	2026-12-29T21:54:57+00:00	-
+F0015	.cursor/skills/verify-weixunchong/scripts/lib.sh	.cursor	tool	cli	other	Repository tool or script: lib.sh.	2026-12-29T21:54:57+00:00	-
+F0016	.cursor/skills/verify-weixunchong/scripts/playwright-env.js	.cursor	tool	cli	script	Repository tool or script: playwright-env.js.	2026-12-29T21:54:57+00:00	-
+F0017	.cursor/skills/verify-weixunchong/scripts/submit-home-checkout.js	.cursor	tool	cli	script	Repository tool or script: submit-home-checkout.js.	2026-12-29T21:54:57+00:00	-
+F0019	.deployignore	root	artifact	internal	other	Project file: .deployignore.	2026-12-29T21:54:57+00:00	-
+F0020	.env.php.example	root	artifact	internal	other	Project file: .env.php.example.	2026-12-29T21:54:57+00:00	-
+F1124	.github/workflows/ci.yml	.github	config	governance_internal	fetch	Project file: ci.yml.	2026-12-29T21:54:57+00:00	-
+F0022	.gitignore	root	config	internal	other	Project configuration or governance file: .gitignore.	2026-12-29T21:54:57+00:00	-
+F0023	.htaccess	root	artifact	internal	other	Project file: .htaccess.	2026-12-29T21:54:57+00:00	-
+F1205	.wf-dune/check-map.py	.wf-dune	source	internal	other	Project file: check-map.py.	2026-12-29T21:54:57+00:00	-
+F1206	.wf-dune/features.json	.wf-dune	artifact	internal	fetch	Project file: features.json.	2026-12-29T21:54:57+00:00	-
+F0026	CONTEXT.md	root	document	internal	document	Documentation file: CONTEXT.md.	2026-12-29T21:54:57+00:00	-
+F0027	LEGAL.md	root	document	internal	document	Documentation file: LEGAL.md.	2026-12-29T21:54:57+00:00	-
+F0028	README.md	root	document	governance_internal	document	Documentation file: README.md.	2026-12-29T21:54:59+00:00	-
+F0029	admin/AdminRouter.php	admin	source	internal	other	Project file: AdminRouter.php.	2026-12-29T21:54:57+00:00	-
+F1226	admin/AdminWorkspaceResponse.php	admin	source	internal	other	Project file: AdminWorkspaceResponse.php.	2026-12-29T21:54:57+00:00	-
+F0030	admin/DashboardController.php	admin	source	internal	other	Project file: DashboardController.php.	2026-12-29T21:54:57+00:00	-
+F0031	admin/assets/js/components.js	admin	asset	static_asset	script	Static asset file: components.js.	2026-12-29T21:54:57+00:00	-
+F0032	admin/assets/js/interactions.js	admin	asset	static_asset	script	Static asset file: interactions.js.	2026-12-29T21:54:57+00:00	-
+F0033	admin/assets/js/login.js	admin	asset	static_asset	script	Static asset file: login.js.	2026-12-29T21:54:57+00:00	-
+F0034	admin/assets/js/pages/managed-aftersales.js	admin	view	static_asset	script	UI view, page, or component file: managed-aftersales.js.	2026-12-29T21:54:57+00:00	-
+F0035	admin/assets/js/pages/managed-refunds.js	admin	view	static_asset	script	UI view, page, or component file: managed-refunds.js.	2026-12-29T21:54:57+00:00	-
+F0036	admin/assets/js/pages/orders.js	admin	view	static_asset	script	UI view, page, or component file: orders.js.	2026-12-29T21:54:57+00:00	-
+F0037	admin/assets/js/pages/refund.js	admin	view	static_asset	script	UI view, page, or component file: refund.js.	2026-12-29T21:54:57+00:00	-
+F0038	admin/assets/js/pages/system.js	admin	view	static_asset	script	UI view, page, or component file: system.js.	2026-12-29T21:54:57+00:00	-
+F0039	admin/assets/js/secure-actions.js	admin	asset	static_asset	script	Static asset file: secure-actions.js.	2026-12-29T21:54:57+00:00	-
+F0040	admin/config/config.php	admin	source	internal	other	Project file: config.php.	2026-12-29T21:54:57+00:00	-
+F0041	admin/config/routes.php	admin	source	internal	other	Project file: routes.php.	2026-12-29T21:54:57+00:00	-
+F0940	admin/controllers/AdminManagedAfterSalesController.php	admin	controller	public_http	other	Route/controller file: AdminManagedAfterSalesController.php.	2026-12-29T21:54:57+00:00	-
+F0042	admin/controllers/HomeController.php	admin	controller	public_http	other	Route/controller file: HomeController.php.	2026-12-29T21:54:57+00:00	-
+F0044	admin/controllers/ManagedRefundController.php	admin	controller	public_http	other	Route/controller file: ManagedRefundController.php.	2026-12-29T21:54:57+00:00	-
+F0045	admin/controllers/OrderController.php	admin	controller	public_http	other	Route/controller file: OrderController.php.	2026-12-29T21:54:57+00:00	-
+F0046	admin/controllers/RefundController.php	admin	controller	public_http	other	Route/controller file: RefundController.php.	2026-12-29T21:54:57+00:00	-
+F0047	admin/controllers/SystemController.php	admin	controller	public_http	other	Route/controller file: SystemController.php.	2026-12-29T21:54:57+00:00	-
+F0048	admin/health.php	admin	source	internal	other	Project file: health.php.	2026-12-29T21:54:57+00:00	-
+F0049	admin/index.php	admin	source	internal	other	Project file: index.php.	2026-12-29T21:54:57+00:00	-
+F0050	admin/views/auth/error.php	admin	view	internal	other	UI view, page, or component file: error.php.	2026-12-29T21:54:57+00:00	-
+F0051	admin/views/auth/notice.php	admin	view	internal	other	UI view, page, or component file: notice.php.	2026-12-29T21:54:57+00:00	-
+F0052	admin/views/components/health-signals.php	admin	view	internal	other	UI view, page, or component file: health-signals.php.	2026-12-29T21:54:57+00:00	-
+F0053	admin/views/components/pagination.php	admin	view	internal	other	UI view, page, or component file: pagination.php.	2026-12-29T21:54:57+00:00	-
+F0054	admin/views/home/index.php	admin	view	internal	other	UI view, page, or component file: index.php.	2026-12-29T21:54:57+00:00	-
+F0055	admin/views/layout/_ticket-helper.php	admin	view	internal	other	UI view, page, or component file: _ticket-helper.php.	2026-12-29T21:54:57+00:00	-
+F0056	admin/views/layout/footer.php	admin	view	internal	other	UI view, page, or component file: footer.php.	2026-12-29T21:54:57+00:00	-
+F0057	admin/views/layout/header.php	admin	view	internal	other	UI view, page, or component file: header.php.	2026-12-29T21:54:57+00:00	-
+F0058	admin/views/layout/sidebar.php	admin	view	internal	other	UI view, page, or component file: sidebar.php.	2026-12-29T21:54:57+00:00	-
+F0059	admin/views/managed-aftersales/index.php	admin	view	internal	other	UI view, page, or component file: index.php.	2026-12-29T21:54:57+00:00	-
+F0060	admin/views/managed-refunds/index.php	admin	view	internal	other	UI view, page, or component file: index.php.	2026-12-29T21:54:57+00:00	-
+F0061	admin/views/orders/index.php	admin	view	internal	other	UI view, page, or component file: index.php.	2026-12-29T21:54:57+00:00	-
+F0062	admin/views/refund/index.php	admin	view	internal	other	UI view, page, or component file: index.php.	2026-12-29T21:54:57+00:00	-
+F0063	admin/views/system/index.php	admin	view	internal	other	UI view, page, or component file: index.php.	2026-12-29T21:54:57+00:00	-
+F1227	admin/wechat.php	admin	source	internal	other	Project file: wechat.php.	2026-12-29T21:54:57+00:00	-
+F0064	assets/css/common.css	assets	asset	static_asset	stylesheet	Static asset file: common.css.	2026-12-29T21:54:57+00:00	-
+F1235	assets/home/LICENSE	assets	asset	static_asset	other	Static asset file: LICENSE.	2026-12-29T21:54:57+00:00	-
+F1245	assets/home/THIRD_PARTY.txt	assets	document	static_asset	fetch	Documentation file: THIRD_PARTY.txt.	2026-12-29T21:54:57+00:00	-
+F1237	assets/home/dist/LICENSE	assets	asset	static_asset	other	Static asset file: LICENSE.	2026-12-29T21:54:57+00:00	-
+F1238	assets/home/dist/LOGOOVE-LICENSE.txt	assets	document	static_asset	fetch	Documentation file: LOGOOVE-LICENSE.txt.	2026-12-29T21:54:57+00:00	-
+F1239	assets/home/dist/WEUI-JS-LICENSE.txt	assets	document	static_asset	fetch	Documentation file: WEUI-JS-LICENSE.txt.	2026-12-29T21:54:57+00:00	-
+F1240	assets/home/dist/weui.css	assets	asset	static_asset	stylesheet	Static asset file: weui.css.	2026-12-29T21:54:57+00:00	-
+F1241	assets/home/dist/weui.js	assets	asset	static_asset	script	Static asset file: weui.js.	2026-12-29T21:54:57+00:00	-
+F1242	assets/home/dist/weuix.css	assets	asset	static_asset	stylesheet	Static asset file: weuix.css.	2026-12-29T21:54:57+00:00	-
+F1243	assets/home/home.css	assets	asset	static_asset	stylesheet	Static asset file: home.css.	2026-12-29T21:54:57+00:00	-
+F0065	assets/img/banner-cat.png	assets	asset	static_asset	png	Static asset file: banner-cat.png.	2026-12-29T21:54:57+00:00	-
+F0066	assets/img/banner-cat.webp	assets	asset	static_asset	webp	Static asset file: banner-cat.webp.	2026-12-29T21:54:57+00:00	-
+F0067	assets/img/banner-dog.png	assets	asset	static_asset	png	Static asset file: banner-dog.png.	2026-12-29T21:54:57+00:00	-
+F0068	assets/img/banner-dog.webp	assets	asset	static_asset	webp	Static asset file: banner-dog.webp.	2026-12-29T21:54:57+00:00	-
+F0069	assets/img/icon-vip.webp	assets	asset	static_asset	webp	Static asset file: icon-vip.webp.	2026-12-29T21:54:57+00:00	-
+F1208	assets/img/illustrations/clay-pets.webp	assets	asset	static_asset	webp	Static asset file: clay-pets.webp.	2026-12-29T21:54:57+00:00	-
+F0070	assets/img/illustrations/ill-empty-vouchers.svg	assets	asset	static_asset	svg+xml	Static asset file: ill-empty-vouchers.svg.	2026-12-29T21:54:57+00:00	-
+F0071	assets/img/illustrations/ill-need-auth.svg	assets	asset	static_asset	svg+xml	Static asset file: ill-need-auth.svg.	2026-12-29T21:54:57+00:00	-
+F0072	assets/img/logo.png	assets	asset	static_asset	png	Static asset file: logo.png.	2026-12-29T21:54:57+00:00	-
+F0073	assets/img/logo.webp	assets	asset	static_asset	webp	Static asset file: logo.webp.	2026-12-29T21:54:57+00:00	-
+F0074	assets/js/common/app-bootstrap.js	assets	asset	static_asset	script	Static asset file: app-bootstrap.js.	2026-12-29T21:54:57+00:00	-
+F0075	assets/js/common/csrf-interceptor.js	assets	asset	static_asset	script	Static asset file: csrf-interceptor.js.	2026-12-29T21:54:57+00:00	-
+F0076	assets/js/components/form-validation.js	assets	view	static_asset	script	UI view, page, or component file: form-validation.js.	2026-12-29T21:54:57+00:00	-
+F0077	assets/js/components/legal-document.js	assets	view	static_asset	script	UI view, page, or component file: legal-document.js.	2026-12-29T21:54:57+00:00	-
+F0078	assets/js/components/photo-preview.js	assets	view	static_asset	script	UI view, page, or component file: photo-preview.js.	2026-12-29T21:54:57+00:00	-
+F0079	assets/js/components/photo-uploader.js	assets	view	static_asset	script	UI view, page, or component file: photo-uploader.js.	2026-12-29T21:54:57+00:00	-
+F0080	assets/js/components/textarea-counter.js	assets	view	static_asset	script	UI view, page, or component file: textarea-counter.js.	2026-12-29T21:54:57+00:00	-
+F0081	assets/js/pages/account-materials.js	assets	view	static_asset	script	UI view, page, or component file: account-materials.js.	2026-12-29T21:54:57+00:00	-
+F0082	assets/js/pages/account-settings.js	assets	view	static_asset	script	UI view, page, or component file: account-settings.js.	2026-12-29T21:54:57+00:00	-
+F0083	assets/js/pages/aftersales-apply.js	assets	view	static_asset	script	UI view, page, or component file: aftersales-apply.js.	2026-12-29T21:54:57+00:00	-
+F0084	assets/js/pages/auth-wechat.js	assets	view	static_asset	script	UI view, page, or component file: auth-wechat.js.	2026-12-29T21:54:57+00:00	-
+F0085	assets/js/pages/buy-success.js	assets	view	static_asset	script	UI view, page, or component file: buy-success.js.	2026-12-29T21:54:57+00:00	-
+F0086	assets/js/pages/home.js	assets	view	static_asset	script	UI view, page, or component file: home.js.	2026-12-29T21:54:57+00:00	-
+F1093	assets/js/pages/material-render-check.js	assets	view	static_asset	script	UI view, page, or component file: material-render-check.js.	2026-12-29T21:54:57+00:00	-
+F0087	assets/js/pages/order-detail.js	assets	view	static_asset	script	UI view, page, or component file: order-detail.js.	2026-12-29T21:54:57+00:00	-
+F0088	assets/js/pages/order-list.js	assets	view	static_asset	script	UI view, page, or component file: order-list.js.	2026-12-29T21:54:57+00:00	-
+F0089	assets/js/pages/page-ui.js	assets	view	static_asset	script	UI view, page, or component file: page-ui.js.	2026-12-29T21:54:57+00:00	-
+F0090	assets/js/pages/payment-alipay.js	assets	view	static_asset	script	UI view, page, or component file: payment-alipay.js.	2026-12-29T21:54:57+00:00	-
+F0091	assets/js/pages/payment-checkout.js	assets	view	static_asset	script	UI view, page, or component file: payment-checkout.js.	2026-12-29T21:54:57+00:00	-
+F0092	assets/js/pages/payment-status-poller.js	assets	view	static_asset	script	UI view, page, or component file: payment-status-poller.js.	2026-12-29T21:54:57+00:00	-
+F0093	assets/js/pages/payment-wechat-jsapi.js	assets	view	static_asset	script	UI view, page, or component file: payment-wechat-jsapi.js.	2026-12-29T21:54:57+00:00	-
+F0094	assets/js/pages/payment-wechat.js	assets	view	static_asset	script	UI view, page, or component file: payment-wechat.js.	2026-12-29T21:54:57+00:00	-
+F0095	assets/js/pages/poster-a4.js	assets	view	static_asset	script	UI view, page, or component file: poster-a4.js.	2026-12-29T21:54:57+00:00	-
+F0096	assets/js/pages/poster-photo-recovery.js	assets	view	static_asset	script	UI view, page, or component file: poster-photo-recovery.js.	2026-12-29T21:54:57+00:00	-
+F0097	assets/js/pages/poster-public.js	assets	view	static_asset	script	UI view, page, or component file: poster-public.js.	2026-12-29T21:54:57+00:00	-
+F0098	assets/js/pages/publish-city-picker.js	assets	view	static_asset	script	UI view, page, or component file: publish-city-picker.js.	2026-12-29T21:54:57+00:00	-
+F0099	assets/js/pages/voucher-claim.js	assets	view	static_asset	script	UI view, page, or component file: voucher-claim.js.	2026-12-29T21:54:57+00:00	-
+F0100	assets/js/pages/voucher-refund.js	assets	view	static_asset	script	UI view, page, or component file: voucher-refund.js.	2026-12-29T21:54:57+00:00	-
+F0101	assets/js/pages/wxpreview-show.js	assets	view	static_asset	script	UI view, page, or component file: wxpreview-show.js.	2026-12-29T21:54:57+00:00	-
+F0102	assets/weui/css/weui.css	assets	asset	static_asset	stylesheet	Static asset file: weui.css.	2026-12-29T21:54:57+00:00	-
+F0103	assets/weui/css/weuix.css	assets	asset	static_asset	stylesheet	Static asset file: weuix.css.	2026-12-29T21:54:57+00:00	-
+F0106	assets/weui/js/city.data.js	assets	asset	static_asset	script	Static asset file: city.data.js.	2026-12-29T21:54:57+00:00	-
+F0119	assets/weui/js/lrz.min.js	assets	asset	static_asset	script	Static asset file: lrz.min.js.	2026-12-29T21:54:57+00:00	-
+F0125	assets/weui/js/picker.city.js	assets	asset	static_asset	script	Static asset file: picker.city.js.	2026-12-29T21:54:57+00:00	-
+F0127	assets/weui/js/qrcode.js	assets	asset	static_asset	script	Static asset file: qrcode.js.	2026-12-29T21:54:57+00:00	-
+F0133	assets/weui/js/zepto.min.js	assets	asset	static_asset	script	Static asset file: zepto.min.js.	2026-12-29T21:54:57+00:00	-
+F0134	assets/weui/js/zepto.weui.js	assets	asset	static_asset	script	Static asset file: zepto.weui.js.	2026-12-29T21:54:57+00:00	-
+F0135	bin/console	bin	artifact	cli	other	Project file: console.	2026-12-29T21:54:57+00:00	-
+F0136	composer.json	root	config	internal	fetch	Project configuration or governance file: composer.json.	2026-12-29T21:54:57+00:00	-
+F0137	composer.lock	root	artifact	internal	fetch	Project file: composer.lock.	2026-12-29T21:54:57+00:00	-
+F0138	composer.phar	root	artifact	internal	other	Project file: composer.phar.	2026-12-29T21:54:57+00:00	-
+F0139	config/aftersales.php	config	source	internal	other	Project file: aftersales.php.	2026-12-29T21:54:57+00:00	-
+F0140	config/app.php	config	source	internal	other	Project file: app.php.	2026-12-29T21:54:57+00:00	-
+F0141	config/plans.php	config	source	internal	other	Project file: plans.php.	2026-12-29T21:54:57+00:00	-
+F0142	config/redemption_items.php	config	source	internal	other	Project file: redemption_items.php.	2026-12-29T21:54:57+00:00	-
+F0143	config/routes.php	config	source	internal	other	Project file: routes.php.	2026-12-29T21:54:57+00:00	-
+F0144	config/routes/account.php	config	controller	public_http	other	Route/controller file: account.php.	2026-12-29T21:54:57+00:00	-
+F0145	config/routes/api.php	config	controller	public_http	other	Route/controller file: api.php.	2026-12-29T21:54:57+00:00	-
+F0146	config/routes/auth.php	config	controller	public_http	other	Route/controller file: auth.php.	2026-12-29T21:54:57+00:00	-
+F0147	config/routes/buy.php	config	controller	public_http	other	Route/controller file: buy.php.	2026-12-29T21:54:57+00:00	-
+F0148	config/routes/delivery.php	config	controller	public_http	other	Route/controller file: delivery.php.	2026-12-29T21:54:57+00:00	-
+F0149	config/routes/home.php	config	controller	public_http	other	Route/controller file: home.php.	2026-12-29T21:54:57+00:00	-
+F0150	config/routes/order.php	config	controller	public_http	other	Route/controller file: order.php.	2026-12-29T21:54:57+00:00	-
+F0151	config/routes/payment.php	config	controller	public_http	other	Route/controller file: payment.php.	2026-12-29T21:54:57+00:00	-
+F0152	config/routes/poster.php	config	controller	public_http	other	Route/controller file: poster.php.	2026-12-29T21:54:57+00:00	-
+F0153	config/routes/voucher.php	config	controller	public_http	other	Route/controller file: voucher.php.	2026-12-29T21:54:57+00:00	-
+F0154	config/session.php	config	source	internal	other	Project file: session.php.	2026-12-29T21:54:57+00:00	-
+F0155	config/sms_templates.php	config	source	internal	other	Project file: sms_templates.php.	2026-12-29T21:54:57+00:00	-
+F0156	config/species.php	config	source	internal	other	Project file: species.php.	2026-12-29T21:54:57+00:00	-
+F0157	config/timeouts.php	config	source	internal	other	Project file: timeouts.php.	2026-12-29T21:54:57+00:00	-
+F0158	controllers/AccountController.php	controllers	controller	public_http	other	Route/controller file: AccountController.php.	2026-12-29T21:54:57+00:00	-
+F0159	controllers/AfterSalesController.php	controllers	controller	public_http	other	Route/controller file: AfterSalesController.php.	2026-12-29T21:54:57+00:00	-
+F0160	controllers/ApiController.php	controllers	controller	public_http	other	Route/controller file: ApiController.php.	2026-12-29T21:54:57+00:00	-
+F0161	controllers/AuthController.php	controllers	controller	public_http	other	Route/controller file: AuthController.php.	2026-12-29T21:54:57+00:00	-
+F0162	controllers/BuyController.php	controllers	controller	public_http	other	Route/controller file: BuyController.php.	2026-12-29T21:54:57+00:00	-
+F0163	controllers/DraftController.php	controllers	controller	public_http	other	Route/controller file: DraftController.php.	2026-12-29T21:54:57+00:00	-
+F0164	controllers/HomeController.php	controllers	controller	public_http	other	Route/controller file: HomeController.php.	2026-12-29T21:54:57+00:00	-
+F0165	controllers/ManagedAfterSalesController.php	controllers	controller	public_http	other	Route/controller file: ManagedAfterSalesController.php.	2026-12-29T21:54:57+00:00	-
+F0166	controllers/ManagedPublicController.php	controllers	controller	public_http	other	Route/controller file: ManagedPublicController.php.	2026-12-29T21:54:57+00:00	-
+F0167	controllers/OrderController.php	controllers	controller	public_http	other	Route/controller file: OrderController.php.	2026-12-29T21:54:57+00:00	-
+F0168	controllers/PaymentCheckoutController.php	controllers	controller	public_http	other	Route/controller file: PaymentCheckoutController.php.	2026-12-29T21:54:57+00:00	-
+F0169	controllers/PaymentController.php	controllers	controller	public_http	other	Route/controller file: PaymentController.php.	2026-12-29T21:54:57+00:00	-
+F0170	controllers/PaymentNotifyController.php	controllers	controller	public_http	other	Route/controller file: PaymentNotifyController.php.	2026-12-29T21:54:57+00:00	-
+F0171	controllers/PosterController.php	controllers	controller	public_http	other	Route/controller file: PosterController.php.	2026-12-29T21:54:57+00:00	-
+F0172	controllers/UploadController.php	controllers	controller	public_http	other	Route/controller file: UploadController.php.	2026-12-29T21:54:57+00:00	-
+F0173	controllers/VoucherClaimController.php	controllers	controller	public_http	other	Route/controller file: VoucherClaimController.php.	2026-12-29T21:54:57+00:00	-
+F0174	controllers/VoucherRefundController.php	controllers	controller	public_http	other	Route/controller file: VoucherRefundController.php.	2026-12-29T21:54:57+00:00	-
+F0175	controllers/VoucherUseController.php	controllers	controller	public_http	other	Route/controller file: VoucherUseController.php.	2026-12-29T21:54:57+00:00	-
+F0176	controllers/weixin/callback.php	controllers	controller	public_http	other	Route/controller file: callback.php.	2026-12-29T21:54:57+00:00	-
+F0177	controllers/weixin/index.php	controllers	controller	public_http	other	Route/controller file: index.php.	2026-12-29T21:54:57+00:00	-
+F0178	controllers/weixin/login.php	controllers	controller	public_http	other	Route/controller file: login.php.	2026-12-29T21:54:57+00:00	-
+F0179	controllers/wxpreview/img/brand-avatar.png	controllers	controller	public_http	png	Route/controller file: brand-avatar.png.	2026-12-29T21:54:57+00:00	-
+F0180	controllers/wxpreview/img/moment-more-btn.svg	controllers	controller	public_http	svg+xml	Route/controller file: moment-more-btn.svg.	2026-12-29T21:54:57+00:00	-
+F0181	controllers/wxpreview/img/moments-mock.webp	controllers	controller	public_http	webp	Route/controller file: moments-mock.webp.	2026-12-29T21:54:57+00:00	-
+F0182	controllers/wxpreview/img/status-bar-light.svg	controllers	controller	public_http	svg+xml	Route/controller file: status-bar-light.svg.	2026-12-29T21:54:57+00:00	-
+F0183	controllers/wxpreview/img/wechat-topnav.png	controllers	controller	public_http	png	Route/controller file: wechat-topnav.png.	2026-12-29T21:54:57+00:00	-
+F0184	controllers/wxpreview/index.php	controllers	controller	public_http	other	Route/controller file: index.php.	2026-12-29T21:54:57+00:00	-
+F0185	core/Config.php	core	source	internal	other	Project file: Config.php.	2026-12-29T21:54:57+00:00	-
+F0186	core/ConfigLoader.php	core	source	internal	other	Project file: ConfigLoader.php.	2026-12-29T21:54:57+00:00	-
+F0187	core/Controller.php	core	source	internal	other	Project file: Controller.php.	2026-12-29T21:54:57+00:00	-
+F0188	core/Database.php	core	source	internal	other	Project file: Database.php.	2026-12-29T21:54:57+00:00	-
+F0189	core/EnvConfig.php	core	source	internal	other	Project file: EnvConfig.php.	2026-12-29T21:54:57+00:00	-
+F0190	core/EnvDetector.php	core	source	internal	other	Project file: EnvDetector.php.	2026-12-29T21:54:57+00:00	-
+F1133	core/OpaqueTokenCodec.php	core	source	internal	other	Project file: OpaqueTokenCodec.php.	2026-12-29T21:54:57+00:00	-
+F0191	core/Request.php	core	source	internal	other	Project file: Request.php.	2026-12-29T21:54:57+00:00	-
+F0192	core/Response.php	core	source	internal	other	Project file: Response.php.	2026-12-29T21:54:57+00:00	-
+F0193	core/Router.php	core	source	internal	other	Project file: Router.php.	2026-12-29T21:54:57+00:00	-
+F1134	core/SessionBootstrap.php	core	source	internal	other	Project file: SessionBootstrap.php.	2026-12-29T21:54:57+00:00	-
+F0194	core/View.php	core	source	internal	other	Project file: View.php.	2026-12-29T21:54:57+00:00	-
+F0195	core/cli/ConsoleKernel.php	core	source	internal	other	Project file: ConsoleKernel.php.	2026-12-29T21:54:57+00:00	-
+F0196	core/cli/WxcCommand.php	core	source	internal	other	Project file: WxcCommand.php.	2026-12-29T21:54:57+00:00	-
+F0197	core/cli/commands/AuditInvariantsCommand.php	core	source	internal	other	Project file: AuditInvariantsCommand.php.	2026-12-29T21:54:57+00:00	-
+F0198	core/cli/commands/CleanupHistoricalDataCommand.php	core	source	internal	other	Project file: CleanupHistoricalDataCommand.php.	2026-12-29T21:54:57+00:00	-
+F0199	core/cli/commands/ExpirePublicPetMaterialDeliveriesCommand.php	core	source	internal	other	Project file: ExpirePublicPetMaterialDeliveriesCommand.php.	2026-12-29T21:54:57+00:00	-
+F0200	core/cli/commands/MonitorBacklogCommand.php	core	source	internal	other	Project file: MonitorBacklogCommand.php.	2026-12-29T21:54:57+00:00	-
+F0201	core/cli/commands/ProcessPendingVouchersCommand.php	core	source	internal	other	Project file: ProcessPendingVouchersCommand.php.	2026-12-29T21:54:57+00:00	-
+F0202	core/cli/commands/ProcessPetMaterialDeliveriesCommand.php	core	source	internal	other	Project file: ProcessPetMaterialDeliveriesCommand.php.	2026-12-29T21:54:57+00:00	-
+F0203	core/cli/commands/ProcessRefundsCommand.php	core	source	internal	other	Project file: ProcessRefundsCommand.php.	2026-12-29T21:54:57+00:00	-
+F1231	core/cli/commands/ProcessSmsNoticesCommand.php	core	source	internal	other	Project file: ProcessSmsNoticesCommand.php.	2026-12-29T21:54:57+00:00	-
+F0204	core/cli/commands/PurgePetMaterialArtifactsCommand.php	core	source	internal	other	Project file: PurgePetMaterialArtifactsCommand.php.	2026-12-29T21:54:57+00:00	-
+F0205	core/cli/commands/RecoverExpeditedPetMaterialDeliveriesCommand.php	core	source	internal	other	Project file: RecoverExpeditedPetMaterialDeliveriesCommand.php.	2026-12-29T21:54:57+00:00	-
+F0206	core/cli/commands/SearchStatusCommand.php	core	source	internal	other	Project file: SearchStatusCommand.php.	2026-12-29T21:54:57+00:00	-
+F0207	core/cli/commands/SubmitSearchCommand.php	core	source	internal	other	Project file: SubmitSearchCommand.php.	2026-12-29T21:54:57+00:00	-
+F0208	core/controller/VoucherControllerTrait.php	core	source	internal	other	Project file: VoucherControllerTrait.php.	2026-12-29T21:54:57+00:00	-
+F0209	core/helper/ViewHelper.php	core	source	internal	other	Project file: ViewHelper.php.	2026-12-29T21:54:57+00:00	-
+F0211	core/model/PaymentIntentStatus.php	core	source	internal	other	Project file: PaymentIntentStatus.php.	2026-12-29T21:54:57+00:00	-
+F0212	core/modules/AccountActions/AccountActionProjection.php	core	source	internal	other	Project file: AccountActionProjection.php.	2026-12-29T21:54:57+00:00	-
+F0213	core/modules/AccountPage/AccountPageProjection.php	core	source	internal	other	Project file: AccountPageProjection.php.	2026-12-29T21:54:57+00:00	-
+F0214	core/modules/AccountSubject/AccountSubjectWriteGuard.php	core	source	internal	other	Project file: AccountSubjectWriteGuard.php.	2026-12-29T21:54:57+00:00	-
+F0215	core/modules/AccountTermination/AccountTerminationLifecycle.php	core	source	internal	other	Project file: AccountTerminationLifecycle.php.	2026-12-29T21:54:57+00:00	-
+F0216	core/modules/AccountTermination/AccountTerminationResult.php	core	source	internal	other	Project file: AccountTerminationResult.php.	2026-12-29T21:54:57+00:00	-
+F0217	core/modules/AdminCollection/AdminCollectionWorkbench.php	core	source	internal	other	Project file: AdminCollectionWorkbench.php.	2026-12-29T21:54:57+00:00	-
+F0218	core/modules/AdminCollection/Internal/AdminCollectionPresentation.php	core	source	internal	other	Project file: AdminCollectionPresentation.php.	2026-12-29T21:54:57+00:00	-
+F0219	core/modules/AdminCollection/Internal/AdminFilterState.php	core	source	internal	other	Project file: AdminFilterState.php.	2026-12-29T21:54:57+00:00	-
+F0220	core/modules/AdminCompensation/AdminCompensation.php	core	source	internal	other	Project file: AdminCompensation.php.	2026-12-29T21:54:57+00:00	-
+F0221	core/modules/AdminCompensation/AdminCompensationRefunds.php	core	source	internal	other	Project file: AdminCompensationRefunds.php.	2026-12-29T21:54:57+00:00	-
+F0222	core/modules/AdminHealth/AdminHealthInterface.php	core	source	internal	other	Project file: AdminHealthInterface.php.	2026-12-29T21:54:57+00:00	-
+F0223	core/modules/AdminPage/AdminPageDefinition.php	core	source	internal	other	Project file: AdminPageDefinition.php.	2026-12-29T21:54:57+00:00	-
+F0224	core/modules/AdminSecurity/AdminActor.php	core	source	internal	other	Project file: AdminActor.php.	2026-12-29T21:54:57+00:00	-
+F0225	core/modules/AdminSecurity/AdminOpService.php	core	service	internal	other	Service or business logic file: AdminOpService.php.	2026-12-29T21:54:57+00:00	-
+F0226	core/modules/AdminSecurity/DashboardConfig.php	core	source	internal	other	Project file: DashboardConfig.php.	2026-12-29T21:54:57+00:00	-
+F1228	core/modules/AdminSecurity/WechatAdministrator.php	core	source	internal	other	Project file: WechatAdministrator.php.	2026-12-29T21:54:57+00:00	-
+F0227	core/modules/AdminTicket/DashboardTicket.php	core	source	internal	other	Project file: DashboardTicket.php.	2026-12-29T21:54:57+00:00	-
+F0228	core/modules/AfterSalesIntake/AfterSalesIntake.php	core	source	internal	other	Project file: AfterSalesIntake.php.	2026-12-29T21:54:57+00:00	-
+F0229	core/modules/AfterSalesIntake/AfterSalesIntakeResult.php	core	source	internal	other	Project file: AfterSalesIntakeResult.php.	2026-12-29T21:54:57+00:00	-
+F0230	core/modules/AlertFiltering/AlertFilter.php	core	source	internal	other	Project file: AlertFilter.php.	2026-12-29T21:54:57+00:00	-
+F1135	core/modules/Authentication/AccountDeletedException.php	core	source	internal	other	Project file: AccountDeletedException.php.	2026-12-29T21:54:57+00:00	-
+F0231	core/modules/Authentication/Auth.php	core	source	internal	other	Project file: Auth.php.	2026-12-29T21:54:57+00:00	-
+F0232	core/modules/BacklogMonitoring/AlertWebhook.php	core	source	internal	other	Project file: AlertWebhook.php.	2026-12-29T21:54:57+00:00	-
+F0233	core/modules/BacklogMonitoring/BacklogMonitor.php	core	source	internal	other	Project file: BacklogMonitor.php.	2026-12-29T21:54:57+00:00	-
+F0234	core/modules/Csrf/CsrfProtection.php	core	source	internal	other	Project file: CsrfProtection.php.	2026-12-29T21:54:57+00:00	-
+F0235	core/modules/DraftMaintenance/DraftGarbageCollector.php	core	source	internal	other	Project file: DraftGarbageCollector.php.	2026-12-29T21:54:57+00:00	-
+F0236	core/modules/DraftPreview/PreviewService.php	core	service	internal	other	Service or business logic file: PreviewService.php.	2026-12-29T21:54:57+00:00	-
+F0237	core/modules/DraftRecords/DraftRecords.php	core	source	internal	other	Project file: DraftRecords.php.	2026-12-29T21:54:57+00:00	-
+F0238	core/modules/ErrorReporting/SentryBootstrap.php	core	source	internal	other	Project file: SentryBootstrap.php.	2026-12-29T21:54:57+00:00	-
+F0239	core/modules/HistoricalMaintenance/HistoricalDataCleaner.php	core	source	internal	other	Project file: HistoricalDataCleaner.php.	2026-12-29T21:54:57+00:00	-
+F0240	core/modules/HomePrefill/HomeFormFields.php	core	source	internal	other	Project file: HomeFormFields.php.	2026-12-29T21:54:57+00:00	-
+F0241	core/modules/HomePrefill/HomePrefillService.php	core	service	internal	other	Service or business logic file: HomePrefillService.php.	2026-12-29T21:54:57+00:00	-
+F0242	core/modules/HttpErrorRecovery/ServerErrorRecovery.php	core	source	internal	other	Project file: ServerErrorRecovery.php.	2026-12-29T21:54:57+00:00	-
+F0243	core/modules/HttpSecurityHeaders/SecurityHeaders.php	core	source	internal	other	Project file: SecurityHeaders.php.	2026-12-29T21:54:57+00:00	-
+F0244	core/modules/ImageUpload/ImageUpload.php	core	source	internal	other	Project file: ImageUpload.php.	2026-12-29T21:54:57+00:00	-
+F0245	core/modules/InputSafety/InputFilter.php	core	source	internal	other	Project file: InputFilter.php.	2026-12-29T21:54:57+00:00	-
+F1103	core/modules/InputSafety/RasterImageSource.php	core	source	internal	other	Project file: RasterImageSource.php.	2026-12-29T21:54:57+00:00	-
+F0246	core/modules/LogPrivacy/LogSanitizer.php	core	source	internal	other	Project file: LogSanitizer.php.	2026-12-29T21:54:57+00:00	-
+F0247	core/modules/Logging/Internal/ChannelLogger.php	core	source	internal	other	Project file: ChannelLogger.php.	2026-12-29T21:54:57+00:00	-
+F0248	core/modules/Logging/Logger.php	core	source	internal	other	Project file: Logger.php.	2026-12-29T21:54:57+00:00	-
+F0249	core/modules/MomentsStudio/MomentsStudioService.php	core	service	internal	other	Service or business logic file: MomentsStudioService.php.	2026-12-29T21:54:57+00:00	-
+F0250	core/modules/NotifyCircuit/CircuitStateStore.php	core	source	internal	other	Project file: CircuitStateStore.php.	2026-12-29T21:54:57+00:00	-
+F0251	core/modules/NotifyCircuit/Internal/FileCircuitStateStore.php	core	source	internal	other	Project file: FileCircuitStateStore.php.	2026-12-29T21:54:57+00:00	-
+F0252	core/modules/NotifyCircuit/NotifyCircuitBreaker.php	core	source	internal	other	Project file: NotifyCircuitBreaker.php.	2026-12-29T21:54:57+00:00	-
+F0253	core/modules/OrderBenefits/OrderBenefitService.php	core	service	internal	other	Service or business logic file: OrderBenefitService.php.	2026-12-29T21:54:57+00:00	-
+F0254	core/modules/OrderList/OrderListProjection.php	core	source	internal	other	Project file: OrderListProjection.php.	2026-12-29T21:54:57+00:00	-
+F0255	core/modules/OrderRecords/AftersalesState.php	core	source	internal	other	Project file: AftersalesState.php.	2026-12-29T21:54:57+00:00	-
+F0256	core/modules/OrderRecords/OrderFoundingChannel.php	core	source	internal	other	Project file: OrderFoundingChannel.php.	2026-12-29T21:54:57+00:00	-
+F0257	core/modules/OrderRecords/OrderRepository.php	core	source	internal	other	Project file: OrderRepository.php.	2026-12-29T21:54:57+00:00	-
+F0258	core/modules/OrderRecords/OrderState.php	core	source	internal	other	Project file: OrderState.php.	2026-12-29T21:54:57+00:00	-
+F1200	core/modules/OrderRecords/OrderTimeline.php	core	source	internal	other	Project file: OrderTimeline.php.	2026-12-29T21:54:57+00:00	-
+F0259	core/modules/PaymentOperations/AdminDirectRefund.php	core	source	internal	other	Project file: AdminDirectRefund.php.	2026-12-29T21:54:57+00:00	-
+F0260	core/modules/PaymentOperations/AdminRefundReview.php	core	source	internal	other	Project file: AdminRefundReview.php.	2026-12-29T21:54:57+00:00	-
+F0261	core/modules/PaymentOperations/AlipayNotifyHandler.php	core	source	internal	other	Project file: AlipayNotifyHandler.php.	2026-12-29T21:54:57+00:00	-
+F0262	core/modules/PaymentOperations/CheckoutContext.php	core	source	internal	other	Project file: CheckoutContext.php.	2026-12-29T21:54:57+00:00	-
+F0263	core/modules/PaymentOperations/CheckoutGuard.php	core	source	internal	other	Project file: CheckoutGuard.php.	2026-12-29T21:54:57+00:00	-
+F0264	core/modules/PaymentOperations/CheckoutHandoff.php	core	source	internal	other	Project file: CheckoutHandoff.php.	2026-12-29T21:54:57+00:00	-
+F0265	core/modules/PaymentOperations/CheckoutHandoffResult.php	core	source	internal	other	Project file: CheckoutHandoffResult.php.	2026-12-29T21:54:57+00:00	-
+F0266	core/modules/PaymentOperations/CheckoutWindow.php	core	source	internal	other	Project file: CheckoutWindow.php.	2026-12-29T21:54:57+00:00	-
+F0267	core/modules/PaymentOperations/Internal/AlipayGateway.php	core	source	internal	other	Project file: AlipayGateway.php.	2026-12-29T21:54:57+00:00	-
+F0268	core/modules/PaymentOperations/Internal/AlipayRefundGateway.php	core	source	internal	other	Project file: AlipayRefundGateway.php.	2026-12-29T21:54:57+00:00	-
+F0269	core/modules/PaymentOperations/Internal/AlipayService.php	core	service	internal	other	Service or business logic file: AlipayService.php.	2026-12-29T21:54:57+00:00	-
+F0270	core/modules/PaymentOperations/Internal/CheckoutPageModel.php	core	source	internal	other	Project file: CheckoutPageModel.php.	2026-12-29T21:54:57+00:00	-
+F0271	core/modules/PaymentOperations/Internal/CheckoutResumeOutcome.php	core	source	internal	other	Project file: CheckoutResumeOutcome.php.	2026-12-29T21:54:57+00:00	-
+F0272	core/modules/PaymentOperations/Internal/CheckoutResumeService.php	core	service	internal	other	Service or business logic file: CheckoutResumeService.php.	2026-12-29T21:54:57+00:00	-
+F0273	core/modules/PaymentOperations/Internal/DraftRepository.php	core	source	internal	other	Project file: DraftRepository.php.	2026-12-29T21:54:57+00:00	-
+F0274	core/modules/PaymentOperations/Internal/NotifyStopRetryAudit.php	core	source	internal	other	Project file: NotifyStopRetryAudit.php.	2026-12-29T21:54:57+00:00	-
+F0275	core/modules/PaymentOperations/Internal/PaymentAmountGuard.php	core	source	internal	other	Project file: PaymentAmountGuard.php.	2026-12-29T21:54:57+00:00	-
+F0276	core/modules/PaymentOperations/Internal/PaymentGatewayFactory.php	core	source	internal	other	Project file: PaymentGatewayFactory.php.	2026-12-29T21:54:57+00:00	-
+F0277	core/modules/PaymentOperations/Internal/PaymentIntentRepository.php	core	source	internal	other	Project file: PaymentIntentRepository.php.	2026-12-29T21:54:57+00:00	-
+F0278	core/modules/PaymentOperations/Internal/PaymentMethodCatalog.php	core	source	internal	other	Project file: PaymentMethodCatalog.php.	2026-12-29T21:54:57+00:00	-
+F0279	core/modules/PaymentOperations/Internal/PendingVoucherRepository.php	core	source	internal	other	Project file: PendingVoucherRepository.php.	2026-12-29T21:54:57+00:00	-
+F0280	core/modules/PaymentOperations/Internal/RefundManualReviewGate.php	core	source	internal	other	Project file: RefundManualReviewGate.php.	2026-12-29T21:54:57+00:00	-
+F0281	core/modules/PaymentOperations/Internal/WechatH5Gateway.php	core	source	internal	other	Project file: WechatH5Gateway.php.	2026-12-29T21:54:57+00:00	-
+F0282	core/modules/PaymentOperations/Internal/WechatJsapiGateway.php	core	source	internal	other	Project file: WechatJsapiGateway.php.	2026-12-29T21:54:57+00:00	-
+F0283	core/modules/PaymentOperations/Internal/WechatNativeGateway.php	core	source	internal	other	Project file: WechatNativeGateway.php.	2026-12-29T21:54:57+00:00	-
+F0284	core/modules/PaymentOperations/Internal/WechatRefundGateway.php	core	source	internal	other	Project file: WechatRefundGateway.php.	2026-12-29T21:54:57+00:00	-
+F0285	core/modules/PaymentOperations/Internal/WechatRefundResponseVerifier.php	core	source	internal	other	Project file: WechatRefundResponseVerifier.php.	2026-12-29T21:54:57+00:00	-
+F0286	core/modules/PaymentOperations/Internal/WechatRefundService.php	core	service	internal	other	Service or business logic file: WechatRefundService.php.	2026-12-29T21:54:57+00:00	-
+F0287	core/modules/PaymentOperations/Internal/WxpayBase.php	core	source	internal	other	Project file: WxpayBase.php.	2026-12-29T21:54:57+00:00	-
+F0288	core/modules/PaymentOperations/Internal/WxpayH5Service.php	core	service	internal	other	Service or business logic file: WxpayH5Service.php.	2026-12-29T21:54:57+00:00	-
+F0289	core/modules/PaymentOperations/Internal/WxpayJsapiProvider.php	core	source	internal	other	Project file: WxpayJsapiProvider.php.	2026-12-29T21:54:57+00:00	-
+F0290	core/modules/PaymentOperations/Internal/WxpayNativeService.php	core	service	internal	other	Service or business logic file: WxpayNativeService.php.	2026-12-29T21:54:57+00:00	-
+F0291	core/modules/PaymentOperations/Internal/WxpayNotifyService.php	core	service	internal	other	Service or business logic file: WxpayNotifyService.php.	2026-12-29T21:54:57+00:00	-
+F1136	core/modules/PaymentOperations/ManagedPaymentConfirmation.php	core	source	internal	other	Project file: ManagedPaymentConfirmation.php.	2026-12-29T21:54:57+00:00	-
+F0292	core/modules/PaymentOperations/ManagedRefundExecution.php	core	source	internal	other	Project file: ManagedRefundExecution.php.	2026-12-29T21:54:57+00:00	-
+F1137	core/modules/PaymentOperations/NotifyFailureClassifier.php	core	source	internal	other	Project file: NotifyFailureClassifier.php.	2026-12-29T21:54:57+00:00	-
+F0293	core/modules/PaymentOperations/PaymentGateway.php	core	source	internal	other	Project file: PaymentGateway.php.	2026-12-29T21:54:57+00:00	-
+F0294	core/modules/PaymentOperations/PaymentMetadataCodec.php	core	source	internal	other	Project file: PaymentMetadataCodec.php.	2026-12-29T21:54:57+00:00	-
+F0295	core/modules/PaymentOperations/PaymentReturn.php	core	source	internal	other	Project file: PaymentReturn.php.	2026-12-29T21:54:57+00:00	-
+F0296	core/modules/PaymentOperations/PendingVoucherStatus.php	core	source	internal	other	Project file: PendingVoucherStatus.php.	2026-12-29T21:54:57+00:00	-
+F0297	core/modules/PaymentOperations/PendingVouchersProcessor.php	core	source	internal	other	Project file: PendingVouchersProcessor.php.	2026-12-29T21:54:57+00:00	-
+F0298	core/modules/PaymentOperations/RefundExecutionResult.php	core	source	internal	other	Project file: RefundExecutionResult.php.	2026-12-29T21:54:57+00:00	-
+F0299	core/modules/PaymentOperations/RefundExecutionService.php	core	service	internal	other	Service or business logic file: RefundExecutionService.php.	2026-12-29T21:54:58+00:00	-
+F0300	core/modules/PaymentOperations/RefundGateway.php	core	source	internal	other	Project file: RefundGateway.php.	2026-12-29T21:54:58+00:00	-
+F0301	core/modules/PaymentOperations/RefundIntent.php	core	source	internal	other	Project file: RefundIntent.php.	2026-12-29T21:54:58+00:00	-
+F0302	core/modules/PaymentOperations/RefundNotifySettlement.php	core	source	internal	other	Project file: RefundNotifySettlement.php.	2026-12-29T21:54:58+00:00	-
+F0303	core/modules/PaymentOperations/RefundNotifySettlementResult.php	core	source	internal	other	Project file: RefundNotifySettlementResult.php.	2026-12-29T21:54:58+00:00	-
+F1138	core/modules/PaymentOperations/RefundOutcomeGuidance.php	core	source	internal	other	Project file: RefundOutcomeGuidance.php.	2026-12-29T21:54:58+00:00	-
+F0304	core/modules/PaymentOperations/RefundsRetryProcessor.php	core	source	internal	other	Project file: RefundsRetryProcessor.php.	2026-12-29T21:54:58+00:00	-
+F0305	core/modules/PaymentOperations/WechatNotifyHandler.php	core	source	internal	other	Project file: WechatNotifyHandler.php.	2026-12-29T21:54:58+00:00	-
+F1139	core/modules/PaymentOperations/WechatNotifyRequest.php	core	source	internal	other	Project file: WechatNotifyRequest.php.	2026-12-29T21:54:58+00:00	-
+F0306	core/modules/PaymentOperations/WechatRefundNotifyParser.php	core	source	internal	other	Project file: WechatRefundNotifyParser.php.	2026-12-29T21:54:58+00:00	-
+F0307	core/modules/PaymentOperations/WxpayJsapiService.php	core	service	internal	other	Service or business logic file: WxpayJsapiService.php.	2026-12-29T21:54:58+00:00	-
+F0308	core/modules/PetMaterialAfterSales/PetMaterialAfterSales.php	core	source	internal	other	Project file: PetMaterialAfterSales.php.	2026-12-29T21:54:58+00:00	-
+F0309	core/modules/PetMaterialClaim/PetMaterialClaim.php	core	source	internal	other	Project file: PetMaterialClaim.php.	2026-12-29T21:54:58+00:00	-
+F0310	core/modules/PetMaterialClues/PetMaterialClues.php	core	source	internal	other	Project file: PetMaterialClues.php.	2026-12-29T21:54:58+00:00	-
+F1140	core/modules/PetMaterialDelivery/Internal/OwnerWorkspaceProjection.php	core	source	internal	other	Project file: OwnerWorkspaceProjection.php.	2026-12-29T21:54:58+00:00	-
+F0311	core/modules/PetMaterialDelivery/PetMaterialArtifactStore.php	core	source	internal	other	Project file: PetMaterialArtifactStore.php.	2026-12-29T21:54:58+00:00	-
+F0312	core/modules/PetMaterialDelivery/PetMaterialDelivery.php	core	source	internal	other	Project file: PetMaterialDelivery.php.	2026-12-29T21:54:58+00:00	-
+F0313	core/modules/PetMaterialDelivery/PetMaterialRenderer.php	core	source	internal	other	Project file: PetMaterialRenderer.php.	2026-12-29T21:54:58+00:00	-
+F1089	core/modules/PetMaterialDelivery/PetMaterialSourceImage.php	core	source	internal	other	Project file: PetMaterialSourceImage.php.	2026-12-29T21:54:58+00:00	-
+F1201	core/modules/PetMaterialDelivery/PrivateArtifactPurge.php	core	source	internal	other	Project file: PrivateArtifactPurge.php.	2026-12-29T21:54:58+00:00	-
+F1202	core/modules/PetMaterialDelivery/PublicExpiryMaintenance.php	core	source	internal	other	Project file: PublicExpiryMaintenance.php.	2026-12-29T21:54:58+00:00	-
+F0314	core/modules/PetMaterialRefund/PetMaterialRefund.php	core	source	internal	other	Project file: PetMaterialRefund.php.	2026-12-29T21:54:58+00:00	-
+F0315	core/modules/ProviderCircuit/CircuitBreaker.php	core	source	internal	other	Project file: CircuitBreaker.php.	2026-12-29T21:54:58+00:00	-
+F0316	core/modules/PublicPoster/PublicPoster.php	core	source	internal	other	Project file: PublicPoster.php.	2026-12-29T21:54:58+00:00	-
+F0318	core/modules/RateLimit/RateLimiter.php	core	source	internal	other	Project file: RateLimiter.php.	2026-12-29T21:54:58+00:00	-
+F0319	core/modules/RefundRecords/RefundRequestRepository.php	core	source	internal	other	Project file: RefundRequestRepository.php.	2026-12-29T21:54:58+00:00	-
+F0320	core/modules/RuntimeHealth/HealthCheck.php	core	source	internal	other	Project file: HealthCheck.php.	2026-12-29T21:54:58+00:00	-
+F0321	core/modules/RuntimeHealth/Internal/DatabaseRuntimeHealthCollector.php	core	source	internal	other	Project file: DatabaseRuntimeHealthCollector.php.	2026-12-29T21:54:58+00:00	-
+F0322	core/modules/RuntimeHealth/RuntimeHealthCollector.php	core	source	internal	other	Project file: RuntimeHealthCollector.php.	2026-12-29T21:54:58+00:00	-
+F0323	core/modules/RuntimeHealth/RuntimeHealthFact.php	core	source	internal	other	Project file: RuntimeHealthFact.php.	2026-12-29T21:54:58+00:00	-
+F0324	core/modules/RuntimeHealth/RuntimeHealthSnapshot.php	core	source	internal	other	Project file: RuntimeHealthSnapshot.php.	2026-12-29T21:54:58+00:00	-
+F0325	core/modules/RuntimeMetrics/MetricsCollector.php	core	source	internal	other	Project file: MetricsCollector.php.	2026-12-29T21:54:58+00:00	-
+F0326	core/modules/SearchSubmission/SearchSubmitService.php	core	service	internal	other	Service or business logic file: SearchSubmitService.php.	2026-12-29T21:54:58+00:00	-
+F1232	core/modules/SmsDelivery/Internal/SmsNoticeQueue.php	core	source	internal	other	Project file: SmsNoticeQueue.php.	2026-12-29T21:54:58+00:00	-
+F0327	core/modules/SmsDelivery/Internal/SmsService.php	core	service	internal	other	Service or business logic file: SmsService.php.	2026-12-29T21:54:58+00:00	-
+F0328	core/modules/SmsDelivery/SmsDelivery.php	core	source	internal	other	Project file: SmsDelivery.php.	2026-12-29T21:54:58+00:00	-
+F0329	core/modules/Submission/Internal/AiPolishService.php	core	service	internal	other	Service or business logic file: AiPolishService.php.	2026-12-29T21:54:58+00:00	-
+F0330	core/modules/Submission/SubmissionService.php	core	service	internal	other	Service or business logic file: SubmissionService.php.	2026-12-29T21:54:58+00:00	-
+F0331	core/modules/UploadAuthorization/UploadToken.php	core	source	internal	other	Project file: UploadToken.php.	2026-12-29T21:54:58+00:00	-
+F0332	core/modules/VoucherLifecycle/AdminVoucherVerification.php	core	source	internal	other	Project file: AdminVoucherVerification.php.	2026-12-29T21:54:58+00:00	-
+F0333	core/modules/VoucherLifecycle/VoucherClaimService.php	core	service	internal	other	Service or business logic file: VoucherClaimService.php.	2026-12-29T21:54:58+00:00	-
+F0334	core/modules/VoucherLifecycle/VoucherEntity.php	core	source	internal	other	Project file: VoucherEntity.php.	2026-12-29T21:54:58+00:00	-
+F0335	core/modules/VoucherLifecycle/VoucherService.php	core	service	internal	other	Service or business logic file: VoucherService.php.	2026-12-29T21:54:58+00:00	-
+F0336	core/modules/VoucherRecords/VoucherRepository.php	core	source	internal	other	Project file: VoucherRepository.php.	2026-12-29T21:54:58+00:00	-
+F0337	core/modules/VoucherRecords/VoucherStatus.php	core	source	internal	other	Project file: VoucherStatus.php.	2026-12-29T21:54:58+00:00	-
+F0338	core/modules/VoucherRefundIntake/VoucherRefundIntake.php	core	source	internal	other	Project file: VoucherRefundIntake.php.	2026-12-29T21:54:58+00:00	-
+F0339	core/modules/VoucherRefundIntake/VoucherRefundIntakeResult.php	core	source	internal	other	Project file: VoucherRefundIntakeResult.php.	2026-12-29T21:54:58+00:00	-
+F0340	core/payment/alipay/query-simple.php	core	source	internal	other	Project file: query-simple.php.	2026-12-29T21:54:58+00:00	-
+F0341	database/MigrationConnection.php	database	migration	internal	other	Project file: MigrationConnection.php.	2026-12-29T21:54:58+00:00	-
+F0342	database/MigrationFileCatalog.php	database	migration	internal	other	Project file: MigrationFileCatalog.php.	2026-12-29T21:54:58+00:00	-
+F0343	database/MigrationRunner.php	database	migration	internal	other	Project file: MigrationRunner.php.	2026-12-29T21:54:58+00:00	-
+F0344	database/MigrationSession.php	database	migration	internal	other	Project file: MigrationSession.php.	2026-12-29T21:54:58+00:00	-
+F0345	database/MigrationSqlParser.php	database	migration	internal	other	Project file: MigrationSqlParser.php.	2026-12-29T21:54:58+00:00	-
+F0346	database/MigrationStore.php	database	migration	internal	other	Project file: MigrationStore.php.	2026-12-29T21:54:58+00:00	-
+F0347	database/MigrationTablePolicy.php	database	migration	internal	other	Project file: MigrationTablePolicy.php.	2026-12-29T21:54:58+00:00	-
+F0348	database/MysqliMigrationStore.php	database	migration	internal	other	Project file: MysqliMigrationStore.php.	2026-12-29T21:54:58+00:00	-
+F0349	database/migrations/20260226_race_condition_indexes.sql	database	migration	internal	other	Project file: 20260226_race_condition_indexes.sql.	2026-12-29T21:54:58+00:00	-
+F0350	database/migrations/20260415_index_optimization.sql	database	migration	internal	other	Project file: 20260415_index_optimization.sql.	2026-12-29T21:54:58+00:00	-
+F0351	database/migrations/20260416_add_ai_polish_columns.sql	database	migration	internal	other	Project file: 20260416_add_ai_polish_columns.sql.	2026-12-29T21:54:58+00:00	-
+F0352	database/migrations/20260416_auto_use_field.sql	database	migration	internal	other	Project file: 20260416_auto_use_field.sql.	2026-12-29T21:54:58+00:00	-
+F0353	database/migrations/20260417_add_refunding_to_refund_status_enum.sql	database	migration	internal	other	Project file: 20260417_add_refunding_to_refund_status_enum.sql.	2026-12-29T21:54:58+00:00	-
+F0354	database/migrations/20260417_redpacket_sprint1_tables.sql	database	migration	internal	other	Project file: 20260417_redpacket_sprint1_tables.sql.	2026-12-29T21:54:58+00:00	-
+F0355	database/migrations/20260417_redpacket_sprint23.sql	database	migration	internal	other	Project file: 20260417_redpacket_sprint23.sql.	2026-12-29T21:54:58+00:00	-
+F0356	database/migrations/20260417_z_redpacket_risk_control_indexes.sql	database	migration	internal	other	Project file: 20260417_z_redpacket_risk_control_indexes.sql.	2026-12-29T21:54:58+00:00	-
+F0357	database/migrations/20260419_add_out_trade_no.sql	database	migration	internal	other	Project file: 20260419_add_out_trade_no.sql.	2026-12-29T21:54:58+00:00	-
+F0358	database/migrations/20260420_wx_users_schema.sql	database	migration	internal	other	Project file: 20260420_wx_users_schema.sql.	2026-12-29T21:54:58+00:00	-
+F0359	database/migrations/20260423_refund_requests_retry_fields.sql	database	migration	internal	other	Project file: 20260423_refund_requests_retry_fields.sql.	2026-12-29T21:54:58+00:00	-
+F0360	database/migrations/20260427_price_standard_128_to_138.sql	database	migration	internal	other	Project file: 20260427_price_standard_128_to_138.sql.	2026-12-29T21:54:58+00:00	-
+F0361	database/migrations/20260503_aftersales_state_en.sql	database	migration	internal	other	Project file: 20260503_aftersales_state_en.sql.	2026-12-29T21:54:58+00:00	-
+F0362	database/migrations/20260503_schema_drift_fix.sql	database	migration	internal	other	Project file: 20260503_schema_drift_fix.sql.	2026-12-29T21:54:58+00:00	-
+F0363	database/migrations/20260504_h5_anonymous_voucher.sql	database	migration	internal	other	Project file: 20260504_h5_anonymous_voucher.sql.	2026-12-29T21:54:58+00:00	-
+F0364	database/migrations/20260504_voucher_day0_sms.sql	database	migration	internal	other	Project file: 20260504_voucher_day0_sms.sql.	2026-12-29T21:54:58+00:00	-
+F0365	database/migrations/20260504_wx_sms_verifications.sql	database	migration	internal	other	Project file: 20260504_wx_sms_verifications.sql.	2026-12-29T21:54:58+00:00	-
+F0366	database/migrations/20260504_wx_users_admin_role.sql	database	migration	internal	other	Project file: 20260504_wx_users_admin_role.sql.	2026-12-29T21:54:58+00:00	-
+F0367	database/migrations/20260524_rename_pay_petage_to_pay_petsize.sql	database	migration	internal	other	Project file: 20260524_rename_pay_petage_to_pay_petsize.sql.	2026-12-29T21:54:58+00:00	-
+F0368	database/migrations/20260524_wx_voucher_transaction_index.sql	database	migration	internal	other	Project file: 20260524_wx_voucher_transaction_index.sql.	2026-12-29T21:54:58+00:00	-
+F0369	database/migrations/20260526_wx_order_status_actual_schema.sql	database	migration	internal	other	Project file: 20260526_wx_order_status_actual_schema.sql.	2026-12-29T21:54:58+00:00	-
+F0370	database/migrations/20260527_wx_refund_requests_retry_fields_guard.sql	database	migration	internal	other	Project file: 20260527_wx_refund_requests_retry_fields_guard.sql.	2026-12-29T21:54:58+00:00	-
+F0371	database/migrations/20260527_wx_schema_migrations_checksum_nullable.sql	database	migration	internal	other	Project file: 20260527_wx_schema_migrations_checksum_nullable.sql.	2026-12-29T21:54:58+00:00	-
+F0372	database/migrations/20260527_wx_voucher_transaction_unique_index.sql	database	migration	internal	other	Project file: 20260527_wx_voucher_transaction_unique_index.sql.	2026-12-29T21:54:58+00:00	-
+F0373	database/migrations/20260528_schema_verifier_contract_repair.sql	database	migration	internal	other	Project file: 20260528_schema_verifier_contract_repair.sql.	2026-12-29T21:54:58+00:00	-
+F0374	database/migrations/20260528_wx_schema_migrations_filename_191.sql	database	migration	internal	other	Project file: 20260528_wx_schema_migrations_filename_191.sql.	2026-12-29T21:54:58+00:00	-
+F0375	database/migrations/20260528_wx_voucher_out_trade_no_unique_index.sql	database	migration	internal	other	Project file: 20260528_wx_voucher_out_trade_no_unique_index.sql.	2026-12-29T21:54:58+00:00	-
+F0376	database/migrations/20260528_z_drop_redundant_wx_voucher_transaction_nonunique_index.sql	database	migration	internal	other	Project file: 20260528_z_drop_redundant_wx_voucher_transaction_nonunique_index.sql.	2026-12-29T21:54:58+00:00	-
+F0377	database/migrations/20260529_wx_payment_intents.sql	database	migration	internal	other	Project file: 20260529_wx_payment_intents.sql.	2026-12-29T21:54:58+00:00	-
+F0378	database/migrations/20260529_wx_submitted_info_city_columns.sql	database	migration	internal	other	Project file: 20260529_wx_submitted_info_city_columns.sql.	2026-12-29T21:54:58+00:00	-
+F0379	database/migrations/20260529_wx_submitted_info_city_composite_index.sql	database	migration	internal	other	Project file: 20260529_wx_submitted_info_city_composite_index.sql.	2026-12-29T21:54:58+00:00	-
+F0380	database/migrations/20260606_refund_request_final_defense_indexes.sql	database	migration	internal	other	Project file: 20260606_refund_request_final_defense_indexes.sql.	2026-12-29T21:54:58+00:00	-
+F0381	database/migrations/20260629_drop_dead_day0_sms_columns.sql	database	migration	internal	other	Project file: 20260629_drop_dead_day0_sms_columns.sql.	2026-12-29T21:54:58+00:00	-
+F0382	database/migrations/20260629_drop_parked_redpacket_subsystem.sql	database	migration	internal	other	Project file: 20260629_drop_parked_redpacket_subsystem.sql.	2026-12-29T21:54:58+00:00	-
+F0383	database/migrations/20260721_wx_payment_intent_owner.sql	database	migration	internal	other	Project file: 20260721_wx_payment_intent_owner.sql.	2026-12-29T21:54:58+00:00	-
+F0384	database/migrations/20260726_wx_refund_channel_quarantines.sql	database	migration	internal	other	Project file: 20260726_wx_refund_channel_quarantines.sql.	2026-12-29T21:54:58+00:00	-
+F0385	database/migrations/20260726_wx_refund_dispatch_ownership.sql	database	migration	internal	other	Project file: 20260726_wx_refund_dispatch_ownership.sql.	2026-12-29T21:54:58+00:00	-
+F0386	database/migrations/20260810_wx_pet_material_delivery.sql	database	migration	internal	other	Project file: 20260810_wx_pet_material_delivery.sql.	2026-12-29T21:54:58+00:00	-
+F0387	database/migrations/20260813_wx_pet_delivery_version_public_consent.sql	database	migration	internal	other	Project file: 20260813_wx_pet_delivery_version_public_consent.sql.	2026-12-29T21:54:58+00:00	-
+F0388	database/migrations/20260814_wx_pet_delivery_version_consent_backfill.sql	database	migration	internal	other	Project file: 20260814_wx_pet_delivery_version_consent_backfill.sql.	2026-12-29T21:54:58+00:00	-
+F0389	database/migrations/20260815_wx_pet_delivery_claim.sql	database	migration	internal	other	Project file: 20260815_wx_pet_delivery_claim.sql.	2026-12-29T21:54:58+00:00	-
+F0390	database/migrations/20260816_wx_pet_delivery_worker_receipts.sql	database	migration	internal	other	Project file: 20260816_wx_pet_delivery_worker_receipts.sql.	2026-12-29T21:54:58+00:00	-
+F0391	database/migrations/20260817_wx_pet_delivery_public_lifecycle.sql	database	migration	internal	other	Project file: 20260817_wx_pet_delivery_public_lifecycle.sql.	2026-12-29T21:54:58+00:00	-
+F0392	database/migrations/20260818_wx_pet_delivery_artifact_purges.sql	database	migration	internal	other	Project file: 20260818_wx_pet_delivery_artifact_purges.sql.	2026-12-29T21:54:58+00:00	-
+F0393	database/migrations/20260819_wx_pet_delivery_public_expiry_reminders.sql	database	migration	internal	other	Project file: 20260819_wx_pet_delivery_public_expiry_reminders.sql.	2026-12-29T21:54:58+00:00	-
+F0394	database/migrations/20260820_wx_pet_delivery_aftersales.sql	database	migration	internal	other	Project file: 20260820_wx_pet_delivery_aftersales.sql.	2026-12-29T21:54:58+00:00	-
+F0395	database/migrations/20260821_wx_pet_delivery_refunds.sql	database	migration	internal	other	Project file: 20260821_wx_pet_delivery_refunds.sql.	2026-12-29T21:54:58+00:00	-
+F0396	database/migrations/20260920_wx_pet_delivery_clues.sql	database	migration	internal	other	Project file: 20260920_wx_pet_delivery_clues.sql.	2026-12-29T21:54:58+00:00	-
+F0397	database/migrations/20260920_wx_pet_delivery_version_actions.sql	database	migration	internal	other	Project file: 20260920_wx_pet_delivery_version_actions.sql.	2026-12-29T21:54:58+00:00	-
+F1046	database/migrations/20260923_wx_voucher_used_use_time_backfill.sql	database	migration	internal	other	Project file: 20260923_wx_voucher_used_use_time_backfill.sql.	2026-12-29T21:54:58+00:00	-
+F1079	database/migrations/20261018_align_owned_column_contracts.sql	database	migration	internal	other	Project file: 20261018_align_owned_column_contracts.sql.	2026-12-29T21:54:58+00:00	-
+F1233	database/migrations/20261217_wx_sms_notices.sql	database	migration	internal	other	Project file: 20261217_wx_sms_notices.sql.	2026-12-29T21:54:58+00:00	-
+F0398	database/migrations/2026_04_20_add_search_submitted_at.sql	database	migration	internal	other	Project file: 2026_04_20_add_search_submitted_at.sql.	2026-12-29T21:54:58+00:00	-
+F0399	database/migrations/add_pending_vouchers_next_retry_at.sql	database	migration	internal	other	Project file: add_pending_vouchers_next_retry_at.sql.	2026-12-29T21:54:58+00:00	-
+F0400	database/migrations/add_user_phone_column.sql	database	migration	internal	other	Project file: add_user_phone_column.sql.	2026-12-29T21:54:58+00:00	-
+F0401	database/migrations/add_voucher_indexes.sql	database	migration	internal	other	Project file: add_voucher_indexes.sql.	2026-12-29T21:54:58+00:00	-
+F0402	database/migrations/add_z_drop_redundant_wx_voucher_out_trade_no_index.sql	database	migration	internal	other	Project file: add_z_drop_redundant_wx_voucher_out_trade_no_index.sql.	2026-12-29T21:54:58+00:00	-
+F0403	database/migrations/alter_wx_submitted_info_add_missing_columns.sql	database	migration	internal	other	Project file: alter_wx_submitted_info_add_missing_columns.sql.	2026-12-29T21:54:58+00:00	-
+F0404	database/migrations/alter_wx_voucher_add_draft_id.sql	database	migration	internal	other	Project file: alter_wx_voucher_add_draft_id.sql.	2026-12-29T21:54:58+00:00	-
+F0405	database/migrations/alter_wx_voucher_plan_type_to_varchar.sql	database	migration	internal	other	Project file: alter_wx_voucher_plan_type_to_varchar.sql.	2026-12-29T21:54:58+00:00	-
+F0406	database/migrations/create_refund_requests_table.sql	database	migration	internal	other	Project file: create_refund_requests_table.sql.	2026-12-29T21:54:58+00:00	-
+F0407	database/migrations/create_wx_drafts_table.sql	database	migration	internal	other	Project file: create_wx_drafts_table.sql.	2026-12-29T21:54:58+00:00	-
+F0408	database/migrations/create_wx_order_status_table.sql	database	migration	internal	other	Project file: create_wx_order_status_table.sql.	2026-12-29T21:54:58+00:00	-
+F0409	database/migrations/create_wx_pending_vouchers_table.sql	database	migration	internal	other	Project file: create_wx_pending_vouchers_table.sql.	2026-12-29T21:54:58+00:00	-
+F0410	database/migrations/create_wx_submitted_info_table.sql	database	migration	internal	other	Project file: create_wx_submitted_info_table.sql.	2026-12-29T21:54:58+00:00	-
+F0411	database/migrations/create_wx_voucher_table.sql	database	migration	internal	other	Project file: create_wx_voucher_table.sql.	2026-12-29T21:54:58+00:00	-
+F0412	database/run_migration.php	database	migration	internal	other	Project file: run_migration.php.	2026-12-29T21:54:58+00:00	-
+F0413	database/run_single_migration.php	database	migration	internal	other	Project file: run_single_migration.php.	2026-12-29T21:54:58+00:00	-
+F0414	deploy.sh	root	artifact	internal	other	Project file: deploy.sh.	2026-12-29T21:54:58+00:00	-
+F0415	deploy/legacy-remote-dirs.txt	deploy	document	internal	fetch	Documentation file: legacy-remote-dirs.txt.	2026-12-29T21:54:58+00:00	-
+F0416	deploy/logrotate-app.conf	deploy	config	internal	other	Project file: logrotate-app.conf.	2026-12-29T21:54:58+00:00	-
+F0417	deploy/nginx-limit-req.conf	deploy	config	internal	other	Project file: nginx-limit-req.conf.	2026-12-29T21:54:58+00:00	-
+F0418	deploy/nginx-rewrite.conf	deploy	config	internal	other	Project file: nginx-rewrite.conf.	2026-12-29T21:54:58+00:00	-
+F0419	deploy/remote-post.sh	deploy	artifact	internal	other	Project file: remote-post.sh.	2026-12-29T21:54:58+00:00	-
+F0420	deploy/remote-residue-dry-run.paths	deploy	artifact	internal	other	Project file: remote-residue-dry-run.paths.	2026-12-29T21:54:58+00:00	-
+F0421	deploy/weui-remote-prune.paths	deploy	artifact	internal	other	Project file: weui-remote-prune.paths.	2026-12-29T21:54:58+00:00	-
+F0481	docs/architecture.mmd	docs	document	governance_internal	other	Documentation file: architecture.mmd.	2026-12-29T21:54:58+00:00	-
+F0482	docs/flow-business.mmd	docs	document	governance_internal	other	Documentation file: flow-business.mmd.	2026-12-29T21:54:58+00:00	-
+F0483	docs/robots.txt.snapshot	docs	document	governance_internal	other	Documentation file: robots.txt.snapshot.	2026-12-29T21:54:58+00:00	-
+F0484	filemap.tsv	root	artifact	governance_internal	other	Repository file inventory mapping Git-tracked paths to metadata and related file identifiers.	2026-12-29T21:54:59+00:00	-
+F0485	implementation-notes.html	root	artifact	internal	document	Project file: implementation-notes.html.	2026-12-29T21:54:58+00:00	-
+F0486	index.php	root	source	internal	other	Project file: index.php.	2026-12-29T21:54:58+00:00	-
+F0487	package-lock.json	root	config	internal	fetch	Project configuration or governance file: package-lock.json.	2026-12-29T21:54:58+00:00	-
+F0488	package.json	root	config	internal	fetch	Project configuration or governance file: package.json.	2026-12-29T21:54:58+00:00	-
+F0489	phpstan-baseline.neon	root	artifact	internal	other	Project file: phpstan-baseline.neon.	2026-12-29T21:54:58+00:00	-
+F0490	phpstan.neon	root	artifact	internal	other	Project file: phpstan.neon.	2026-12-29T21:54:58+00:00	-
+F0491	phpunit.xml	root	artifact	internal	xml	Project file: phpunit.xml.	2026-12-29T21:54:58+00:00	-
+F0492	public/404-cant-visit-others.html	public	asset	static_asset	document	Static asset file: 404-cant-visit-others.html.	2026-12-29T21:54:58+00:00	-
+F0493	public/404.html	public	asset	static_asset	document	Static asset file: 404.html.	2026-12-29T21:54:58+00:00	-
+F0497	public/legal/agreement.html	public	asset	static_asset	document	Static asset file: agreement.html.	2026-12-29T21:54:58+00:00	-
+F0498	public/legal/collection-list.html	public	asset	static_asset	document	Static asset file: collection-list.html.	2026-12-29T21:54:58+00:00	-
+F0499	public/legal/personal-information-protection-guidelines.html	public	asset	static_asset	document	Static asset file: personal-information-protection-guidelines.html.	2026-12-29T21:54:58+00:00	-
+F0500	public/legal/privacy.html	public	asset	static_asset	document	Static asset file: privacy.html.	2026-12-29T21:54:58+00:00	-
+F0501	public/legal/privacy/ad-partner.html	public	asset	static_asset	document	Static asset file: ad-partner.html.	2026-12-29T21:54:58+00:00	-
+F0502	public/legal/privacy/android-sdk.html	public	asset	static_asset	document	Static asset file: android-sdk.html.	2026-12-29T21:54:58+00:00	-
+F0503	public/legal/privacy/info-table.html	public	asset	static_asset	document	Static asset file: info-table.html.	2026-12-29T21:54:58+00:00	-
+F0504	public/legal/value-added-service-agreement.html	public	service	static_asset	document	Service or business logic file: value-added-service-agreement.html.	2026-12-29T21:54:58+00:00	-
+F0505	public/redirect/gongyi.html	public	asset	static_asset	document	Static asset file: gongyi.html.	2026-12-29T21:54:58+00:00	-
+F0506	public/redirect/gongzhonghao.html	public	asset	static_asset	document	Static asset file: gongzhonghao.html.	2026-12-29T21:54:58+00:00	-
+F0507	sitemap.html	root	artifact	internal	document	Project file: sitemap.html.	2026-12-29T21:54:58+00:00	-
+F0508	sitemap.xml	root	artifact	internal	xml	Project file: sitemap.xml.	2026-12-29T21:54:58+00:00	-
+F0509	tasks/cleanup_historical_data.php	tasks	source	internal	other	Project file: cleanup_historical_data.php.	2026-12-29T21:54:58+00:00	-
+F0510	tasks/crontab.example	tasks	artifact	internal	other	Project file: crontab.example.	2026-12-29T21:54:58+00:00	-
+F0511	tasks/monitor_backlog.php	tasks	source	internal	other	Project file: monitor_backlog.php.	2026-12-29T21:54:58+00:00	-
+F0512	tasks/process_pending_vouchers.php	tasks	source	internal	other	Project file: process_pending_vouchers.php.	2026-12-29T21:54:58+00:00	-
+F0513	tasks/submit_search.php	tasks	source	internal	other	Project file: submit_search.php.	2026-12-29T21:54:58+00:00	-
+F0514	tests/.env.php.test.example	tests	test	test_only	other	Test or test-support file: .env.php.test.example.	2026-12-29T21:54:58+00:00	-
+F0515	tests/a11y/axe-audit.js	tests	test	test_only	script	Test or test-support file: axe-audit.js.	2026-12-29T21:54:58+00:00	-
+F0516	tests/bootstrap.php	tests	test	test_only	other	Test or test-support file: bootstrap.php.	2026-12-29T21:54:58+00:00	-
+F0517	tests/e2e/_helpers.js	tests	test	test_only	script	Test or test-support file: _helpers.js.	2026-12-29T21:54:58+00:00	-
+F0518	tests/e2e/admin-auth-helper.js	tests	test	test_only	script	Test or test-support file: admin-auth-helper.js.	2026-12-29T21:54:58+00:00	-
+F0519	tests/e2e/auth-account.js	tests	test	test_only	script	Test or test-support file: auth-account.js.	2026-12-29T21:54:58+00:00	-
+F0520	tests/e2e/buy-auto-use.js	tests	test	test_only	script	Test or test-support file: buy-auto-use.js.	2026-12-29T21:54:58+00:00	-
+F0521	tests/e2e/buy-success-branches.js	tests	test	test_only	script	Test or test-support file: buy-success-branches.js.	2026-12-29T21:54:58+00:00	-
+F0522	tests/e2e/buy-traditional.js	tests	test	test_only	script	Test or test-support file: buy-traditional.js.	2026-12-29T21:54:58+00:00	-
+F0523	tests/e2e/dashboard-security.js	tests	test	test_only	script	Test or test-support file: dashboard-security.js.	2026-12-29T21:54:58+00:00	-
+F0524	tests/e2e/error-pages.js	tests	test	test_only	script	Test or test-support file: error-pages.js.	2026-12-29T21:54:58+00:00	-
+F0525	tests/e2e/fixture-helper.js	tests	test	test_only	script	Test or test-support file: fixture-helper.js.	2026-12-29T21:54:58+00:00	-
+F0526	tests/e2e/h5-non-wechat.js	tests	test	test_only	script	Test or test-support file: h5-non-wechat.js.	2026-12-29T21:54:58+00:00	-
+F0527	tests/e2e/home-publish.js	tests	test	test_only	script	Test or test-support file: home-publish.js.	2026-12-29T21:54:58+00:00	-
+F0528	tests/e2e/infra.js	tests	test	test_only	script	Test or test-support file: infra.js.	2026-12-29T21:54:58+00:00	-
+F0529	tests/e2e/order-delivery.js	tests	test	test_only	script	Test or test-support file: order-delivery.js.	2026-12-29T21:54:58+00:00	-
+F0530	tests/e2e/payment-check-status.js	tests	test	test_only	script	Test or test-support file: payment-check-status.js.	2026-12-29T21:54:58+00:00	-
+F0531	tests/e2e/payment-notify-http.js	tests	test	test_only	script	Test or test-support file: payment-notify-http.js.	2026-12-29T21:54:58+00:00	-
+F1085	tests/e2e/php-runtime-helper.js	tests	test	test_only	script	Test or test-support file: php-runtime-helper.js.	2026-12-29T21:54:58+00:00	-
+F0532	tests/e2e/public-nginx-links.js	tests	test	test_only	script	Test or test-support file: public-nginx-links.js.	2026-12-29T21:54:58+00:00	-
+F0533	tests/e2e/refund.js	tests	test	test_only	script	Test or test-support file: refund.js.	2026-12-29T21:54:58+00:00	-
+F0534	tests/e2e/run-all.js	tests	test	test_only	script	Test or test-support file: run-all.js.	2026-12-29T21:54:58+00:00	-
+F0535	tests/e2e/run-all.preflight.test.js	tests	test	test_only	script	Test or test-support file: run-all.preflight.test.js.	2026-12-29T21:54:58+00:00	-
+F0536	tests/e2e/site-meta.js	tests	test	test_only	script	Test or test-support file: site-meta.js.	2026-12-29T21:54:58+00:00	-
+F0537	tests/e2e/voucher.js	tests	test	test_only	script	Test or test-support file: voucher.js.	2026-12-29T21:54:58+00:00	-
+F0538	tests/fixtures/ai-polish-router.php	tests	test	test_only	other	Test or test-support file: ai-polish-router.php.	2026-12-29T21:54:58+00:00	-
+F0539	tests/fixtures/architecture-guard-baseline.json	tests	test	test_only	fetch	Test or test-support file: architecture-guard-baseline.json.	2026-12-29T21:54:58+00:00	-
+F0941	tests/fixtures/http-canned-server.php	tests	test	test_only	other	Test or test-support file: http-canned-server.php.	2026-12-29T21:54:58+00:00	-
+F1086	tests/fixtures/http-runtime.php	tests	test	test_only	other	Test or test-support file: http-runtime.php.	2026-12-29T21:54:58+00:00	-
+F0942	tests/fixtures/https-connect-proxy.php	tests	test	test_only	other	Test or test-support file: https-connect-proxy.php.	2026-12-29T21:54:58+00:00	-
+F1075	tests/fixtures/managed-lifecycle-race.php	tests	test	test_only	other	Test or test-support file: managed-lifecycle-race.php.	2026-12-29T21:54:58+00:00	-
+F1047	tests/fixtures/php-s-ping-thin-legacy.php	tests	test	test_only	other	Test or test-support file: php-s-ping-thin-legacy.php.	2026-12-29T21:54:58+00:00	-
+F0540	tests/fixtures/refund-notify/alipay.json	tests	test	test_only	fetch	Test or test-support file: alipay.json.	2026-12-29T21:54:58+00:00	-
+F0541	tests/fixtures/refund-notify/wechat.json	tests	test	test_only	fetch	Test or test-support file: wechat.json.	2026-12-29T21:54:58+00:00	-
+F0943	tests/fixtures/wxpreview-router.php	tests	test	test_only	other	Test or test-support file: wxpreview-router.php.	2026-12-29T21:54:58+00:00	-
+F0542	tests/integration/AccountControllerTest.php	tests	test	test_only	other	Test or test-support file: AccountControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0543	tests/integration/AccountTerminationConcurrencyTest.php	tests	test	test_only	other	Test or test-support file: AccountTerminationConcurrencyTest.php.	2026-12-29T21:54:58+00:00	-
+F0544	tests/integration/AdminDirectRefundTest.php	tests	test	test_only	other	Test or test-support file: AdminDirectRefundTest.php.	2026-12-29T21:54:58+00:00	-
+F0545	tests/integration/AdminIpDriftTest.php	tests	test	test_only	other	Test or test-support file: AdminIpDriftTest.php.	2026-12-29T21:54:58+00:00	-
+F0546	tests/integration/AdminRefundReviewBehaviorTest.php	tests	test	test_only	other	Test or test-support file: AdminRefundReviewBehaviorTest.php.	2026-12-29T21:54:58+00:00	-
+F0547	tests/integration/AdminRefundReviewTest.php	tests	test	test_only	other	Test or test-support file: AdminRefundReviewTest.php.	2026-12-29T21:54:58+00:00	-
+F0548	tests/integration/AdminSessionIsolationTest.php	tests	test	test_only	other	Test or test-support file: AdminSessionIsolationTest.php.	2026-12-29T21:54:58+00:00	-
+F0549	tests/integration/AdminSessionRegenerationTest.php	tests	test	test_only	other	Test or test-support file: AdminSessionRegenerationTest.php.	2026-12-29T21:54:58+00:00	-
+F0550	tests/integration/AdminVoucherVerificationTest.php	tests	test	test_only	other	Test or test-support file: AdminVoucherVerificationTest.php.	2026-12-29T21:54:58+00:00	-
+F0551	tests/integration/AfterSalesControllerTest.php	tests	test	test_only	other	Test or test-support file: AfterSalesControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0552	tests/integration/AuditInvariantsCommandTest.php	tests	test	test_only	other	Test or test-support file: AuditInvariantsCommandTest.php.	2026-12-29T21:54:58+00:00	-
+F0553	tests/integration/BuyControllerSuccessPageTest.php	tests	test	test_only	other	Test or test-support file: BuyControllerSuccessPageTest.php.	2026-12-29T21:54:58+00:00	-
+F0554	tests/integration/ConsoleKernelCommandsTest.php	tests	test	test_only	other	Test or test-support file: ConsoleKernelCommandsTest.php.	2026-12-29T21:54:58+00:00	-
+F0555	tests/integration/DashboardRecheckAdminRoleTest.php	tests	test	test_only	other	Test or test-support file: DashboardRecheckAdminRoleTest.php.	2026-12-29T21:54:58+00:00	-
+F1101	tests/integration/FinancialRetentionTest.php	tests	test	test_only	other	Test or test-support file: FinancialRetentionTest.php.	2026-12-29T21:54:58+00:00	-
+F1106	tests/integration/FunctionalCrudReadbackTest.php	tests	test	test_only	other	Test or test-support file: FunctionalCrudReadbackTest.php.	2026-12-29T21:54:58+00:00	-
+F0556	tests/integration/HomeControllerTest.php	tests	test	test_only	other	Test or test-support file: HomeControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0557	tests/integration/IntegrationFixtureCatalogTest.php	tests	test	test_only	other	Test or test-support file: IntegrationFixtureCatalogTest.php.	2026-12-29T21:54:58+00:00	-
+F0558	tests/integration/IntegrationTestCase.php	tests	test	test_only	other	Test or test-support file: IntegrationTestCase.php.	2026-12-29T21:54:58+00:00	-
+F1102	tests/integration/LegacyPublicCollationTest.php	tests	test	test_only	other	Test or test-support file: LegacyPublicCollationTest.php.	2026-12-29T21:54:58+00:00	-
+F0559	tests/integration/MomentsStudioServiceImageCacheTest.php	tests	test	test_only	other	Test or test-support file: MomentsStudioServiceImageCacheTest.php.	2026-12-29T21:54:58+00:00	-
+F0560	tests/integration/OrderControllerTest.php	tests	test	test_only	other	Test or test-support file: OrderControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F1080	tests/integration/OwnedColumnAlignmentTest.php	tests	test	test_only	other	Test or test-support file: OwnedColumnAlignmentTest.php.	2026-12-29T21:54:58+00:00	-
+F0561	tests/integration/PaymentCheckoutControllerTest.php	tests	test	test_only	other	Test or test-support file: PaymentCheckoutControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F1105	tests/integration/PaymentConfirmationDurabilityTest.php	tests	test	test_only	other	Test or test-support file: PaymentConfirmationDurabilityTest.php.	2026-12-29T21:54:58+00:00	-
+F0562	tests/integration/PaymentControllerTest.php	tests	test	test_only	other	Test or test-support file: PaymentControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0563	tests/integration/PaymentNotifyHandlerTest.php	tests	test	test_only	other	Test or test-support file: PaymentNotifyHandlerTest.php.	2026-12-29T21:54:58+00:00	-
+F0564	tests/integration/PaymentNotifyRefundStateTest.php	tests	test	test_only	other	Test or test-support file: PaymentNotifyRefundStateTest.php.	2026-12-29T21:54:58+00:00	-
+F0565	tests/integration/PendingVouchersProcessorTest.php	tests	test	test_only	other	Test or test-support file: PendingVouchersProcessorTest.php.	2026-12-29T21:54:58+00:00	-
+F1191	tests/integration/PetMaterialCluesIntegrationTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialCluesIntegrationTest.php.	2026-12-29T21:54:58+00:00	-
+F1076	tests/integration/PetMaterialConcurrencyTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialConcurrencyTest.php.	2026-12-29T21:54:58+00:00	-
+F1077	tests/integration/PetMaterialLifecycleTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialLifecycleTest.php.	2026-12-29T21:54:58+00:00	-
+F0566	tests/integration/PosterControllerTest.php	tests	test	test_only	other	Test or test-support file: PosterControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0567	tests/integration/RefundApprovalInvariantTest.php	tests	test	test_only	other	Test or test-support file: RefundApprovalInvariantTest.php.	2026-12-29T21:54:58+00:00	-
+F0568	tests/integration/RefundsRetryProcessorTest.php	tests	test	test_only	other	Test or test-support file: RefundsRetryProcessorTest.php.	2026-12-29T21:54:58+00:00	-
+F1234	tests/integration/SmsNoticeQueueTest.php	tests	test	test_only	other	Test or test-support file: SmsNoticeQueueTest.php.	2026-12-29T21:54:58+00:00	-
+F0569	tests/integration/SubmissionPostCommitTest.php	tests	test	test_only	other	Test or test-support file: SubmissionPostCommitTest.php.	2026-12-29T21:54:58+00:00	-
+F0570	tests/integration/SubmissionServiceTest.php	tests	test	test_only	other	Test or test-support file: SubmissionServiceTest.php.	2026-12-29T21:54:58+00:00	-
+F0571	tests/integration/SystemControllerRefundTest.php	tests	test	test_only	other	Test or test-support file: SystemControllerRefundTest.php.	2026-12-29T21:54:58+00:00	-
+F1081	tests/integration/TestDatabaseConnectionLifecycleTest.php	tests	test	test_only	other	Test or test-support file: TestDatabaseConnectionLifecycleTest.php.	2026-12-29T21:54:58+00:00	-
+F0572	tests/integration/VoucherClaimControllerTest.php	tests	test	test_only	other	Test or test-support file: VoucherClaimControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0573	tests/integration/VoucherClaimServiceTest.php	tests	test	test_only	other	Test or test-support file: VoucherClaimServiceTest.php.	2026-12-29T21:54:58+00:00	-
+F0574	tests/integration/VoucherRefundControllerTest.php	tests	test	test_only	other	Test or test-support file: VoucherRefundControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0575	tests/integration/VoucherRefundRedeemRaceTest.php	tests	test	test_only	other	Test or test-support file: VoucherRefundRedeemRaceTest.php.	2026-12-29T21:54:58+00:00	-
+F0576	tests/integration/VoucherServiceTest.php	tests	test	test_only	other	Test or test-support file: VoucherServiceTest.php.	2026-12-29T21:54:58+00:00	-
+F0577	tests/integration/WxpreviewEntryHttpTest.php	tests	test	test_only	other	Test or test-support file: WxpreviewEntryHttpTest.php.	2026-12-29T21:54:58+00:00	-
+F0578	tests/integration/fixtures/dashboard_config_ix_test.php	tests	test	test_only	other	Test or test-support file: dashboard_config_ix_test.php.	2026-12-29T21:54:58+00:00	-
+F0579	tests/integration/fixtures/dashboard_config_test.php	tests	test	test_only	other	Test or test-support file: dashboard_config_test.php.	2026-12-29T21:54:58+00:00	-
+F0580	tests/support/ArchitectureFinding.php	tests	test	test_only	other	Test or test-support file: ArchitectureFinding.php.	2026-12-29T21:54:58+00:00	-
+F0581	tests/support/InMemoryCircuitStateStore.php	tests	test	test_only	other	Test or test-support file: InMemoryCircuitStateStore.php.	2026-12-29T21:54:58+00:00	-
+F0582	tests/support/IntegrationFixtureCatalog.php	tests	test	test_only	other	Test or test-support file: IntegrationFixtureCatalog.php.	2026-12-29T21:54:58+00:00	-
+F0583	tests/support/PhpInputFixture.php	tests	test	test_only	other	Test or test-support file: PhpInputFixture.php.	2026-12-29T21:54:58+00:00	-
+F1050	tests/support/PhpServerFixture.php	tests	test	test_only	other	Test or test-support file: PhpServerFixture.php.	2026-12-29T21:54:58+00:00	-
+F1051	tests/support/TestStateResetHook.php	tests	test	test_only	other	Test or test-support file: TestStateResetHook.php.	2026-12-29T21:54:58+00:00	-
+F0584	tests/support/WechatNotifyHttpHarness.php	tests	test	test_only	other	Test or test-support file: WechatNotifyHttpHarness.php.	2026-12-29T21:54:58+00:00	-
+F0585	tests/tools/account-subject-guard-worker.php	tests	test	test_only	other	Test or test-support file: account-subject-guard-worker.php.	2026-12-29T21:54:58+00:00	-
+F0586	tests/tools/account-termination-worker.php	tests	test	test_only	other	Test or test-support file: account-termination-worker.php.	2026-12-29T21:54:58+00:00	-
+F0587	tests/tools/mock-notify.php	tests	test	test_only	other	Test or test-support file: mock-notify.php.	2026-12-29T21:54:58+00:00	-
+F0588	tests/tools/render-error-500-probe.php	tests	test	test_only	other	Test or test-support file: render-error-500-probe.php.	2026-12-29T21:54:58+00:00	-
+F0589	tests/tools/reset-db.sh	tests	test	test_only	other	Test or test-support file: reset-db.sh.	2026-12-29T21:54:58+00:00	-
+F0944	tests/tools/search-submit-worker.php	tests	test	test_only	other	Test or test-support file: search-submit-worker.php.	2026-12-29T21:54:58+00:00	-
+F0590	tests/tools/seed-interaction-fixtures.php	tests	test	test_only	other	Test or test-support file: seed-interaction-fixtures.php.	2026-12-29T21:54:58+00:00	-
+F1142	tests/tools/seed-managed-admin-fixtures.php	tests	test	test_only	other	Test or test-support file: seed-managed-admin-fixtures.php.	2026-12-29T21:54:58+00:00	-
+F0591	tests/tools/seed-test-user.php	tests	test	test_only	other	Test or test-support file: seed-test-user.php.	2026-12-29T21:54:58+00:00	-
+F0592	tests/tools/simulate-callback.php	tests	test	test_only	other	Test or test-support file: simulate-callback.php.	2026-12-29T21:54:58+00:00	-
+F0945	tests/tools/sms-send-worker.php	tests	test	test_only	other	Test or test-support file: sms-send-worker.php.	2026-12-29T21:54:58+00:00	-
+F0593	tests/tools/submission-post-commit-worker.php	tests	test	test_only	other	Test or test-support file: submission-post-commit-worker.php.	2026-12-29T21:54:58+00:00	-
+F1143	tests/tools/test_audit_control_schema.py	tests	test	test_only	other	Test or test-support file: test_audit_control_schema.py.	2026-12-29T21:54:58+00:00	-
+F0594	tests/unit/AccountActionProjectionTest.php	tests	test	test_only	other	Test or test-support file: AccountActionProjectionTest.php.	2026-12-29T21:54:58+00:00	-
+F0595	tests/unit/AccountCenterAccessibilityContractTest.php	tests	test	test_only	other	Test or test-support file: AccountCenterAccessibilityContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0596	tests/unit/AccountCenterDesignContractTest.php	tests	test	test_only	other	Test or test-support file: AccountCenterDesignContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0597	tests/unit/AccountControllerMaterialsHttpTest.php	tests	test	test_only	other	Test or test-support file: AccountControllerMaterialsHttpTest.php.	2026-12-29T21:54:58+00:00	-
+F0598	tests/unit/AccountPageContractTest.php	tests	test	test_only	other	Test or test-support file: AccountPageContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0599	tests/unit/AccountProjectionControllerContractTest.php	tests	test	test_only	other	Test or test-support file: AccountProjectionControllerContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0600	tests/unit/AccountSubjectWriteGuardTest.php	tests	test	test_only	other	Test or test-support file: AccountSubjectWriteGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0601	tests/unit/AccountTerminationLifecycleTest.php	tests	test	test_only	other	Test or test-support file: AccountTerminationLifecycleTest.php.	2026-12-29T21:54:58+00:00	-
+F0602	tests/unit/AdminActorBoundaryTest.php	tests	test	test_only	other	Test or test-support file: AdminActorBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0603	tests/unit/AdminCardLanguageContractTest.php	tests	test	test_only	other	Test or test-support file: AdminCardLanguageContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0604	tests/unit/AdminCollectionPresentationContractTest.php	tests	test	test_only	other	Test or test-support file: AdminCollectionPresentationContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0605	tests/unit/AdminCollectionWorkbenchTest.php	tests	test	test_only	other	Test or test-support file: AdminCollectionWorkbenchTest.php.	2026-12-29T21:54:58+00:00	-
+F0606	tests/unit/AdminCompensationBoundaryTest.php	tests	test	test_only	other	Test or test-support file: AdminCompensationBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0946	tests/unit/AdminCompensationRefundsCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminCompensationRefundsCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0607	tests/unit/AdminCompensationRefundsWorkflowTest.php	tests	test	test_only	other	Test or test-support file: AdminCompensationRefundsWorkflowTest.php.	2026-12-29T21:54:58+00:00	-
+F0608	tests/unit/AdminDialogInteractionContractTest.php	tests	test	test_only	other	Test or test-support file: AdminDialogInteractionContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0947	tests/unit/AdminDirectRefundCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminDirectRefundCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0609	tests/unit/AdminHealthInterfaceBoundaryTest.php	tests	test	test_only	other	Test or test-support file: AdminHealthInterfaceBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0610	tests/unit/AdminHealthPayloadContractTest.php	tests	test	test_only	other	Test or test-support file: AdminHealthPayloadContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0948	tests/unit/AdminHomeControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminHomeControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0611	tests/unit/AdminIpSubnetTest.php	tests	test	test_only	other	Test or test-support file: AdminIpSubnetTest.php.	2026-12-29T21:54:58+00:00	-
+F0612	tests/unit/AdminLoginFailClosedContractTest.php	tests	test	test_only	other	Test or test-support file: AdminLoginFailClosedContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0613	tests/unit/AdminManagedAfterSalesContractTest.php	tests	test	test_only	other	Test or test-support file: AdminManagedAfterSalesContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0949	tests/unit/AdminManagedAfterSalesControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminManagedAfterSalesControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0614	tests/unit/AdminManagedRefundContractTest.php	tests	test	test_only	other	Test or test-support file: AdminManagedRefundContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0615	tests/unit/AdminOpServiceContractTest.php	tests	test	test_only	other	Test or test-support file: AdminOpServiceContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0616	tests/unit/AdminOperationsWorkspaceContractTest.php	tests	test	test_only	other	Test or test-support file: AdminOperationsWorkspaceContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0950	tests/unit/AdminOrderControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminOrderControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0617	tests/unit/AdminPageDefinitionContractTest.php	tests	test	test_only	other	Test or test-support file: AdminPageDefinitionContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0618	tests/unit/AdminPiiMaskingContractTest.php	tests	test	test_only	other	Test or test-support file: AdminPiiMaskingContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0951	tests/unit/AdminRefundControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminRefundControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0952	tests/unit/AdminRefundReviewCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminRefundReviewCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0953	tests/unit/AdminRefundReviewOutcomeTest.php	tests	test	test_only	other	Test or test-support file: AdminRefundReviewOutcomeTest.php.	2026-12-29T21:54:58+00:00	-
+F0954	tests/unit/AdminRouterCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminRouterCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0619	tests/unit/AdminRouterMatchTest.php	tests	test	test_only	other	Test or test-support file: AdminRouterMatchTest.php.	2026-12-29T21:54:58+00:00	-
+F1107	tests/unit/AdminSecondaryPasswordThrottleTest.php	tests	test	test_only	other	Test or test-support file: AdminSecondaryPasswordThrottleTest.php.	2026-12-29T21:54:58+00:00	-
+F0620	tests/unit/AdminSecureActionContractTest.php	tests	test	test_only	other	Test or test-support file: AdminSecureActionContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0621	tests/unit/AdminSecurePostAuditRateLimitGuardTest.php	tests	test	test_only	other	Test or test-support file: AdminSecurePostAuditRateLimitGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0622	tests/unit/AdminSharedJsHelperContractTest.php	tests	test	test_only	other	Test or test-support file: AdminSharedJsHelperContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0955	tests/unit/AdminSystemControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminSystemControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0956	tests/unit/AdminVoucherVerificationCoverageTest.php	tests	test	test_only	other	Test or test-support file: AdminVoucherVerificationCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0623	tests/unit/AdminWeuiIssueRegressionTest.php	tests	test	test_only	other	Test or test-support file: AdminWeuiIssueRegressionTest.php.	2026-12-29T21:54:58+00:00	-
+F0624	tests/unit/AdminWorkspacePolishContractTest.php	tests	test	test_only	other	Test or test-support file: AdminWorkspacePolishContractTest.php.	2026-12-29T21:54:58+00:00	-
+F1229	tests/unit/AdminWorkspaceResponseTest.php	tests	test	test_only	other	Test or test-support file: AdminWorkspaceResponseTest.php.	2026-12-29T21:54:58+00:00	-
+F0957	tests/unit/AfterSalesControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: AfterSalesControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0625	tests/unit/AfterSalesControllerRepositoryBoundaryTest.php	tests	test	test_only	other	Test or test-support file: AfterSalesControllerRepositoryBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0626	tests/unit/AfterSalesControllerValidationTest.php	tests	test	test_only	other	Test or test-support file: AfterSalesControllerValidationTest.php.	2026-12-29T21:54:58+00:00	-
+F0627	tests/unit/AfterSalesIntakeTest.php	tests	test	test_only	other	Test or test-support file: AfterSalesIntakeTest.php.	2026-12-29T21:54:58+00:00	-
+F0628	tests/unit/AftersalesStateTest.php	tests	test	test_only	other	Test or test-support file: AftersalesStateTest.php.	2026-12-29T21:54:58+00:00	-
+F0958	tests/unit/AiPolishServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: AiPolishServiceCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0629	tests/unit/AlertFilterTest.php	tests	test	test_only	other	Test or test-support file: AlertFilterTest.php.	2026-12-29T21:54:58+00:00	-
+F0959	tests/unit/AlertWebhookBoundaryTest.php	tests	test	test_only	other	Test or test-support file: AlertWebhookBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0630	tests/unit/AlertWebhookTest.php	tests	test	test_only	other	Test or test-support file: AlertWebhookTest.php.	2026-12-29T21:54:58+00:00	-
+F0960	tests/unit/AlipayNotifyHandlerContractTest.php	tests	test	test_only	other	Test or test-support file: AlipayNotifyHandlerContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0631	tests/unit/AlipayNotifyHandlerTest.php	tests	test	test_only	other	Test or test-support file: AlipayNotifyHandlerTest.php.	2026-12-29T21:54:58+00:00	-
+F0961	tests/unit/AlipayServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: AlipayServiceCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0632	tests/unit/ApiControllerValidationTest.php	tests	test	test_only	other	Test or test-support file: ApiControllerValidationTest.php.	2026-12-29T21:54:58+00:00	-
+F0633	tests/unit/ArchifyLivePathContractTest.php	tests	test	test_only	other	Test or test-support file: ArchifyLivePathContractTest.php.	2026-12-29T21:54:58+00:00	-
+F1065	tests/unit/ArchitectureDocumentationContractTest.php	tests	test	test_only	other	Test or test-support file: ArchitectureDocumentationContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0634	tests/unit/ArchitectureGuardTest.php	tests	test	test_only	other	Test or test-support file: ArchitectureGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0635	tests/unit/AuditIntakeContractTest.php	tests	test	test_only	other	Test or test-support file: AuditIntakeContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0962	tests/unit/AuditInvariantsCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: AuditInvariantsCommandCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0636	tests/unit/AuthBoundaryTest.php	tests	test	test_only	other	Test or test-support file: AuthBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0963	tests/unit/AuthControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: AuthControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0964	tests/unit/AuthControllerWechatViewTest.php	tests	test	test_only	other	Test or test-support file: AuthControllerWechatViewTest.php.	2026-12-29T21:54:58+00:00	-
+F0965	tests/unit/AuthCoverageTest.php	tests	test	test_only	other	Test or test-support file: AuthCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0637	tests/unit/AuthDeletedAccountContractTest.php	tests	test	test_only	other	Test or test-support file: AuthDeletedAccountContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0638	tests/unit/AuthOauthCallbackContractTest.php	tests	test	test_only	other	Test or test-support file: AuthOauthCallbackContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0639	tests/unit/AuthRedirectLoopContractTest.php	tests	test	test_only	other	Test or test-support file: AuthRedirectLoopContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0966	tests/unit/AuthSessionBootTest.php	tests	test	test_only	other	Test or test-support file: AuthSessionBootTest.php.	2026-12-29T21:54:58+00:00	-
+F0640	tests/unit/BacklogMonitorFormatTest.php	tests	test	test_only	other	Test or test-support file: BacklogMonitorFormatTest.php.	2026-12-29T21:54:58+00:00	-
+F0641	tests/unit/BootstrapAutoloadContractTest.php	tests	test	test_only	other	Test or test-support file: BootstrapAutoloadContractTest.php.	2026-12-29T21:54:58+00:00	-
+F1099	tests/unit/BrowserPaymentCancellationTest.php	tests	test	test_only	other	Test or test-support file: BrowserPaymentCancellationTest.php.	2026-12-29T21:54:58+00:00	-
+F0642	tests/unit/BusinessFlowDocumentationContractTest.php	tests	test	test_only	other	Test or test-support file: BusinessFlowDocumentationContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0643	tests/unit/BuyControllerHttpSeamTest.php	tests	test	test_only	other	Test or test-support file: BuyControllerHttpSeamTest.php.	2026-12-29T21:54:58+00:00	-
+F0644	tests/unit/BuyControllerPaymentMethodTest.php	tests	test	test_only	other	Test or test-support file: BuyControllerPaymentMethodTest.php.	2026-12-29T21:54:58+00:00	-
+F0645	tests/unit/BuyControllerSecurityContractTest.php	tests	test	test_only	other	Test or test-support file: BuyControllerSecurityContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0646	tests/unit/BuySuccessPageGateContractTest.php	tests	test	test_only	other	Test or test-support file: BuySuccessPageGateContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0647	tests/unit/CheckoutGuardTest.php	tests	test	test_only	other	Test or test-support file: CheckoutGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0648	tests/unit/CheckoutHandoffTest.php	tests	test	test_only	other	Test or test-support file: CheckoutHandoffTest.php.	2026-12-29T21:54:58+00:00	-
+F0649	tests/unit/CheckoutWindowTest.php	tests	test	test_only	other	Test or test-support file: CheckoutWindowTest.php.	2026-12-29T21:54:58+00:00	-
+F0650	tests/unit/CircuitBreakerConcurrencyTest.php	tests	test	test_only	other	Test or test-support file: CircuitBreakerConcurrencyTest.php.	2026-12-29T21:54:58+00:00	-
+F0967	tests/unit/CircuitBreakerCoverageTest.php	tests	test	test_only	other	Test or test-support file: CircuitBreakerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F1192	tests/unit/CircuitBreakerLeaseTest.php	tests	test	test_only	other	Test or test-support file: CircuitBreakerLeaseTest.php.	2026-12-29T21:54:58+00:00	-
+F0968	tests/unit/CleanupHistoricalDataCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: CleanupHistoricalDataCommandCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0651	tests/unit/ComponentConsumerContractTest.php	tests	test	test_only	other	Test or test-support file: ComponentConsumerContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0652	tests/unit/ConfigLoaderTest.php	tests	test	test_only	other	Test or test-support file: ConfigLoaderTest.php.	2026-12-29T21:54:58+00:00	-
+F0969	tests/unit/ConfigTest.php	tests	test	test_only	other	Test or test-support file: ConfigTest.php.	2026-12-29T21:54:58+00:00	-
+F0970	tests/unit/ConsoleKernelCoverageTest.php	tests	test	test_only	other	Test or test-support file: ConsoleKernelCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0971	tests/unit/ControllerBehaviorTest.php	tests	test	test_only	other	Test or test-support file: ControllerBehaviorTest.php.	2026-12-29T21:54:58+00:00	-
+F0653	tests/unit/CronCoverageTest.php	tests	test	test_only	other	Test or test-support file: CronCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0654	tests/unit/CsrfCoverageGuardTest.php	tests	test	test_only	other	Test or test-support file: CsrfCoverageGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0655	tests/unit/CsrfFailureLogContextTest.php	tests	test	test_only	other	Test or test-support file: CsrfFailureLogContextTest.php.	2026-12-29T21:54:58+00:00	-
+F0656	tests/unit/CsrfProtectionVerifyTest.php	tests	test	test_only	other	Test or test-support file: CsrfProtectionVerifyTest.php.	2026-12-29T21:54:58+00:00	-
+F0972	tests/unit/CsrfVerifyOrDieSubprocessTest.php	tests	test	test_only	other	Test or test-support file: CsrfVerifyOrDieSubprocessTest.php.	2026-12-29T21:54:58+00:00	-
+F0657	tests/unit/DashboardAccessibilityContractTest.php	tests	test	test_only	other	Test or test-support file: DashboardAccessibilityContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0658	tests/unit/DashboardConfigContractTest.php	tests	test	test_only	other	Test or test-support file: DashboardConfigContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0659	tests/unit/DashboardControllersSmokeTest.php	tests	test	test_only	other	Test or test-support file: DashboardControllersSmokeTest.php.	2026-12-29T21:54:58+00:00	-
+F0660	tests/unit/DashboardOrderPageContractTest.php	tests	test	test_only	other	Test or test-support file: DashboardOrderPageContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0661	tests/unit/DashboardRefundPageContractTest.php	tests	test	test_only	other	Test or test-support file: DashboardRefundPageContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0662	tests/unit/DashboardSystemPageContractTest.php	tests	test	test_only	other	Test or test-support file: DashboardSystemPageContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0663	tests/unit/DashboardTicketTest.php	tests	test	test_only	other	Test or test-support file: DashboardTicketTest.php.	2026-12-29T21:54:58+00:00	-
+F1108	tests/unit/DatabaseReadBoundaryTest.php	tests	test	test_only	other	Test or test-support file: DatabaseReadBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0664	tests/unit/DatabaseTest.php	tests	test	test_only	other	Test or test-support file: DatabaseTest.php.	2026-12-29T21:54:58+00:00	-
+F0665	tests/unit/DeepModulesGateContractTest.php	tests	test	test_only	other	Test or test-support file: DeepModulesGateContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0666	tests/unit/DeliveryPublicViewContractTest.php	tests	test	test_only	other	Test or test-support file: DeliveryPublicViewContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0667	tests/unit/DeployIgnoreGovernanceExclusionContractTest.php	tests	test	test_only	other	Test or test-support file: DeployIgnoreGovernanceExclusionContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0668	tests/unit/DeploymentScriptContractTest.php	tests	test	test_only	other	Test or test-support file: DeploymentScriptContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0669	tests/unit/DevPreviewRouteContractTest.php	tests	test	test_only	other	Test or test-support file: DevPreviewRouteContractTest.php.	2026-12-29T21:54:58+00:00	-
+F1066	tests/unit/DevRouterRedirectContractTest.php	tests	test	test_only	other	Test or test-support file: DevRouterRedirectContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0973	tests/unit/DraftControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: DraftControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0670	tests/unit/DraftControllerValidationTest.php	tests	test	test_only	other	Test or test-support file: DraftControllerValidationTest.php.	2026-12-29T21:54:58+00:00	-
+F0974	tests/unit/DraftRecordsCoverageTest.php	tests	test	test_only	other	Test or test-support file: DraftRecordsCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0975	tests/unit/DraftRepositoryTest.php	tests	test	test_only	other	Test or test-support file: DraftRepositoryTest.php.	2026-12-29T21:54:58+00:00	-
+F0671	tests/unit/E2EDependencyTest.php	tests	test	test_only	other	Test or test-support file: E2EDependencyTest.php.	2026-12-29T21:54:58+00:00	-
+F0672	tests/unit/E2eHarnessLayoutContractTest.php	tests	test	test_only	other	Test or test-support file: E2eHarnessLayoutContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0976	tests/unit/EnvConfigCoverageTest.php	tests	test	test_only	other	Test or test-support file: EnvConfigCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0673	tests/unit/EnvConfigPseudoSwitchGuardTest.php	tests	test	test_only	other	Test or test-support file: EnvConfigPseudoSwitchGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0674	tests/unit/EnvConfigTestHooksTest.php	tests	test	test_only	other	Test or test-support file: EnvConfigTestHooksTest.php.	2026-12-29T21:54:58+00:00	-
+F0977	tests/unit/EnvDetectorTest.php	tests	test	test_only	other	Test or test-support file: EnvDetectorTest.php.	2026-12-29T21:54:58+00:00	-
+F0978	tests/unit/ExpirePublicPetMaterialDeliveriesCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: ExpirePublicPetMaterialDeliveriesCommandCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0675	tests/unit/FakeMigrationStore.php	tests	test	test_only	other	Test or test-support file: FakeMigrationStore.php.	2026-12-29T21:54:58+00:00	-
+F0676	tests/unit/FrontendAccessibilityContractTest.php	tests	test	test_only	other	Test or test-support file: FrontendAccessibilityContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0677	tests/unit/FrontendControllerRepositoryBoundaryTest.php	tests	test	test_only	other	Test or test-support file: FrontendControllerRepositoryBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0678	tests/unit/FrontendCssContractTest.php	tests	test	test_only	other	Test or test-support file: FrontendCssContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0679	tests/unit/FrontendDataFlowContractTest.php	tests	test	test_only	other	Test or test-support file: FrontendDataFlowContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0680	tests/unit/FrontendJourneyNarrativeContractTest.php	tests	test	test_only	other	Test or test-support file: FrontendJourneyNarrativeContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0681	tests/unit/FrontendRuntimeFallbackTest.php	tests	test	test_only	other	Test or test-support file: FrontendRuntimeFallbackTest.php.	2026-12-29T21:54:58+00:00	-
+F0682	tests/unit/FrontendSecurityContractTest.php	tests	test	test_only	other	Test or test-support file: FrontendSecurityContractTest.php.	2026-12-29T21:54:58+00:00	-
+F1109	tests/unit/FunctionalNavigationFormBoundaryTest.php	tests	test	test_only	other	Test or test-support file: FunctionalNavigationFormBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0979	tests/unit/HistoricalDataCleanerCoverageTest.php	tests	test	test_only	other	Test or test-support file: HistoricalDataCleanerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0683	tests/unit/HomeControllerSecurityTest.php	tests	test	test_only	other	Test or test-support file: HomeControllerSecurityTest.php.	2026-12-29T21:54:58+00:00	-
+F0684	tests/unit/HomeFormFieldsTest.php	tests	test	test_only	other	Test or test-support file: HomeFormFieldsTest.php.	2026-12-29T21:54:58+00:00	-
+F0685	tests/unit/HomeInteractionContractTest.php	tests	test	test_only	other	Test or test-support file: HomeInteractionContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0686	tests/unit/HomePageJsLayoutContractTest.php	tests	test	test_only	other	Test or test-support file: HomePageJsLayoutContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0687	tests/unit/HomePrefillSanitizationTest.php	tests	test	test_only	other	Test or test-support file: HomePrefillSanitizationTest.php.	2026-12-29T21:54:58+00:00	-
+F0688	tests/unit/HomePrefillServiceTest.php	tests	test	test_only	other	Test or test-support file: HomePrefillServiceTest.php.	2026-12-29T21:54:58+00:00	-
+F1110	tests/unit/HttpInputBoundaryTest.php	tests	test	test_only	other	Test or test-support file: HttpInputBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F1087	tests/unit/HttpRuntimeIsolationTest.php	tests	test	test_only	other	Test or test-support file: HttpRuntimeIsolationTest.php.	2026-12-29T21:54:58+00:00	-
+F0980	tests/unit/ImageUploadCoverageTest.php	tests	test	test_only	other	Test or test-support file: ImageUploadCoverageTest.php.	2026-12-29T22:35:51+00:00	-
+F0689	tests/unit/ImplementationNotesPageMatrixContractTest.php	tests	test	test_only	other	Test or test-support file: ImplementationNotesPageMatrixContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0690	tests/unit/InputFilterSecurityTest.php	tests	test	test_only	other	Test or test-support file: InputFilterSecurityTest.php.	2026-12-29T21:54:58+00:00	-
+F0691	tests/unit/InputFilterTest.php	tests	test	test_only	other	Test or test-support file: InputFilterTest.php.	2026-12-29T21:54:58+00:00	-
+F0692	tests/unit/InputValidationPropertyTest.php	tests	test	test_only	other	Test or test-support file: InputValidationPropertyTest.php.	2026-12-29T21:54:58+00:00	-
+F0693	tests/unit/InteractionValidityContractTest.php	tests	test	test_only	other	Test or test-support file: InteractionValidityContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0694	tests/unit/LayerDependencyTest.php	tests	test	test_only	other	Test or test-support file: LayerDependencyTest.php.	2026-12-29T21:54:58+00:00	-
+F1104	tests/unit/LegacyPublicPhotoPrivacyTest.php	tests	test	test_only	other	Test or test-support file: LegacyPublicPhotoPrivacyTest.php.	2026-12-29T21:54:58+00:00	-
+F0695	tests/unit/LegalLinkSmokeTest.php	tests	test	test_only	other	Test or test-support file: LegalLinkSmokeTest.php.	2026-12-29T21:54:58+00:00	-
+F1074	tests/unit/LegalPageShellContractTest.php	tests	test	test_only	other	Test or test-support file: LegalPageShellContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0696	tests/unit/LegalWeuiIssueRegressionTest.php	tests	test	test_only	other	Test or test-support file: LegalWeuiIssueRegressionTest.php.	2026-12-29T21:54:58+00:00	-
+F0697	tests/unit/LogSanitizerTest.php	tests	test	test_only	other	Test or test-support file: LogSanitizerTest.php.	2026-12-29T21:54:58+00:00	-
+F0698	tests/unit/LoggerMigrationGuardTest.php	tests	test	test_only	other	Test or test-support file: LoggerMigrationGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0699	tests/unit/LoggerTest.php	tests	test	test_only	other	Test or test-support file: LoggerTest.php.	2026-12-29T21:54:58+00:00	-
+F0700	tests/unit/LoginInteractionContractTest.php	tests	test	test_only	other	Test or test-support file: LoginInteractionContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0981	tests/unit/ManagedAfterSalesControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: ManagedAfterSalesControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0701	tests/unit/ManagedAfterSalesHttpContractTest.php	tests	test	test_only	other	Test or test-support file: ManagedAfterSalesHttpContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0982	tests/unit/ManagedPublicControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: ManagedPublicControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F1096	tests/unit/ManagedPublicPhotoControllerTest.php	tests	test	test_only	other	Test or test-support file: ManagedPublicPhotoControllerTest.php.	2026-12-29T21:54:58+00:00	-
+F0983	tests/unit/ManagedRefundControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: ManagedRefundControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0702	tests/unit/ManagedRefundExecutionTest.php	tests	test	test_only	other	Test or test-support file: ManagedRefundExecutionTest.php.	2026-12-29T21:54:58+00:00	-
+F1218	tests/unit/ManagedRefundRecoveryTest.php	tests	test	test_only	other	Test or test-support file: ManagedRefundRecoveryTest.php.	2026-12-29T21:54:58+00:00	-
+F1219	tests/unit/MaterialOrderRecoveryTest.php	tests	test	test_only	other	Test or test-support file: MaterialOrderRecoveryTest.php.	2026-12-29T21:54:58+00:00	-
+F0703	tests/unit/MetricsCollectorTest.php	tests	test	test_only	other	Test or test-support file: MetricsCollectorTest.php.	2026-12-29T21:54:58+00:00	-
+F0704	tests/unit/MigrationIndexContractTest.php	tests	test	test_only	other	Test or test-support file: MigrationIndexContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0705	tests/unit/MigrationRunnerTest.php	tests	test	test_only	other	Test or test-support file: MigrationRunnerTest.php.	2026-12-29T21:54:58+00:00	-
+F0706	tests/unit/MigrationSessionTest.php	tests	test	test_only	other	Test or test-support file: MigrationSessionTest.php.	2026-12-29T21:54:58+00:00	-
+F0707	tests/unit/MigrationTableBoundaryContractTest.php	tests	test	test_only	other	Test or test-support file: MigrationTableBoundaryContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0708	tests/unit/ModuleDevMapContractTest.php	tests	test	test_only	other	Test or test-support file: ModuleDevMapContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0984	tests/unit/MomentsStudioServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: MomentsStudioServiceCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0709	tests/unit/MomentsStudioServiceTest.php	tests	test	test_only	other	Test or test-support file: MomentsStudioServiceTest.php.	2026-12-29T21:54:58+00:00	-
+F0985	tests/unit/MonitorBacklogCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: MonitorBacklogCommandCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F1111	tests/unit/NginxHiddenPathContractTest.php	tests	test	test_only	other	Test or test-support file: NginxHiddenPathContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0710	tests/unit/NginxRedirectSchemeContractTest.php	tests	test	test_only	other	Test or test-support file: NginxRedirectSchemeContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0711	tests/unit/NotifyCircuitBreakerTest.php	tests	test	test_only	other	Test or test-support file: NotifyCircuitBreakerTest.php.	2026-12-29T21:54:58+00:00	-
+F0712	tests/unit/NotifyStopRetryAuditTest.php	tests	test	test_only	other	Test or test-support file: NotifyStopRetryAuditTest.php.	2026-12-29T21:54:58+00:00	-
+F0713	tests/unit/ObservabilityContractTest.php	tests	test	test_only	other	Test or test-support file: ObservabilityContractTest.php.	2026-12-29T21:54:58+00:00	-
+F1070	tests/unit/OpsToolingContractTest.php	tests	test	test_only	other	Test or test-support file: OpsToolingContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0714	tests/unit/OrderBenefitServiceTest.php	tests	test	test_only	other	Test or test-support file: OrderBenefitServiceTest.php.	2026-12-29T21:54:58+00:00	-
+F0715	tests/unit/OrderBenefitServiceXssContractTest.php	tests	test	test_only	other	Test or test-support file: OrderBenefitServiceXssContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0986	tests/unit/OrderControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: OrderControllerCoverageTest.php.	2026-12-29T21:54:58+00:00	-
+F0716	tests/unit/OrderControllerRepositoryBoundaryTest.php	tests	test	test_only	other	Test or test-support file: OrderControllerRepositoryBoundaryTest.php.	2026-12-29T21:54:58+00:00	-
+F0987	tests/unit/OrderControllerSecurePostGuardTest.php	tests	test	test_only	other	Test or test-support file: OrderControllerSecurePostGuardTest.php.	2026-12-29T21:54:58+00:00	-
+F0717	tests/unit/OrderDetailViewContractTest.php	tests	test	test_only	other	Test or test-support file: OrderDetailViewContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0718	tests/unit/OrderListPageContractTest.php	tests	test	test_only	other	Test or test-support file: OrderListPageContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0719	tests/unit/OrderListProjectionTest.php	tests	test	test_only	other	Test or test-support file: OrderListProjectionTest.php.	2026-12-29T21:54:58+00:00	-
+F0720	tests/unit/OrderRepositoryAccessControlTest.php	tests	test	test_only	other	Test or test-support file: OrderRepositoryAccessControlTest.php.	2026-12-29T21:54:58+00:00	-
+F0721	tests/unit/OrderRepositoryDueForSearchSubmitTest.php	tests	test	test_only	other	Test or test-support file: OrderRepositoryDueForSearchSubmitTest.php.	2026-12-29T21:54:58+00:00	-
+F0722	tests/unit/OrderRepositoryTest.php	tests	test	test_only	other	Test or test-support file: OrderRepositoryTest.php.	2026-12-29T21:54:58+00:00	-
+F0723	tests/unit/OrderStateTest.php	tests	test	test_only	other	Test or test-support file: OrderStateTest.php.	2026-12-29T21:54:58+00:00	-
+F0724	tests/unit/OrderSyncStatusContractTest.php	tests	test	test_only	other	Test or test-support file: OrderSyncStatusContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0725	tests/unit/P02P38ScreenshotEvidenceContractTest.php	tests	test	test_only	other	Test or test-support file: P02P38ScreenshotEvidenceContractTest.php.	2026-12-29T21:54:58+00:00	-
+F0726	tests/unit/PageErrorRenderingContractTest.php	tests	test	test_only	other	Test or test-support file: PageErrorRenderingContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0727	tests/unit/PaymentAmountGuardCircuitBreakerTest.php	tests	test	test_only	other	Test or test-support file: PaymentAmountGuardCircuitBreakerTest.php.	2026-12-29T21:54:59+00:00	-
+F0728	tests/unit/PaymentChannelHardeningContractTest.php	tests	test	test_only	other	Test or test-support file: PaymentChannelHardeningContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0729	tests/unit/PaymentChannelHeuristicTest.php	tests	test	test_only	other	Test or test-support file: PaymentChannelHeuristicTest.php.	2026-12-29T21:54:59+00:00	-
+F0988	tests/unit/PaymentCheckoutControllerHttpTest.php	tests	test	test_only	other	Test or test-support file: PaymentCheckoutControllerHttpTest.php.	2026-12-29T21:54:59+00:00	-
+F0989	tests/unit/PaymentControllerCheckStatusTest.php	tests	test	test_only	other	Test or test-support file: PaymentControllerCheckStatusTest.php.	2026-12-29T21:54:59+00:00	-
+F0990	tests/unit/PaymentControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: PaymentControllerCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1088	tests/unit/PaymentFixtureAuthorityTest.php	tests	test	test_only	other	Test or test-support file: PaymentFixtureAuthorityTest.php.	2026-12-29T21:54:59+00:00	-
+F0730	tests/unit/PaymentGatewayBuildContractTest.php	tests	test	test_only	other	Test or test-support file: PaymentGatewayBuildContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0731	tests/unit/PaymentGatewayConfigContractTest.php	tests	test	test_only	other	Test or test-support file: PaymentGatewayConfigContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0732	tests/unit/PaymentGatewayContractTest.php	tests	test	test_only	other	Test or test-support file: PaymentGatewayContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0991	tests/unit/PaymentGatewayIntentFieldsTest.php	tests	test	test_only	other	Test or test-support file: PaymentGatewayIntentFieldsTest.php.	2026-12-29T21:54:59+00:00	-
+F0733	tests/unit/PaymentIntentRecordTest.php	tests	test	test_only	other	Test or test-support file: PaymentIntentRecordTest.php.	2026-12-29T21:54:59+00:00	-
+F0734	tests/unit/PaymentMetadataCodecTest.php	tests	test	test_only	other	Test or test-support file: PaymentMetadataCodecTest.php.	2026-12-29T21:54:59+00:00	-
+F0992	tests/unit/PaymentMethodCatalogTest.php	tests	test	test_only	other	Test or test-support file: PaymentMethodCatalogTest.php.	2026-12-29T21:54:59+00:00	-
+F0735	tests/unit/PaymentNotifyCircuitBreakerTest.php	tests	test	test_only	other	Test or test-support file: PaymentNotifyCircuitBreakerTest.php.	2026-12-29T21:54:59+00:00	-
+F0736	tests/unit/PaymentNotifyContractTest.php	tests	test	test_only	other	Test or test-support file: PaymentNotifyContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0993	tests/unit/PaymentNotifyControllerLogTest.php	tests	test	test_only	other	Test or test-support file: PaymentNotifyControllerLogTest.php.	2026-12-29T21:54:59+00:00	-
+F0737	tests/unit/PaymentNotifyControllerRepositoryBoundaryTest.php	tests	test	test_only	other	Test or test-support file: PaymentNotifyControllerRepositoryBoundaryTest.php.	2026-12-29T21:54:59+00:00	-
+F0738	tests/unit/PaymentNotifyControllerRescanTest.php	tests	test	test_only	other	Test or test-support file: PaymentNotifyControllerRescanTest.php.	2026-12-29T21:54:59+00:00	-
+F0739	tests/unit/PaymentPersistenceRootCharacterizationTest.php	tests	test	test_only	other	Test or test-support file: PaymentPersistenceRootCharacterizationTest.php.	2026-12-29T21:54:59+00:00	-
+F0740	tests/unit/PaymentReplayProtectionTest.php	tests	test	test_only	other	Test or test-support file: PaymentReplayProtectionTest.php.	2026-12-29T21:54:59+00:00	-
+F0741	tests/unit/PaymentRetryBackoffTest.php	tests	test	test_only	other	Test or test-support file: PaymentRetryBackoffTest.php.	2026-12-29T21:54:59+00:00	-
+F0742	tests/unit/PaymentReturnTest.php	tests	test	test_only	other	Test or test-support file: PaymentReturnTest.php.	2026-12-29T21:54:59+00:00	-
+F0743	tests/unit/PaymentWeuiIssueRegressionTest.php	tests	test	test_only	other	Test or test-support file: PaymentWeuiIssueRegressionTest.php.	2026-12-29T21:54:59+00:00	-
+F0994	tests/unit/PendingVoucherRepositoryCoverageTest.php	tests	test	test_only	other	Test or test-support file: PendingVoucherRepositoryCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0995	tests/unit/PendingVouchersProcessorCoverageTest.php	tests	test	test_only	other	Test or test-support file: PendingVouchersProcessorCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0744	tests/unit/PetMaterialAfterSalesTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialAfterSalesTest.php.	2026-12-29T21:54:59+00:00	-
+F0996	tests/unit/PetMaterialArtifactStoreCoverageTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialArtifactStoreCoverageTest.php.	2026-12-29T22:35:51+00:00	-
+F1082	tests/unit/PetMaterialCheckoutConfigurationTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialCheckoutConfigurationTest.php.	2026-12-29T21:54:59+00:00	-
+F1100	tests/unit/PetMaterialCheckoutPrerequisitesTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialCheckoutPrerequisitesTest.php.	2026-12-29T21:54:59+00:00	-
+F0745	tests/unit/PetMaterialClaimContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialClaimContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0746	tests/unit/PetMaterialClaimHttpContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialClaimHttpContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0747	tests/unit/PetMaterialCluesTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialCluesTest.php.	2026-12-29T21:54:59+00:00	-
+F0748	tests/unit/PetMaterialDeliveryContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialDeliveryContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0997	tests/unit/PetMaterialDeliveryGuardContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialDeliveryGuardContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0998	tests/unit/PetMaterialDeliveryMutationEvidenceTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialDeliveryMutationEvidenceTest.php.	2026-12-29T21:54:59+00:00	-
+F0749	tests/unit/PetMaterialDeliveryOwnershipContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialDeliveryOwnershipContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0750	tests/unit/PetMaterialDeliveryWorkerHttpBoundaryTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialDeliveryWorkerHttpBoundaryTest.php.	2026-12-29T21:54:59+00:00	-
+F0751	tests/unit/PetMaterialGenerationContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialGenerationContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0752	tests/unit/PetMaterialPublicLifecycleContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialPublicLifecycleContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1097	tests/unit/PetMaterialPublicPhotoTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialPublicPhotoTest.php.	2026-12-29T21:54:59+00:00	-
+F1220	tests/unit/PetMaterialPublicSuccessorTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialPublicSuccessorTest.php.	2026-12-29T21:54:59+00:00	-
+F0753	tests/unit/PetMaterialRefundTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialRefundTest.php.	2026-12-29T21:54:59+00:00	-
+F0999	tests/unit/PetMaterialRendererCoverageTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialRendererCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1249	tests/unit/PetMaterialRendererStylesTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialRendererStylesTest.php.	2026-12-29T21:54:59+00:00	-
+F1090	tests/unit/PetMaterialSourceImageTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialSourceImageTest.php.	2026-12-29T21:54:59+00:00	-
+F0754	tests/unit/PetMaterialVersionUpdateContractTest.php	tests	test	test_only	other	Test or test-support file: PetMaterialVersionUpdateContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0755	tests/unit/PhoneDisclosureConsentTest.php	tests	test	test_only	other	Test or test-support file: PhoneDisclosureConsentTest.php.	2026-12-29T21:54:59+00:00	-
+F1073	tests/unit/Php74CompatContractTest.php	tests	test	test_only	other	Test or test-support file: Php74CompatContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0756	tests/unit/PhpProductionRuntimeContractTest.php	tests	test	test_only	other	Test or test-support file: PhpProductionRuntimeContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1052	tests/unit/PhpServerFixtureTest.php	tests	test	test_only	other	Test or test-support file: PhpServerFixtureTest.php.	2026-12-29T21:54:59+00:00	-
+F1098	tests/unit/PhpunitRateScopeIsolationTest.php	tests	test	test_only	other	Test or test-support file: PhpunitRateScopeIsolationTest.php.	2026-12-29T21:54:59+00:00	-
+F0757	tests/unit/PosterA4PrintContractTest.php	tests	test	test_only	other	Test or test-support file: PosterA4PrintContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1000	tests/unit/PosterControllerHttpTest.php	tests	test	test_only	other	Test or test-support file: PosterControllerHttpTest.php.	2026-12-29T21:54:59+00:00	-
+F0758	tests/unit/PosterInteractionContractTest.php	tests	test	test_only	other	Test or test-support file: PosterInteractionContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0759	tests/unit/PosterPublicPagePiiContractTest.php	tests	test	test_only	other	Test or test-support file: PosterPublicPagePiiContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0760	tests/unit/PreviewServiceTest.php	tests	test	test_only	other	Test or test-support file: PreviewServiceTest.php.	2026-12-29T21:54:59+00:00	-
+F1001	tests/unit/ProcessPendingVouchersCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: ProcessPendingVouchersCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1002	tests/unit/ProcessPetMaterialDeliveriesCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: ProcessPetMaterialDeliveriesCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1003	tests/unit/ProcessRefundsCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: ProcessRefundsCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0761	tests/unit/PrototypeRetirementContractTest.php	tests	test	test_only	other	Test or test-support file: PrototypeRetirementContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1004	tests/unit/PublicPosterPrepareDataTest.php	tests	test	test_only	other	Test or test-support file: PublicPosterPrepareDataTest.php.	2026-12-29T21:54:59+00:00	-
+F0762	tests/unit/PublishSurfaceGoneContractTest.php	tests	test	test_only	other	Test or test-support file: PublishSurfaceGoneContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1005	tests/unit/PurgePetMaterialArtifactsCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: PurgePetMaterialArtifactsCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1122	tests/unit/QuietTaskUiContractTest.php	tests	test	test_only	other	Test or test-support file: QuietTaskUiContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0763	tests/unit/RateLimiterBackendTest.php	tests	test	test_only	other	Test or test-support file: RateLimiterBackendTest.php.	2026-12-29T21:54:59+00:00	-
+F1006	tests/unit/RecoverExpeditedPetMaterialDeliveriesCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: RecoverExpeditedPetMaterialDeliveriesCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1007	tests/unit/RefundControllerSecurePostGuardTest.php	tests	test	test_only	other	Test or test-support file: RefundControllerSecurePostGuardTest.php.	2026-12-29T21:54:59+00:00	-
+F1008	tests/unit/RefundExecutionGatewayContextTest.php	tests	test	test_only	other	Test or test-support file: RefundExecutionGatewayContextTest.php.	2026-12-29T21:54:59+00:00	-
+F0764	tests/unit/RefundExecutionManualReviewGateTest.php	tests	test	test_only	other	Test or test-support file: RefundExecutionManualReviewGateTest.php.	2026-12-29T21:54:59+00:00	-
+F1009	tests/unit/RefundExecutionServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: RefundExecutionServiceCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0765	tests/unit/RefundGatewayAdapterTest.php	tests	test	test_only	other	Test or test-support file: RefundGatewayAdapterTest.php.	2026-12-29T21:54:59+00:00	-
+F0766	tests/unit/RefundGatewayResponseVerificationTest.php	tests	test	test_only	other	Test or test-support file: RefundGatewayResponseVerificationTest.php.	2026-12-29T21:54:59+00:00	-
+F0767	tests/unit/RefundManualReviewGateTest.php	tests	test	test_only	other	Test or test-support file: RefundManualReviewGateTest.php.	2026-12-29T21:54:59+00:00	-
+F0768	tests/unit/RefundNotifyArchitectureContractTest.php	tests	test	test_only	other	Test or test-support file: RefundNotifyArchitectureContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1010	tests/unit/RefundNotifySettlementCoverageTest.php	tests	test	test_only	other	Test or test-support file: RefundNotifySettlementCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0769	tests/unit/RefundNotifySettlementTest.php	tests	test	test_only	other	Test or test-support file: RefundNotifySettlementTest.php.	2026-12-29T21:54:59+00:00	-
+F0770	tests/unit/RefundRequestRepositoryTest.php	tests	test	test_only	other	Test or test-support file: RefundRequestRepositoryTest.php.	2026-12-29T21:54:59+00:00	-
+F1011	tests/unit/RefundsRetryProcessorCoverageTest.php	tests	test	test_only	other	Test or test-support file: RefundsRetryProcessorCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0771	tests/unit/RenderedLayoutLangContractTest.php	tests	test	test_only	other	Test or test-support file: RenderedLayoutLangContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0772	tests/unit/RepoScanPathFilter.php	tests	test	test_only	other	Test or test-support file: RepoScanPathFilter.php.	2026-12-29T21:54:59+00:00	-
+F1193	tests/unit/RepoScanPathFilterTest.php	tests	test	test_only	other	Test or test-support file: RepoScanPathFilterTest.php.	2026-12-29T21:54:59+00:00	-
+F1067	tests/unit/RepositorySubjectBindingGuardTest.php	tests	test	test_only	other	Test or test-support file: RepositorySubjectBindingGuardTest.php.	2026-12-29T21:54:59+00:00	-
+F0773	tests/unit/RequestIpTrustTest.php	tests	test	test_only	other	Test or test-support file: RequestIpTrustTest.php.	2026-12-29T21:54:59+00:00	-
+F0774	tests/unit/ResponseSecurityTest.php	tests	test	test_only	other	Test or test-support file: ResponseSecurityTest.php.	2026-12-29T21:54:59+00:00	-
+F0775	tests/unit/RouterContractTest.php	tests	test	test_only	other	Test or test-support file: RouterContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0776	tests/unit/RouterTest.php	tests	test	test_only	other	Test or test-support file: RouterTest.php.	2026-12-29T21:54:59+00:00	-
+F0777	tests/unit/RuntimeHealthModuleTest.php	tests	test	test_only	other	Test or test-support file: RuntimeHealthModuleTest.php.	2026-12-29T21:54:59+00:00	-
+F1012	tests/unit/SearchStatusCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: SearchStatusCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1013	tests/unit/SearchSubmitServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: SearchSubmitServiceCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0778	tests/unit/SearchSubmitServiceTest.php	tests	test	test_only	other	Test or test-support file: SearchSubmitServiceTest.php.	2026-12-29T21:54:59+00:00	-
+F0779	tests/unit/SecurityHeadersContractTest.php	tests	test	test_only	other	Test or test-support file: SecurityHeadersContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1014	tests/unit/SentryBootstrapCoverageTest.php	tests	test	test_only	other	Test or test-support file: SentryBootstrapCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1068	tests/unit/ServerErrorRecoveryRouteGuardTest.php	tests	test	test_only	other	Test or test-support file: ServerErrorRecoveryRouteGuardTest.php.	2026-12-29T21:54:59+00:00	-
+F1015	tests/unit/ServerErrorRecoveryTest.php	tests	test	test_only	other	Test or test-support file: ServerErrorRecoveryTest.php.	2026-12-29T21:54:59+00:00	-
+F0780	tests/unit/ServiceIdempotencyAtomicGuardTest.php	tests	test	test_only	other	Test or test-support file: ServiceIdempotencyAtomicGuardTest.php.	2026-12-29T21:54:59+00:00	-
+F0781	tests/unit/SitemapContractTest.php	tests	test	test_only	other	Test or test-support file: SitemapContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0782	tests/unit/SitemapRouteInventoryGuardTest.php	tests	test	test_only	other	Test or test-support file: SitemapRouteInventoryGuardTest.php.	2026-12-29T21:54:59+00:00	-
+F1016	tests/unit/SmsServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: SmsServiceCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0783	tests/unit/SqlArchitectureContractTest.php	tests	test	test_only	other	Test or test-support file: SqlArchitectureContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1144	tests/unit/StandaloneDependencyLoadingTest.php	tests	test	test_only	other	Test or test-support file: StandaloneDependencyLoadingTest.php.	2026-12-29T21:54:59+00:00	-
+F0784	tests/unit/StatusEnumContractTest.php	tests	test	test_only	other	Test or test-support file: StatusEnumContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1017	tests/unit/SubmissionServiceRedeemTest.php	tests	test	test_only	other	Test or test-support file: SubmissionServiceRedeemTest.php.	2026-12-29T21:54:59+00:00	-
+F0785	tests/unit/SubmissionServiceValidationTest.php	tests	test	test_only	other	Test or test-support file: SubmissionServiceValidationTest.php.	2026-12-29T21:54:59+00:00	-
+F1018	tests/unit/SubmitSearchCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: SubmitSearchCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0786	tests/unit/SystemControllerSecurityTest.php	tests	test	test_only	other	Test or test-support file: SystemControllerSecurityTest.php.	2026-12-29T21:54:59+00:00	-
+F0787	tests/unit/TemporaryNonWechatSessionAccessTest.php	tests	test	test_only	other	Test or test-support file: TemporaryNonWechatSessionAccessTest.php.	2026-12-29T21:54:59+00:00	-
+F0788	tests/unit/TestHarnessContractTest.php	tests	test	test_only	other	Test or test-support file: TestHarnessContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1019	tests/unit/ThinLegacyEndpointsCoverageTest.php	tests	test	test_only	other	Test or test-support file: ThinLegacyEndpointsCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0789	tests/unit/TrackPixelContractTest.php	tests	test	test_only	other	Test or test-support file: TrackPixelContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1112	tests/unit/TrustedTlsOriginContractTest.php	tests	test	test_only	other	Test or test-support file: TrustedTlsOriginContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1020	tests/unit/UploadControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: UploadControllerCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0790	tests/unit/UploadH5RateLimitContractTest.php	tests	test	test_only	other	Test or test-support file: UploadH5RateLimitContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0791	tests/unit/UploadImageValidationTest.php	tests	test	test_only	other	Test or test-support file: UploadImageValidationTest.php.	2026-12-29T21:54:59+00:00	-
+F0792	tests/unit/UploadTokenSecurityTest.php	tests	test	test_only	other	Test or test-support file: UploadTokenSecurityTest.php.	2026-12-29T21:54:59+00:00	-
+F0793	tests/unit/ViewHelperTest.php	tests	test	test_only	other	Test or test-support file: ViewHelperTest.php.	2026-12-29T21:54:59+00:00	-
+F0794	tests/unit/ViewSecurityTest.php	tests	test	test_only	other	Test or test-support file: ViewSecurityTest.php.	2026-12-29T21:54:59+00:00	-
+F0795	tests/unit/VoucherClaimControllerContractTest.php	tests	test	test_only	other	Test or test-support file: VoucherClaimControllerContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1021	tests/unit/VoucherClaimControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: VoucherClaimControllerCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1022	tests/unit/VoucherClaimControllerHttpTest.php	tests	test	test_only	other	Test or test-support file: VoucherClaimControllerHttpTest.php.	2026-12-29T21:54:59+00:00	-
+F1023	tests/unit/VoucherClaimServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: VoucherClaimServiceCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1054	tests/unit/VoucherClaimServiceUnitTest.php	tests	test	test_only	other	Test or test-support file: VoucherClaimServiceUnitTest.php.	2026-12-29T21:54:59+00:00	-
+F0796	tests/unit/VoucherEntityTest.php	tests	test	test_only	other	Test or test-support file: VoucherEntityTest.php.	2026-12-29T21:54:59+00:00	-
+F1025	tests/unit/VoucherRefundControllerHttpTest.php	tests	test	test_only	other	Test or test-support file: VoucherRefundControllerHttpTest.php.	2026-12-29T21:54:59+00:00	-
+F0797	tests/unit/VoucherRefundControllerRepositoryBoundaryTest.php	tests	test	test_only	other	Test or test-support file: VoucherRefundControllerRepositoryBoundaryTest.php.	2026-12-29T21:54:59+00:00	-
+F0798	tests/unit/VoucherRefundIntakeResultTest.php	tests	test	test_only	other	Test or test-support file: VoucherRefundIntakeResultTest.php.	2026-12-29T21:54:59+00:00	-
+F1026	tests/unit/VoucherRefundIntakeTest.php	tests	test	test_only	other	Test or test-support file: VoucherRefundIntakeTest.php.	2026-12-29T21:54:59+00:00	-
+F0799	tests/unit/VoucherRefundVisibilityContractTest.php	tests	test	test_only	other	Test or test-support file: VoucherRefundVisibilityContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0800	tests/unit/VoucherRepositoryTest.php	tests	test	test_only	other	Test or test-support file: VoucherRepositoryTest.php.	2026-12-29T21:54:59+00:00	-
+F0801	tests/unit/VoucherRepositoryTransitionTest.php	tests	test	test_only	other	Test or test-support file: VoucherRepositoryTransitionTest.php.	2026-12-29T21:54:59+00:00	-
+F0802	tests/unit/VoucherServicePolicyTest.php	tests	test	test_only	other	Test or test-support file: VoucherServicePolicyTest.php.	2026-12-29T21:54:59+00:00	-
+F1027	tests/unit/VoucherServiceSeamTest.php	tests	test	test_only	other	Test or test-support file: VoucherServiceSeamTest.php.	2026-12-29T21:54:59+00:00	-
+F0803	tests/unit/VoucherServiceValidationTest.php	tests	test	test_only	other	Test or test-support file: VoucherServiceValidationTest.php.	2026-12-29T21:54:59+00:00	-
+F0804	tests/unit/VoucherStatusTest.php	tests	test	test_only	other	Test or test-support file: VoucherStatusTest.php.	2026-12-29T21:54:59+00:00	-
+F1028	tests/unit/VoucherUseControllerCoverageTest.php	tests	test	test_only	other	Test or test-support file: VoucherUseControllerCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1029	tests/unit/VoucherUseControllerHttpTest.php	tests	test	test_only	other	Test or test-support file: VoucherUseControllerHttpTest.php.	2026-12-29T21:54:59+00:00	-
+F0805	tests/unit/VoucherUsePageContractTest.php	tests	test	test_only	other	Test or test-support file: VoucherUsePageContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1230	tests/unit/WechatAdministratorTest.php	tests	test	test_only	other	Test or test-support file: WechatAdministratorTest.php.	2026-12-29T21:54:59+00:00	-
+F1030	tests/unit/WechatNotifyHandlerTest.php	tests	test	test_only	other	Test or test-support file: WechatNotifyHandlerTest.php.	2026-12-29T21:54:59+00:00	-
+F0806	tests/unit/WechatRefundNotifyParserTest.php	tests	test	test_only	other	Test or test-support file: WechatRefundNotifyParserTest.php.	2026-12-29T21:54:59+00:00	-
+F1031	tests/unit/WechatRefundServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: WechatRefundServiceCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0807	tests/unit/WeixinShimContractTest.php	tests	test	test_only	other	Test or test-support file: WeixinShimContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1032	tests/unit/WxcCommandCoverageTest.php	tests	test	test_only	other	Test or test-support file: WxcCommandCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1033	tests/unit/WxpayBaseContractTest.php	tests	test	test_only	other	Test or test-support file: WxpayBaseContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1034	tests/unit/WxpayBaseCoverageTest.php	tests	test	test_only	other	Test or test-support file: WxpayBaseCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1035	tests/unit/WxpayBaseTest.php	tests	test	test_only	other	Test or test-support file: WxpayBaseTest.php.	2026-12-29T21:54:59+00:00	-
+F1036	tests/unit/WxpayH5ServiceTest.php	tests	test	test_only	other	Test or test-support file: WxpayH5ServiceTest.php.	2026-12-29T21:54:59+00:00	-
+F1037	tests/unit/WxpayJsapiProviderCoverageTest.php	tests	test	test_only	other	Test or test-support file: WxpayJsapiProviderCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1038	tests/unit/WxpayJsapiServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: WxpayJsapiServiceCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F1039	tests/unit/WxpayNativeServiceTest.php	tests	test	test_only	other	Test or test-support file: WxpayNativeServiceTest.php.	2026-12-29T21:54:59+00:00	-
+F1040	tests/unit/WxpayNotifyServiceContractTest.php	tests	test	test_only	other	Test or test-support file: WxpayNotifyServiceContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1041	tests/unit/WxpayNotifyServiceCoverageTest.php	tests	test	test_only	other	Test or test-support file: WxpayNotifyServiceCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0808	tests/unit/WxpreviewBootstrapParityContractTest.php	tests	test	test_only	other	Test or test-support file: WxpreviewBootstrapParityContractTest.php.	2026-12-29T21:54:59+00:00	-
+F0809	tests/unit/WxpreviewContractTest.php	tests	test	test_only	other	Test or test-support file: WxpreviewContractTest.php.	2026-12-29T21:54:59+00:00	-
+F1042	tests/unit/WxpreviewEndpointCoverageTest.php	tests	test	test_only	other	Test or test-support file: WxpreviewEndpointCoverageTest.php.	2026-12-29T21:54:59+00:00	-
+F0810	tests/unit/admin-secure-actions.behavior.test.js	tests	test	test_only	script	Test or test-support file: admin-secure-actions.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F1125	tests/unit/buy-success-claim.behavior.test.js	tests	test	test_only	script	Test or test-support file: buy-success-claim.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F1209	tests/unit/buy-success-polling.behavior.test.js	tests	test	test_only	script	Test or test-support file: buy-success-polling.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F1113	tests/unit/csrf-interceptor-behavior.js	tests	test	test_only	script	Test or test-support file: csrf-interceptor-behavior.js.	2026-12-29T21:54:59+00:00	-
+F1221	tests/unit/material-order-recovery.behavior.test.js	tests	test	test_only	script	Test or test-support file: material-order-recovery.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F1145	tests/unit/material-return-context.behavior.test.js	tests	test	test_only	script	Test or test-support file: material-return-context.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F1194	tests/unit/monkey-crawl.behavior.test.js	tests	test	test_only	script	Test or test-support file: monkey-crawl.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F1210	tests/unit/payment-status-poller.behavior.test.js	tests	test	test_only	script	Test or test-support file: payment-status-poller.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F1195	tests/unit/photo-preview-lifecycle.js	tests	test	test_only	script	Test or test-support file: photo-preview-lifecycle.js.	2026-12-29T21:54:59+00:00	-
+F1055	tests/unit/photo-uploader-behavior.js	tests	test	test_only	script	Test or test-support file: photo-uploader-behavior.js.	2026-12-29T21:54:59+00:00	-
+F1056	tests/unit/publish-city-picker-behavior.js	tests	test	test_only	script	Test or test-support file: publish-city-picker-behavior.js.	2026-12-29T21:54:59+00:00	-
+F1247	tests/unit/screenshot-viewports.behavior.test.js	tests	test	test_only	script	Test or test-support file: screenshot-viewports.behavior.test.js.	2026-12-29T21:54:59+00:00	-
+F0811	tests/unit/support/AdminCollectionWorkbenchFakeDatabase.php	tests	test	test_only	other	Test or test-support file: AdminCollectionWorkbenchFakeDatabase.php.	2026-12-29T21:54:59+00:00	-
+F1043	tests/unit/support/CliCommandHarness.php	tests	test	test_only	other	Test or test-support file: CliCommandHarness.php.	2026-12-29T21:54:59+00:00	-
+F0812	tests/unit/support/ControlledRefundExecutionService.php	tests	test	test_only	other	Test or test-support file: ControlledRefundExecutionService.php.	2026-12-29T21:54:59+00:00	-
+F1044	tests/unit/support/MitmTlsAuthority.php	tests	test	test_only	other	Test or test-support file: MitmTlsAuthority.php.	2026-12-29T21:54:59+00:00	-
+F0813	tests/unit/support/RecordingFakeDatabase.php	tests	test	test_only	other	Test or test-support file: RecordingFakeDatabase.php.	2026-12-29T21:54:59+00:00	-
+F0814	tests/unit/support/checkout_window_lookup.php	tests	test	test_only	other	Test or test-support file: checkout_window_lookup.php.	2026-12-29T21:54:59+00:00	-
+F1045	tests/unit/support/subprocess.php	tests	test	test_only	other	Test or test-support file: subprocess.php.	2026-12-29T21:54:59+00:00	-
+F1222	tests/unit/test_reconcile_payments.py	tests	test	test_only	other	Test or test-support file: test_reconcile_payments.py.	2026-12-29T21:54:59+00:00	-
+F0816	tools/alert-webhook.php	tools	tool	cli	other	Repository tool or script: alert-webhook.php.	2026-12-29T21:54:59+00:00	-
+F1053	tools/assert-posix-mkdir-0775.php	tools	tool	cli	other	Repository tool or script: assert-posix-mkdir-0775.php.	2026-12-29T21:54:59+00:00	-
+F1146	tools/audit-control-schema.py	tools	tool	cli	other	Repository tool or script: audit-control-schema.py.	2026-12-29T21:54:59+00:00	-
+F0820	tools/build-handoff-package.sh	tools	tool	cli	other	Repository tool or script: build-handoff-package.sh.	2026-12-29T21:54:59+00:00	-
+F0821	tools/check-css-tokens.baseline.txt	tools	document	cli	fetch	Documentation file: check-css-tokens.baseline.txt.	2026-12-29T21:54:59+00:00	-
+F0822	tools/check-css-tokens.sh	tools	tool	cli	other	Repository tool or script: check-css-tokens.sh.	2026-12-29T21:54:59+00:00	-
+F0824	tools/check-raw-echo.baseline.txt	tools	document	cli	fetch	Documentation file: check-raw-echo.baseline.txt.	2026-12-29T21:54:59+00:00	-
+F0825	tools/check-raw-echo.sh	tools	tool	cli	other	Repository tool or script: check-raw-echo.sh.	2026-12-29T21:54:59+00:00	-
+F1196	tools/check-verify-harness.sh	tools	tool	cli	other	Repository tool or script: check-verify-harness.sh.	2026-12-29T21:54:59+00:00	-
+F0826	tools/check-view-escaping.php	tools	tool	cli	other	Repository tool or script: check-view-escaping.php.	2026-12-29T21:54:59+00:00	-
+F0827	tools/check_forbidden_words.php	tools	tool	cli	other	Repository tool or script: check_forbidden_words.php.	2026-12-29T21:54:59+00:00	-
+F0828	tools/ci-php74-deep-modules.sh	tools	tool	cli	other	Repository tool or script: ci-php74-deep-modules.sh.	2026-12-29T21:54:59+00:00	-
+F0829	tools/ci-php74-docker.sh	tools	tool	cli	other	Repository tool or script: ci-php74-docker.sh.	2026-12-29T21:54:59+00:00	-
+F0830	tools/ci-php74-runtime.sh	tools	tool	cli	other	Repository tool or script: ci-php74-runtime.sh.	2026-12-29T21:54:59+00:00	-
+F1251	tools/ci-php74-shards.py	tools	tool	cli	other	Repository tool or script: ci-php74-shards.py.	2026-12-29T21:54:59+00:00	-
+F0831	tools/ci-php74-syntax.sh	tools	tool	cli	other	Repository tool or script: ci-php74-syntax.sh.	2026-12-29T21:54:59+00:00	-
+F0832	tools/ci-receipt.sh	tools	tool	cli	other	Repository tool or script: ci-receipt.sh.	2026-12-29T21:54:59+00:00	-
+F0834	tools/deep-modules/check-inventory.php	tools	tool	cli	other	Repository tool or script: check-inventory.php.	2026-12-29T21:54:59+00:00	-
+F0835	tools/deep-modules/check-module-boundaries.php	tools	tool	cli	other	Repository tool or script: check-module-boundaries.php.	2026-12-29T21:54:59+00:00	-
+F0836	tools/deep-modules/check-module-cycles.php	tools	tool	cli	other	Repository tool or script: check-module-cycles.php.	2026-12-29T21:54:59+00:00	-
+F1072	tools/deep-modules/check-references.php	tools	tool	cli	other	Repository tool or script: check-references.php.	2026-12-29T21:54:59+00:00	-
+F0837	tools/deep-modules/manifest.php	tools	tool	cli	other	Repository tool or script: manifest.php.	2026-12-29T21:54:59+00:00	-
+F0838	tools/deep-modules/probe-php74.sh	tools	tool	cli	other	Repository tool or script: probe-php74.sh.	2026-12-29T21:54:59+00:00	-
+F0839	tools/deploy-preflight.sh	tools	tool	cli	other	Repository tool or script: deploy-preflight.sh.	2026-12-29T21:54:59+00:00	-
+F0840	tools/deploy-sync-cron.sh	tools	tool	cli	other	Repository tool or script: deploy-sync-cron.sh.	2026-12-29T21:54:59+00:00	-
+F0841	tools/dev-preview-hub.php	tools	tool	cli	other	Repository tool or script: dev-preview-hub.php.	2026-12-29T21:54:59+00:00	-
+F1069	tools/dev-redirects.php	tools	tool	cli	other	Repository tool or script: dev-redirects.php.	2026-12-29T21:54:59+00:00	-
+F0844	tools/docker/php74/Dockerfile	tools	config	cli	other	Project configuration or governance file: Dockerfile.	2026-12-29T21:54:59+00:00	-
+F0848	tools/e2e-chrome/groups/account-aftercare.js	tools	tool	cli	script	Repository tool or script: account-aftercare.js.	2026-12-29T21:54:59+00:00	-
+F0849	tools/e2e-chrome/groups/account-logout.js	tools	tool	cli	script	Repository tool or script: account-logout.js.	2026-12-29T21:54:59+00:00	-
+F0850	tools/e2e-chrome/groups/account.js	tools	tool	cli	script	Repository tool or script: account.js.	2026-12-29T21:54:59+00:00	-
+F0851	tools/e2e-chrome/groups/admin-health.js	tools	tool	cli	script	Repository tool or script: admin-health.js.	2026-12-29T21:54:59+00:00	-
+F1147	tools/e2e-chrome/groups/admin-managed.js	tools	tool	cli	script	Repository tool or script: admin-managed.js.	2026-12-29T21:54:59+00:00	-
+F0852	tools/e2e-chrome/groups/admin-orders.js	tools	tool	cli	script	Repository tool or script: admin-orders.js.	2026-12-29T21:54:59+00:00	-
+F0853	tools/e2e-chrome/groups/admin.js	tools	tool	cli	script	Repository tool or script: admin.js.	2026-12-29T21:54:59+00:00	-
+F0854	tools/e2e-chrome/groups/buy-handoff.js	tools	tool	cli	script	Repository tool or script: buy-handoff.js.	2026-12-29T21:54:59+00:00	-
+F0855	tools/e2e-chrome/groups/front-forms.js	tools	tool	cli	script	Repository tool or script: front-forms.js.	2026-12-29T21:54:59+00:00	-
+F0856	tools/e2e-chrome/groups/front-lost-area.js	tools	tool	cli	script	Repository tool or script: front-lost-area.js.	2026-12-29T21:54:59+00:00	-
+F0857	tools/e2e-chrome/groups/legal-pages.js	tools	tool	cli	script	Repository tool or script: legal-pages.js.	2026-12-29T21:54:59+00:00	-
+F0858	tools/e2e-chrome/groups/login.js	tools	tool	cli	script	Repository tool or script: login.js.	2026-12-29T21:54:59+00:00	-
+F1083	tools/e2e-chrome/groups/managed-delivery.js	tools	tool	cli	script	Repository tool or script: managed-delivery.js.	2026-12-29T21:54:59+00:00	-
+F0859	tools/e2e-chrome/groups/orders.js	tools	tool	cli	script	Repository tool or script: orders.js.	2026-12-29T21:54:59+00:00	-
+F0860	tools/e2e-chrome/groups/payment-context.js	tools	tool	cli	script	Repository tool or script: payment-context.js.	2026-12-29T21:54:59+00:00	-
+F0861	tools/e2e-chrome/groups/payment-recovery.js	tools	tool	cli	script	Repository tool or script: payment-recovery.js.	2026-12-29T21:54:59+00:00	-
+F0862	tools/e2e-chrome/groups/payment.js	tools	tool	cli	script	Repository tool or script: payment.js.	2026-12-29T21:54:59+00:00	-
+F0863	tools/e2e-chrome/groups/poster.js	tools	tool	cli	script	Repository tool or script: poster.js.	2026-12-29T21:54:59+00:00	-
+F0864	tools/e2e-chrome/groups/recovery-pages.js	tools	tool	cli	script	Repository tool or script: recovery-pages.js.	2026-12-29T21:54:59+00:00	-
+F1123	tools/e2e-chrome/groups/voucher-aftersales.js	tools	tool	cli	script	Repository tool or script: voucher-aftersales.js.	2026-12-29T21:54:59+00:00	-
+F0865	tools/e2e-chrome/groups/voucher.js	tools	tool	cli	script	Repository tool or script: voucher.js.	2026-12-29T21:54:59+00:00	-
+F1211	tools/e2e-chrome/groups/wechat-poll-expiry.js	tools	tool	cli	script	Repository tool or script: wechat-poll-expiry.js.	2026-12-29T21:54:59+00:00	-
+F0866	tools/e2e-chrome/interaction-points.js	tools	tool	cli	script	Repository tool or script: interaction-points.js.	2026-12-29T21:54:59+00:00	-
+F1126	tools/e2e-chrome/lib/claim-token-faults.js	tools	tool	cli	script	Repository tool or script: claim-token-faults.js.	2026-12-29T21:54:59+00:00	-
+F0868	tools/e2e-chrome/lib/harness.js	tools	tool	cli	script	Repository tool or script: harness.js.	2026-12-29T21:54:59+00:00	-
+F0869	tools/e2e-chrome/lib/visual-state-evidence.js	tools	tool	cli	script	Repository tool or script: visual-state-evidence.js.	2026-12-29T21:54:59+00:00	-
+F1212	tools/e2e-chrome/lib/voucher-polling.js	tools	tool	cli	script	Repository tool or script: voucher-polling.js.	2026-12-29T21:54:59+00:00	-
+F0870	tools/e2e-chrome/p02-p38-screenshots.js	tools	tool	cli	script	Repository tool or script: p02-p38-screenshots.js.	2026-12-29T21:54:59+00:00	-
+F0871	tools/e2e-chrome/refund-review-race.js	tools	tool	cli	script	Repository tool or script: refund-review-race.js.	2026-12-29T21:54:59+00:00	-
+F1078	tools/generate_filemap.py	tools	tool	cli	other	Repository tool or script: generate_filemap.py.	2026-12-29T21:54:59+00:00	-
+F0875	tools/health-poll.sh	tools	tool	cli	other	Repository tool or script: health-poll.sh.	2026-12-29T21:54:59+00:00	-
+F1197	tools/monkey-crawl.js	tools	tool	cli	script	Repository tool or script: monkey-crawl.js.	2026-12-29T21:54:59+00:00	-
+F0877	tools/php-dev-router.php	tools	tool	cli	other	Repository tool or script: php-dev-router.php.	2026-12-29T21:54:59+00:00	-
+F0878	tools/php74-bin/composer	tools	tool	cli	other	Repository tool or script: composer.	2026-12-29T21:54:59+00:00	-
+F0879	tools/php74-exec.sh	tools	tool	cli	other	Repository tool or script: php74-exec.sh.	2026-12-29T21:54:59+00:00	-
+F1084	tools/php74-serve.sh	tools	tool	cli	other	Repository tool or script: php74-serve.sh.	2026-12-29T21:54:59+00:00	-
+F0881	tools/phpstan-bootstrap.php	tools	tool	cli	other	Repository tool or script: phpstan-bootstrap.php.	2026-12-29T21:54:59+00:00	-
+F0882	tools/phpunit/composer.json	tools	config	cli	fetch	Project configuration or governance file: composer.json.	2026-12-29T21:54:59+00:00	-
+F0883	tools/phpunit/composer.lock	tools	tool	cli	fetch	Repository tool or script: composer.lock.	2026-12-29T21:54:59+00:00	-
+F0884	tools/prepare-integration-db.sh	tools	tool	cli	other	Repository tool or script: prepare-integration-db.sh.	2026-12-29T21:54:59+00:00	-
+F1223	tools/reconcile-payments.sql	tools	migration	cli	other	Project file: reconcile-payments.sql.	2026-12-29T21:54:59+00:00	-
+F1224	tools/reconcile_payments.py	tools	tool	cli	other	Repository tool or script: reconcile_payments.py.	2026-12-29T21:54:59+00:00	-
+F0887	tools/run-a11y-e2e.sh	tools	tool	cli	other	Repository tool or script: run-a11y-e2e.sh.	2026-12-29T21:54:59+00:00	-
+F0888	tools/run-dev-e2e.sh	tools	tool	cli	other	Repository tool or script: run-dev-e2e.sh.	2026-12-29T21:54:59+00:00	-
+F0889	tools/run-fund-path-interaction-tests.sh	tools	tool	cli	other	Repository tool or script: run-fund-path-interaction-tests.sh.	2026-12-29T21:54:59+00:00	-
+F0890	tools/run-fund-path-tests.sh	tools	tool	cli	other	Repository tool or script: run-fund-path-tests.sh.	2026-12-29T21:54:59+00:00	-
+F0891	tools/run-integration-db.sh	tools	tool	cli	other	Repository tool or script: run-integration-db.sh.	2026-12-29T21:54:59+00:00	-
+F0892	tools/run-interaction-e2e.sh	tools	tool	cli	other	Repository tool or script: run-interaction-e2e.sh.	2026-12-29T21:54:59+00:00	-
+F0894	tools/run-p02-p38-screenshots.sh	tools	tool	cli	other	Repository tool or script: run-p02-p38-screenshots.sh.	2026-12-29T21:54:59+00:00	-
+F0895	tools/run-phpunit.sh	tools	tool	cli	other	Repository tool or script: run-phpunit.sh.	2026-12-29T21:54:59+00:00	-
+F1071	tools/seed-admin-queues.php	tools	tool	cli	other	Repository tool or script: seed-admin-queues.php.	2026-12-29T21:54:59+00:00	-
+F0897	tools/start-dev-preview.sh	tools	tool	cli	other	Repository tool or script: start-dev-preview.sh.	2026-12-29T21:54:59+00:00	-
+F0898	tools/start-dev-server.sh	tools	tool	cli	other	Repository tool or script: start-dev-server.sh.	2026-12-29T21:54:59+00:00	-
+F0899	tools/start-mysql-test-docker.sh	tools	tool	cli	other	Repository tool or script: start-mysql-test-docker.sh.	2026-12-29T21:54:59+00:00	-
+F0900	tools/stop-dev-server.sh	tools	tool	cli	other	Repository tool or script: stop-dev-server.sh.	2026-12-29T21:54:59+00:00	-
+F0902	tools/validate-audit-intake.php	tools	tool	cli	other	Repository tool or script: validate-audit-intake.php.	2026-12-29T21:54:59+00:00	-
+F0904	tools/verify-db-schema.php	tools	tool	cli	other	Repository tool or script: verify-db-schema.php.	2026-12-29T21:54:59+00:00	-
+F0906	tools/with-test-db-lock.php	tools	tool	cli	other	Repository tool or script: with-test-db-lock.php.	2026-12-29T21:54:59+00:00	-
+F0907	track.php	root	source	internal	other	Project file: track.php.	2026-12-29T21:54:59+00:00	-
+F1094	views/artifacts/pet-material.php	views	view	internal	other	UI view, page, or component file: pet-material.php.	2026-12-29T21:54:59+00:00	-
+F1095	views/artifacts/render-check.php	views	view	internal	other	UI view, page, or component file: render-check.php.	2026-12-29T21:54:59+00:00	-
+F1203	views/components/page-header.php	views	view	internal	other	UI view, page, or component file: page-header.php.	2026-12-29T21:54:59+00:00	-
+F0908	views/components/radio-group.php	views	view	internal	other	UI view, page, or component file: radio-group.php.	2026-12-29T21:54:59+00:00	-
+F1204	views/components/result-card.php	views	view	internal	other	UI view, page, or component file: result-card.php.	2026-12-29T21:54:59+00:00	-
+F0910	views/error/403.php	views	view	internal	other	UI view, page, or component file: 403.php.	2026-12-29T21:54:59+00:00	-
+F0911	views/error/404.php	views	view	internal	other	UI view, page, or component file: 404.php.	2026-12-29T21:54:59+00:00	-
+F0912	views/error/500.php	views	view	internal	other	UI view, page, or component file: 500.php.	2026-12-29T21:54:59+00:00	-
+F1148	views/error/_document.php	views	view	internal	other	UI view, page, or component file: _document.php.	2026-12-29T21:54:59+00:00	-
+F0913	views/layouts/base.php	views	view	internal	other	UI view, page, or component file: base.php.	2026-12-29T21:54:59+00:00	-
+F0914	views/layouts/payment.php	views	view	internal	other	UI view, page, or component file: payment.php.	2026-12-29T21:54:59+00:00	-
+F0915	views/pages/account/materials.php	views	view	public_http	other	UI view, page, or component file: materials.php.	2026-12-29T21:54:59+00:00	-
+F0916	views/pages/account/settings.php	views	view	public_http	other	UI view, page, or component file: settings.php.	2026-12-29T21:54:59+00:00	-
+F0917	views/pages/after-sales/apply.php	views	view	public_http	other	UI view, page, or component file: apply.php.	2026-12-29T21:54:59+00:00	-
+F0918	views/pages/auth/wechat.php	views	view	public_http	other	UI view, page, or component file: wechat.php.	2026-12-29T21:54:59+00:00	-
+F0919	views/pages/buy/success.php	views	view	public_http	other	UI view, page, or component file: success.php.	2026-12-29T21:54:59+00:00	-
+F0920	views/pages/delivery/public.php	views	view	public_http	other	UI view, page, or component file: public.php.	2026-12-29T21:54:59+00:00	-
+F0921	views/pages/delivery/recovered.php	views	view	public_http	other	UI view, page, or component file: recovered.php.	2026-12-29T21:54:59+00:00	-
+F0922	views/pages/home/index.php	views	view	public_http	other	UI view, page, or component file: index.php.	2026-12-29T21:54:59+00:00	-
+F0923	views/pages/managed-after-sales/apply.php	views	view	public_http	other	UI view, page, or component file: apply.php.	2026-12-29T21:54:59+00:00	-
+F0924	views/pages/order/detail.php	views	view	public_http	other	UI view, page, or component file: detail.php.	2026-12-29T21:54:59+00:00	-
+F0925	views/pages/order/list.php	views	view	public_http	other	UI view, page, or component file: list.php.	2026-12-29T21:54:59+00:00	-
+F0926	views/pages/payment/checkout.php	views	view	public_http	other	UI view, page, or component file: checkout.php.	2026-12-29T21:54:59+00:00	-
+F1057	views/pages/payment/partials/brand_icon.php	views	view	public_http	other	UI view, page, or component file: brand_icon.php.	2026-12-29T21:54:59+00:00	-
+F0927	views/pages/payment/partials/gateway_alipay.php	views	view	public_http	other	UI view, page, or component file: gateway_alipay.php.	2026-12-29T21:54:59+00:00	-
+F0928	views/pages/payment/partials/gateway_jsapi.php	views	view	public_http	other	UI view, page, or component file: gateway_jsapi.php.	2026-12-29T21:54:59+00:00	-
+F0929	views/pages/payment/partials/gateway_wechat.php	views	view	public_http	other	UI view, page, or component file: gateway_wechat.php.	2026-12-29T21:54:59+00:00	-
+F0930	views/pages/payment/recovery.php	views	view	public_http	other	UI view, page, or component file: recovery.php.	2026-12-29T21:54:59+00:00	-
+F0931	views/pages/poster/a4.php	views	view	public_http	other	UI view, page, or component file: a4.php.	2026-12-29T21:54:59+00:00	-
+F0932	views/pages/poster/page.php	views	view	public_http	other	UI view, page, or component file: page.php.	2026-12-29T21:54:59+00:00	-
+F0933	views/pages/poster/phone.php	views	view	public_http	other	UI view, page, or component file: phone.php.	2026-12-29T21:54:59+00:00	-
+F0934	views/pages/voucher/claim-error.php	views	view	public_http	other	UI view, page, or component file: claim-error.php.	2026-12-29T21:54:59+00:00	-
+F0935	views/pages/voucher/claim.php	views	view	public_http	other	UI view, page, or component file: claim.php.	2026-12-29T21:54:59+00:00	-
+F0936	views/pages/voucher/entry-error.php	views	view	public_http	other	UI view, page, or component file: entry-error.php.	2026-12-29T21:54:59+00:00	-
+F0937	views/pages/voucher/refund.php	views	view	public_http	other	UI view, page, or component file: refund.php.	2026-12-29T21:54:59+00:00	-
+F0939	views/pages/wxpreview/show.php	views	view	public_http	other	UI view, page, or component file: show.php.	2026-12-29T21:54:59+00:00	-
+F1198	wf-dune.json	root	artifact	internal	fetch	Project file: wf-dune.json.	2026-12-29T21:54:59+00:00	-
